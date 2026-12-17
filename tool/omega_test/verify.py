@@ -1,0 +1,168 @@
+"""Host-only replay. Build the actual C++ control flow with simulated motion and I2C."""
+from pathlib import Path
+import sys, subprocess, tempfile
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE.parents[1]/"src"
+CAM = HERE.parents[3]/"MaixCam/Double_Check3"
+sys.path.insert(0,str(CAM))
+import vision_proto as protocol
+from catalog_transport import CatalogTransport
+from inspection import Inspection
+from vision import SHAPES
+
+# First round, shuffled. The same shape can belong to either color.
+BATCH_BOXES = [3, 4, 2, 6, 1, 5, 4, 3, 5, 1, 6, 2]
+
+def build(tmp):
+    for stub in ("Wire.h","Arduino.h","Servo.h","Adafruit_NeoPixel.h"):
+        (tmp/stub).touch()
+    (tmp/"stm32h7xx_hal.h").write_text(
+        "#pragma once\n"
+        "#define RCC_FLAG_PORRST 1\n#define RCC_FLAG_BORRST 2\n"
+        "#define RCC_FLAG_PINRST 3\n#define RCC_FLAG_SFTRST 4\n"
+        "#define RCC_FLAG_IWDG1RST 5\n#define RCC_FLAG_WWDG1RST 6\n"
+        "#define RCC_FLAG_LPWR1RST 7\n"
+        "#define __HAL_RCC_GET_FLAG(flag) false\n"
+        "#define __HAL_RCC_CLEAR_RESET_FLAGS() ((void)0)\n",
+        encoding="utf-8")
+    init=tmp/"startup.exe"
+    subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
+                    str(HERE/"startup_test.cpp"),"-o",str(init)],check=True)
+    subprocess.run([str(init)],check=True)
+    screen=SRC.parent/"ui"/"Plugin"/"Page0000.cfg"
+    cfg=screen.read_text(encoding="utf-8")
+    assert cfg.count("button_")==2 and ",0x000D," in cfg
+    assert len(list(screen.parent.glob("Page*.cfg")))==1
+    for i in range(12):
+        assert f"icon_{i}:0xFFFF,2,0x{0x140+i:04X}," in cfg
+    print("PASS startup combinations, retry, STOP, REAL screen binding")
+    exe=tmp/"verify.exe"
+    subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
+                    str(HERE/"simulation.cpp"),"-o",str(exe)],check=True)
+    return exe
+
+class Bus:
+    def __init__(self):
+        self.reply=None
+        self.packet=None
+    def write_packet(self,data):
+        assert self.packet is None
+        self.packet=data
+        return True
+    def read_reply(self):
+        return self.reply
+
+def simulate(exe,scenario,shape=1):
+    with subprocess.Popen([str(exe),scenario],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                          text=True) as process:
+        try:
+            run(process,scenario,shape)
+        finally:
+            process.stdin.close()
+            process.wait(timeout=5)
+            assert process.returncode==0,process.returncode
+
+def run(process,scenario,shape):
+    bus=Bus()
+    link=CatalogTransport(bus,2,lambda message:None)
+    cam=Inspection(link)
+    # The preview previously locked an unrelated item.
+    for _ in range(4):
+        cam.observe("OK",("cylinder","red"),.99,(90,50,100,100))
+    assert cam.latch.locked
+    def exchange(owner=0,packet=b""):
+        line=(str(owner)+" "+packet.decode()) if packet else ""
+        print(line,file=process.stdin,flush=True)
+        output=process.stdout.readline()
+        assert output,scenario
+        first,second,status=output.strip().split("|")
+        bus.reply=protocol.parse_reply(second.encode())
+        return protocol.parse_reply(first.encode()),status.split()
+    tray,status=exchange()
+    boxes=[]
+    inspection_rounds=set()
+    original_scan=None
+    for i in range(1000):
+        phase,count,grabs,drops,homes,box,x,y=map(int,status[:8])
+        if len(boxes)<count:
+            boxes.append(box)
+        # omega once publishes D in the same tick that it enters Done.
+        if tray and tray["type"]=="D" and tray["result"]==0:
+            assert tray["scan"]==original_scan, (tray["scan"],original_scan)
+            original_scan=None
+        if phase in (6,7):
+            break
+        if tray and tray["type"] in ("R","Q","D"):
+            seq=tray["scan"]
+            if tray["type"]=="R":
+                tray,status=exchange(1,protocol.frame("S",1,seq,0))
+            elif tray["type"]=="D":
+                tray,status=exchange(1,protocol.frame("K",1,seq,tray["result"]))
+            else:
+                empty=scenario=="batch" and count>=len(BATCH_BOXES)
+                packets=[("B",1,seq,int(not empty),int(empty))]
+                if not empty:
+                    assert original_scan is None, "Cam1 catalog replaced during inspection"
+                    original_scan=seq
+                    packets.append(("T",1,seq,1,2260,1985,2,1,90))
+                packets.append(("E",1,seq,int(not empty)))
+                for packet in packets:
+                    tray,status=exchange(1,protocol.frame(*packet))
+                    assert tray["type"]=="A" and tray["code"]==0
+        if scenario!="offline":
+            link.next_io=0
+            cam.poll()
+            if bus.packet:
+                tray,status=exchange(2,bus.packet)
+                bus.packet=None
+            if cam.scan is not None:
+                occupied=(drops%2==1)
+                if occupied:
+                    assert (x,y)==(600,1950)
+                    inspection_rounds.add(cam.scan)
+                if scenario=="occupied":
+                    assert occupied, "unexpected initial Cam2 scan"
+                if occupied:
+                    expected_box=BATCH_BOXES[count] if scenario=="batch" else 3+shape
+                    label=SHAPES[(expected_box-1)%3]
+                    color="red" if expected_box<=3 else "blue"
+                    if scenario=="unstable" or (scenario=="retry" and len(inspection_rounds)==1):
+                        cam.observe("UNCERTAIN",(label,color),.61,(60,70,80,90))
+                    else:
+                        cam.observe("OK",(label,color),.92,(60,70,80,90))
+                else:
+                    cam.observe("EMPTY",None,0,None)
+        tray,status=exchange()
+    else:
+        raise AssertionError((scenario,status))
+    if scenario in ("stop","stop_recheck"):
+        assert phase==6 and count==0 and grabs==1 and status[8]=="operator_stop",status
+    elif scenario in ("stale","excess"):
+        assert phase==6 and status[8]=="release_unconfirmed",status
+        assert (count,grabs,drops,homes,x,y)==(0,1,1,0,1500,1950),status
+    elif scenario=="release":
+        assert phase==6 and status[8]=="release_unconfirmed",status
+        assert (count,grabs,drops,homes,x,y)==(0,1,0,1,1500,1950),status
+    else:
+        expected_count=len(BATCH_BOXES) if scenario=="batch" else 1
+        assert phase==7 and count==expected_count and drops==grabs==count*2,status
+        assert homes==expected_count+int(scenario=="release_rebase"),status
+        assert (x,y)==(1500,50) and original_scan is None,status
+        # Cam1 fixture always reports a cylinder. Only fallback should use it.
+        if scenario in ("offline","unstable"):
+            assert boxes==[2],boxes
+            if scenario=="unstable": assert len(inspection_rounds)>=3
+        else:
+            assert boxes==(BATCH_BOXES if scenario=="batch" else [3+shape]),boxes
+        if scenario=="retry": assert len(inspection_rounds)==2
+    print("PASS",scenario,shape,boxes,status[8:])
+
+if __name__=="__main__":
+    with tempfile.TemporaryDirectory() as root:
+        exe=build(Path(root))
+        for shape in (1,2,3):
+            simulate(exe,"once",shape)
+        for case in ("batch","retry","occupied","unstable","offline","stop","release","release_rebase",
+                     "overshoot","reopen","late","stale","excess","stop_recheck"):
+            simulate(exe,case)

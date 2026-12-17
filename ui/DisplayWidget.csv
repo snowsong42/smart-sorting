@@ -1,0 +1,13 @@
+PageID,WidgetName,Name    ,WriteAddr,Length,ParameterAddr,Length
+0,icon_0,icon_0,0x0140,2,0xFFFF,14
+0,icon_1,icon_1,0x0141,2,0xFFFF,14
+0,icon_2,icon_2,0x0142,2,0xFFFF,14
+0,icon_3,icon_3,0x0143,2,0xFFFF,14
+0,icon_4,icon_4,0x0144,2,0xFFFF,14
+0,icon_5,icon_5,0x0145,2,0xFFFF,14
+0,icon_6,icon_6,0x0146,2,0xFFFF,14
+0,icon_7,icon_7,0x0147,2,0xFFFF,14
+0,icon_8,icon_8,0x0148,2,0xFFFF,14
+0,icon_9,icon_9,0x0149,2,0xFFFF,14
+0,icon_10,icon_10,0x014A,2,0xFFFF,14
+0,icon_11,icon_11,0x014B,2,0xFFFF,14

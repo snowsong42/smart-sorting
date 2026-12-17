@@ -1,0 +1,385 @@
+#pragma once
+// Host-only hardware substitution. Distances in tenths of a millimetre.
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <iostream>
+#include <string>
+#include <vector>
+using std::min;
+using std::max;
+using pin_size_t=int;
+#include "config.h"
+
+struct Uart {
+  Uart(){}
+  Uart(int,int){}
+  int available(){return 0;}
+  int read(){return 0;}
+  void begin(int){}
+  void flush(){}
+  void write(const uint8_t*,unsigned){}
+  int availableForWrite(){return 64;}
+};
+struct Print {
+  template<class... T> void print(T...) {}
+  template<class... T> void println(T...) {}
+  int availableForWrite(){return 64;}
+  size_t write(const uint8_t*,size_t n){return n;}
+} Serial;
+Print& motionLog(){return Serial;}
+enum {PC0,PC1,PC4,PD14,PB8,PB9,PB10,PB11,PD5,PD6,PD8,PD9,PD0,PD1,
+      PE9,PA1,PA9,PA10,PA9_ALT1,PA10_ALT1,OUTPUT,HIGH,LOW=0,
+      INPUT_PULLUP,INPUT_PULLDOWN,HEX};
+uint32_t tick=100;
+uint32_t millis(){return tick;}
+void delay(unsigned ms){tick+=ms;}
+void delayMicroseconds(unsigned){}
+void noInterrupts(){}
+void interrupts(){}
+void pinMode(int,int){}
+int digitalRead(int){return 1;}
+struct I2C_TypeDef {uint32_t CR1=1,OAR1=0x8000;} port1,port2;
+auto I2C1=&port1,I2C2=&port2;
+struct Port {uint32_t PUPDR=0,IDR=0;} port;
+auto GPIOB=&port;
+struct TwoWire {
+  TwoWire(int,int){}
+  void begin(int,bool,bool){}
+  void onRequest(void(*)()){}
+  void onReceive(void(*)(int)){}
+  void write(uint8_t*,int){}
+  int available(){return 0;}
+  int read(){return 0;}
+};
+struct Servo {
+  int pulse=1150;
+  void attach(int,int){}
+  void writeMicroseconds(int v){pulse=v;}
+  int readMicroseconds(){return pulse;}
+};
+#include "common/logger.h"
+#include "drivers/camera.h"
+#include "drivers/display.h"
+#include "drivers/led.h"
+#include "drivers/servo.h"
+#include "drivers/usb.h"
+#include "drivers/zdt.h"
+#include "app/gantry.h"
+#include "app/geometry.h"
+#include "app/gripper.h"
+#include "app/homing.h"
+#include "app/lighting.h"
+#include "app/pick.h"
+#include "app/real_ui.h"
+#include "app/vision.h"
+#include "app/zaxis.h"
+#include "logic/console.h"
+#include "logic/recovery.h"
+#include "logic/startup.h"
+
+namespace Competition {void stop();}
+
+namespace {
+Motion mockMotion;
+Calibration mockCalibration{C::defaultXMaxTenths,C::defaultYMaxTenths};
+bool mockFault=false;
+FaultReason mockFaultReason=NoFault;
+Status mockStatus=Ready;
+bool mockXZeroValid=true,mockYZeroValid=true;
+int64_t mockXZero2=0,mockYZero2=0;
+uint16_t mockXyCurrentOverride=0;
+
+bool mockGripBaseKnown=true;
+bool mockGripHolding=false;
+int32_t mockGripSentNet=0;
+uint32_t mockGripperReadyMs=0;
+int32_t mockGripperBaseRaw=0;
+int32_t mockGripMinPulses=C::gripClosedNetPulses;
+int32_t mockGripMaxPulses=C::gripOpenNetPulses;
+uint16_t mockGripCurrentOverride=0,mockGripHoldOverride=0,mockGripCurrentSet=0;
+bool mockGripGestureRunning=false;
+uint8_t mockGripBootStep=0;
+bool mockGripperZeroValid=true;
+bool mockGripMotionRunning=false;
+HomeStage mockHomeStage=HomeIdle;
+Axis mockAxes[2]={{nullptr,0},{nullptr,1}};
+GripperFeedback mockGripper=[](){GripperFeedback g;g.flags=3;return g;}();
+
+int overshoot=0;
+uint32_t staleUntil=0;
+bool staleRelease=false,stopRecheck=false,overshootPick=false;
+int32_t x=C::parkXTenths,y=C::parkYTenths;
+int grabs=0,drops=0,homes=0,box=0;
+bool failOpen=false,recoverOpen=false,interruptDrop=false;
+
+Runtime::Query qActive=nullptr,qAborted=nullptr,qStopped=nullptr,qBusy=nullptr,qRecovery=nullptr;
+Runtime::TravelTargetSetter qTravel=nullptr;
+}
+
+const Motion& gantryMotion() {return mockMotion;}
+const Calibration& gantryCalibration() {return mockCalibration;}
+bool gantryFault() {return mockFault;}
+FaultReason gantryFaultReason() {return mockFaultReason;}
+Status gantryStatus() {return mockStatus;}
+void gantrySetFault(FaultReason reason) {mockFault=true;mockFaultReason=reason;mockStatus=Error;}
+void gantryClearFault() {mockFault=false;mockFaultReason=NoFault;}
+void gantrySetStatus(Status value) {mockStatus=value;}
+void gantrySetLimits(int32_t xMax,int32_t yMax) {mockCalibration.xMax=xMax;mockCalibration.yMax=yMax;}
+void gantryInvalidateZeros() {mockXZeroValid=mockYZeroValid=false;}
+void gantrySetXZero(int64_t value) {mockXZero2=value;mockXZeroValid=true;}
+void gantrySetYZero(int64_t value) {mockYZero2=value;mockYZeroValid=true;}
+bool gantryXZeroValid() {return mockXZeroValid;}
+bool gantryYZeroValid() {return mockYZeroValid;}
+int64_t gantryXZero2() {return mockXZero2;}
+int64_t gantryYZero2() {return mockYZero2;}
+uint16_t gantryXyCurrentOverride() {return mockXyCurrentOverride;}
+void gantrySetXyCurrentOverride(uint16_t value) {mockXyCurrentOverride=value;}
+
+bool gripBaseKnown() {return mockGripBaseKnown;}
+bool gripHolding() {return mockGripHolding;}
+int32_t gripperSentNet() {return mockGripSentNet;}
+uint32_t gripperReadyMs() {return mockGripperReadyMs;}
+int32_t gripperBaseRaw() {return mockGripperBaseRaw;}
+int32_t gripMinPulses() {return mockGripMinPulses;}
+int32_t gripMaxPulses() {return mockGripMaxPulses;}
+uint16_t gripCurrentOverrideMa() {return mockGripCurrentOverride;}
+uint16_t gripHoldOverrideMa() {return mockGripHoldOverride;}
+uint16_t gripCurrentSetMa() {return mockGripCurrentSet;}
+bool gripGestureRunning() {return mockGripGestureRunning;}
+uint8_t gripBootStep() {return mockGripBootStep;}
+bool gripperZeroValid() {return mockGripperZeroValid;}
+bool gripMotionRunning() {return mockGripMotionRunning;}
+void setGripBaseKnown(bool value) {mockGripBaseKnown=value;}
+void setGripHolding(bool value) {mockGripHolding=value;}
+void setGripperSentNet(int32_t value) {mockGripSentNet=value;}
+void setGripperReadyMs(uint32_t value) {mockGripperReadyMs=value;}
+void setGripperBaseRaw(int32_t value) {mockGripperBaseRaw=value;}
+void setGripMinPulses(int32_t value) {mockGripMinPulses=value;}
+void setGripMaxPulses(int32_t value) {mockGripMaxPulses=value;}
+void setGripCurrentOverrideMa(uint16_t value) {mockGripCurrentOverride=value;}
+void setGripHoldOverrideMa(uint16_t value) {mockGripHoldOverride=value;}
+void setGripCurrentSetMa(uint16_t value) {mockGripCurrentSet=value;}
+void setGripGestureRunning(bool value) {mockGripGestureRunning=value;}
+void setGripperZeroValid(bool value) {mockGripperZeroValid=value;}
+
+namespace Runtime {
+void setQueries(Query competitionActive,Query competitionAborted,
+                Query startupStopped,Query startupBusy) {
+  qActive=competitionActive;qAborted=competitionAborted;
+  qStopped=startupStopped;qBusy=startupBusy;
+}
+void setRecoveryQuery(Query query) {qRecovery=query;}
+void setTravelTargetSetter(TravelTargetSetter setter) {qTravel=setter;}
+bool active() {return qActive && qActive();}
+bool aborted() {return qAborted && qAborted();}
+bool stopped() {return qStopped && qStopped();}
+bool busy() {return qBusy && qBusy();}
+bool recoveryPending() {return qRecovery && qRecovery();}
+void setTravelTarget(int32_t tx,int32_t ty) {if(qTravel) qTravel(tx,ty);}
+}
+
+namespace Zdt {
+Axis (&axes())[2] {return mockAxes;}
+Axis& axis(uint8_t i) {return mockAxes[i];}
+GripperFeedback& gripper() {return mockGripper;}
+void begin(){}
+void serviceAxis(Axis& a){a.enabled=true;a.positionMs=a.speedMs=a.statusMs=tick;}
+void serviceGripperRx(){
+  mockGripper.speedMs=tick;
+  if((!staleRelease || drops==0) && tick>=staleUntil) mockGripper.flagsMs=tick;
+  if(stopRecheck && drops==1) {stopRecheck=false;Competition::stop();}
+}
+void requestClearAxes(){}
+}
+
+namespace Homing {
+HomeStage xyStage() {return mockHomeStage;}
+bool xyActive() {return mockHomeStage!=HomeIdle;}
+bool active() {return mockHomeStage!=HomeIdle;}
+bool completed() {return false;}
+bool failed() {return false;}
+Stage stage() {return Stage::Idle;}
+uint32_t homeStep() {return 0;}
+void service(){}
+void stop(){mockHomeStage=HomeIdle;}
+bool start(){mockHomeStage=HomeWaitFeedback;return true;}
+bool startXY(){mockHomeStage=HomeWaitFeedback;return true;}
+bool startGripper(Source,bool,int32_t){return true;}
+}
+
+void stopHoming(bool,FaultReason,const char*){mockHomeStage=HomeIdle;}
+bool homingRetryPending(){return false;}
+void cancelHomingRetry(){}
+void requestHoming(){assert(false && "unexpected homing");}
+bool homeGripperAfterDrop(){
+  assert(!mockGripHolding && ServoDriver::pulseUs()==C::servoStartUs);
+  ++homes;mockGripSentNet=0;return true;
+}
+bool homeGripperAtBoot(){assert(false && "unexpected boot homing");return false;}
+bool homeGripper(bool,int32_t){assert(false && "unexpected gripper homing");return false;}
+bool gripHomeInProgress(){return false;}
+void cancelGripperHome(){}
+bool gripActionAborted(){return Runtime::aborted();}
+bool gripperAtWorkingBase(){return !mockGripHolding && mockGripSentNet==0;}
+int32_t inspectionOpeningPulses(){return mockGripMaxPulses+C::stagePickOpenExtraPulses;}
+bool gripPreOpenToMax(){
+  assert(grabs%2==0);
+  assert(ServoDriver::pulseUs()==C::zPreOpenUs || ServoDriver::pulseUs()==C::zEdgePreOpenUs);
+  mockGripSentNet=mockGripMaxPulses;return true;
+}
+bool gripCloseUntilStall(){
+  if(grabs++%2) {
+    assert(x==C::stageXTenths && y==C::stageYTenths);
+    assert(ServoDriver::pulseUs()==C::stagePickMaxUs &&
+           mockGripSentNet==inspectionOpeningPulses()+(overshootPick?68:0));
+  } else {
+    assert(ServoDriver::pulseUs()==C::zProbeMaxUs && mockGripSentNet==mockGripMaxPulses);
+  }
+  mockGripHolding=true;mockGripSentNet=C::gripClosedNetPulses;return true;
+}
+bool gripNetSane(){return true;}
+bool syncGripNet(){return true;}
+void releaseGripHold(){mockGripHolding=false;}
+void gripRecoverDrive(){}
+void stopGripper(){}
+bool gripGoto(int32_t target,bool extra){
+  if(extra){
+    assert(!mockGripHolding && target==inspectionOpeningPulses());
+    mockGripSentNet=target+(overshootPick?68:0);return !overshootPick;
+  }
+  assert(target==mockGripMaxPulses);
+  if(drops%2==0){
+    assert(x==C::stageXTenths && y==C::stageYTenths);
+    if(failOpen){
+      assert(ServoDriver::pulseUs()==(homes?C::servoStartUs:C::stageReleaseUs));
+      mockGripHolding=false;
+      if(!recoverOpen || !homes){mockGripSentNet=696;return false;}
+    }else assert(mockGripHolding && ServoDriver::pulseUs()==C::stageReleaseUs);
+  }else{
+    assert(mockGripHolding && ServoDriver::pulseUs()==C::servoStartUs);
+    box=(x==1500 && y==50)?1:(x==1500 && y==600)?2:(x==1500 && y==1300)?3:
+        (x==900 && y==1950)?4:(x==240 && y==1950)?5:(x==0 && y==1950)?6:0;
+    assert(box);
+  }
+  if(staleRelease && staleUntil==1){staleRelease=false;staleUntil=tick+2500;}
+  ++drops;mockGripHolding=false;mockGripSentNet=target+overshoot;
+  return !overshoot;
+}
+bool moveGripToRaw(int32_t,uint16_t speed,bool,bool retract){
+  assert(retract && speed==C::gripRetractSpeedRpm && ServoDriver::pulseUs()==C::servoStartUs);
+  assert(x==C::stageViewXTenths && y==C::stageYTenths);
+  mockGripSentNet=0;return true;
+}
+namespace Recovery {
+bool pending(){return false;}
+bool request(){assert(false && "unexpected recovery");return false;}
+void cancel(){}
+uint32_t startedAtMs(){return 0;}
+void service(){assert(false && "unexpected recovery service");}
+Action plan(bool holding,uint8_t recoverStreak){
+  return (holding || recoverStreak>=kRecoverLimit) ? Action::Abort : Action::Retry;
+}
+}
+
+namespace Startup {
+void setCompetitionHandlers(Action,Action){}
+void begin(){}
+void service(){}
+void home(){}
+void stop(){}
+bool busy(){return false;}
+bool ready(){return true;}
+bool stopped(){return false;}
+const char* name(){return "READY";}
+void setResetCause(const char*){}
+const char* resetCause(){return "unknown";}
+}
+
+namespace RealUI {
+void begin(){}
+void serviceInput(){}
+void service(){}
+void refresh(){}
+void setCellProvider(CellProvider){}
+void setStopHandler(StopHandler){}
+}
+
+namespace Display {
+void begin(){}
+void service(){
+  if(interruptDrop && mockGripHolding && ServoDriver::pulseUs()>=C::stageReleaseUs &&
+     x==C::stageXTenths && y==C::stageYTenths){
+    interruptDrop=false;Competition::stop();
+  }
+}
+void writeWord(uint16_t,uint16_t){}
+void setBrightness(uint8_t){}
+bool writable(){return true;}
+bool readKey(uint16_t&){return false;}
+void acceptByte(uint8_t){}
+}
+
+namespace Usb {
+void begin(){}
+void service(){}
+void setLineHandler(LineHandler){}
+void enterRomDfu(){}
+}
+
+namespace Lighting {
+void begin(){}
+void setBrightness(uint8_t){}
+void setSuspended(bool){}
+void trayLight(){}
+void setCam2Light(bool){}
+void endVisionLighting(){}
+void setMeter(uint16_t,uint16_t,uint8_t,bool){}
+void requestRestore(){}
+void cancelRestore(){}
+void serviceDeferred(){}
+}
+void requestStripRestore(){}
+void cancelStripRestore(){}
+void serviceDeferred(){}
+
+void setCompetitionHandlers(CompetitionCommandHandler,CompetitionStatusHandler,
+                            CompetitionTravelHandler){}
+void usbCommand(const char*){}
+uint32_t watchInterval(){return 0;}
+void serviceCameraProbe(){}
+void printStatus(){}
+void reportConfig(){}
+bool machineBusy(){return false;}
+
+void serviceUi(){}
+void serviceGripperMotion(){}
+void serviceQueries(){}
+void serviceMotion(){}
+void refreshUi(){}
+void updateStatus(){}
+void notice(const char*){}
+void noticef(const char*,...){}
+void tenthsText(char* s,size_t,int32_t){*s=0;}
+int32_t toSteps(int16_t t){return t;}
+int16_t toTenths(int32_t s){return s;}
+int32_t xSteps(){return x;}
+int32_t ySteps(){return y;}
+bool readyForXyMove(){return !mockFault && ServoDriver::pulseUs()<=C::servoUpLimitUs;}
+bool stationary(){return !mockFault;}
+bool calibrated(){return true;}
+bool fresh(const Axis&){return true;}
+void stopMotion(){}
+void failMotion(FaultReason reason){gantrySetFault(reason);}
+int32_t motorPos(const Axis& a){return a.index?y:x;}
+bool moveCartesian(int32_t a,int32_t b){
+  assert(ServoDriver::pulseUs()<=C::servoUpLimitUs && !Runtime::aborted());
+  if(drops==1 && grabs==1) assert(b==C::stageYTenths);
+  x=a;y=b;return true;
+}
+void registerDriverHandlers(){}
+void registerGripperDriverHandlers(){}
+void requestGripperBoot(){}
+void serviceGripperBoot(){}
