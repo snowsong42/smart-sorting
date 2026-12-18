@@ -148,7 +148,7 @@ for name, data, src in BASES:
         "crc8_bitwise": ("%02X" % c_bit) if c_bit is not None else "NA",
         "fixed_frame_hex": " ".join("%02X" % b for b in data + [0x6B]),
         "crc8_frame_hex": " ".join("%02X" % b for b in data + [c_man]),
-        "basis": "manual 7.1 P109-110 table; " + src,
+        "basis": "manual 7.1 P109-110 table; " + src + ("; receive filter model applies to replies only" if name.startswith("rep_") else "; request frame (host->drive)"),
     })
 with (OUT / "crc8-vectors.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(vec_rows[0].keys()))
@@ -280,7 +280,7 @@ def test_class(data, mode):
 
 
 err_rows = []
-for name, data, src in BASES:
+for name, data, src in REPS:
     for kind in ("fixed", "crc8"):
         r = test_class(data, kind)
         e = r[kind]
@@ -303,7 +303,7 @@ with (OUT / "crc8-errors.csv").open("w", encoding="utf-8-sig", newline="") as f:
 
 # ---- stream tests: truncation / dropped byte / inserted byte / two frames ----
 stream_rows = []
-for name, data, src in BASES:
+for name, data, src in REPS:
     for kind, mk in (("fixed_0x6B", fixed_frame), ("crc8", crc8_frame)):
         frame = mk(data)
         good = frame
