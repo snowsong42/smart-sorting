@@ -149,10 +149,11 @@ constexpr uint32_t inspectionSearchBudgetMs=6000;
 
 // ===== 5 号盒推入 =====
 // 只有 5 号盒（蓝圆柱）在二次识别后改为推入：先高位到起点，降到推入高度，
-// 再沿 Y=190 向 +X 推到终点。omegaRoutes[4] 的坐标仍用于分类映射，但不再用于投放。
+// 再沿 Y=195（与复检台相同的既有路径）向 +X 推到终点。
+// omegaRoutes[4] 的坐标仍用于分类映射，但不再用于投放。
 constexpr uint8_t omegaPushBox=5;
 constexpr int16_t box5PushStartXTenths=1000;
-constexpr int16_t box5PushYTenths=1900;
+constexpr int16_t box5PushYTenths=1950;
 constexpr int16_t box5PushEndXTenths=1600;
 constexpr int16_t box5PushUs=1700;
 // 低位推块使用较慢速度；只允许走 box5PushStartX→box5PushEndX 的 +X 直线。
@@ -217,6 +218,8 @@ static_assert(box5PushStartXTenths>=0 && box5PushStartXTenths<box5PushEndXTenths
               box5PushEndXTenths<=defaultXMaxTenths,"box 5 push X outside travel");
 static_assert(box5PushYTenths>=0 && box5PushYTenths<=defaultYMaxTenths,
               "box 5 push Y outside travel");
+static_assert(box5PushYTenths==stageYTenths,
+              "box 5 push must stay on the existing stage Y path");
 static_assert(box5PushUs>servoUpLimitUs && box5PushUs<=zProbeMaxUs,
               "box 5 push Z outside push range");
 }
