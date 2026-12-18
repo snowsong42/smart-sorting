@@ -35,4 +35,7 @@ bool placeOnStage(int32_t stageX,int32_t stageY,int32_t viewX,int32_t viewY,
 bool pickupStage(int32_t tx,int32_t ty,PickCompletion& result);
 bool placeInBox(int32_t dropX,int32_t dropY,PickCompletion& result);
 bool returnStandby(int32_t parkX,int32_t parkY,PickCompletion& result);
+// 仅由 5 号盒分支调用：在高位合爪，移动到起点，降到推入高度，沿 +X 推到终点。
+// 该动作允许越过普通 1250 µs 横移限制，调用前必须已通过主流程的 5 号盒判定。
+bool pushFromInspection(int32_t startX,int32_t y,int32_t endX);
 bool ensureInspectionOpening();

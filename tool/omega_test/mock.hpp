@@ -112,7 +112,8 @@ int overshoot=0;
 uint32_t staleUntil=0;
 bool staleRelease=false,stopRecheck=false,overshootPick=false;
 int32_t x=C::parkXTenths,y=C::parkYTenths;
-int grabs=0,drops=0,homes=0,box=0;
+int grabs=0,drops=0,homes=0,pushes=0,box=0;
+bool mockStageOccupied=false;
 bool failOpen=false,recoverOpen=false,interruptDrop=false;
 
 Runtime::Query qActive=nullptr,qAborted=nullptr,qStopped=nullptr,qBusy=nullptr,qRecovery=nullptr;
@@ -226,18 +227,19 @@ bool gripActionAborted(){return Runtime::aborted();}
 bool gripperAtWorkingBase(){return !mockGripHolding && mockGripSentNet==0;}
 int32_t inspectionOpeningPulses(){return mockGripMaxPulses+C::stagePickOpenExtraPulses;}
 bool gripPreOpenToMax(){
-  assert(grabs%2==0);
   assert(ServoDriver::pulseUs()==C::zPreOpenUs || ServoDriver::pulseUs()==C::zEdgePreOpenUs);
   mockGripSentNet=mockGripMaxPulses;return true;
 }
 bool gripCloseUntilStall(){
-  if(grabs++%2) {
+  const bool stagePick=ServoDriver::pulseUs()==C::stagePickMaxUs;
+  if(stagePick) {
     assert(x==C::stageXTenths && y==C::stageYTenths);
-    assert(ServoDriver::pulseUs()==C::stagePickMaxUs &&
-           mockGripSentNet==inspectionOpeningPulses()+(overshootPick?68:0));
+    assert(mockGripSentNet==inspectionOpeningPulses()+(overshootPick?68:0));
+    mockStageOccupied=false;
   } else {
     assert(ServoDriver::pulseUs()==C::zProbeMaxUs && mockGripSentNet==mockGripMaxPulses);
   }
+  ++grabs;
   mockGripHolding=true;mockGripSentNet=C::gripClosedNetPulses;return true;
 }
 bool gripNetSane(){return true;}
@@ -251,13 +253,15 @@ bool gripGoto(int32_t target,bool extra){
     mockGripSentNet=target+(overshootPick?68:0);return !overshootPick;
   }
   assert(target==mockGripMaxPulses);
-  if(drops%2==0){
+  const bool stageDrop=x==C::stageXTenths && y==C::stageYTenths;
+  if(stageDrop){
     assert(x==C::stageXTenths && y==C::stageYTenths);
     if(failOpen){
       assert(ServoDriver::pulseUs()==(homes?C::servoStartUs:C::stageReleaseUs));
       mockGripHolding=false;
       if(!recoverOpen || !homes){mockGripSentNet=696;return false;}
     }else assert(mockGripHolding && ServoDriver::pulseUs()==C::stageReleaseUs);
+    mockStageOccupied=true;
   }else{
     assert(mockGripHolding && ServoDriver::pulseUs()==C::servoStartUs);
     box=(x==1500 && y==50)?1:(x==1500 && y==600)?2:(x==1500 && y==1300)?3:
@@ -376,8 +380,15 @@ void failMotion(FaultReason reason){gantrySetFault(reason);}
 int32_t motorPos(const Axis& a){return a.index?y:x;}
 bool moveCartesian(int32_t a,int32_t b){
   assert(ServoDriver::pulseUs()<=C::servoUpLimitUs && !Runtime::aborted());
-  if(drops==1 && grabs==1) assert(b==C::stageYTenths);
   x=a;y=b;return true;
+}
+bool startBox5PushMove(int32_t targetX){
+  assert(Runtime::active() && !Runtime::aborted() && !Runtime::stopped());
+  assert(ServoDriver::pulseUs()==C::box5PushUs);
+  assert(mockGripBaseKnown && !mockGripHolding && mockGripSentNet==0);
+  assert(x==C::box5PushStartXTenths && y==C::box5PushYTenths);
+  assert(targetX==C::box5PushEndXTenths);
+  x=targetX;box=5;mockStageOccupied=false;++pushes;return true;
 }
 void registerDriverHandlers(){}
 void registerGripperDriverHandlers(){}

@@ -57,6 +57,39 @@ bool lowerForInspectionDrop() {
   return true;
 }
 
+bool lowerForBox5Push() {
+  zHalted=false;
+  const int16_t start=ServoDriver::pulseUs();
+  if(zInterrupted() || !stationary() || !gripBaseKnown() || gripHolding() ||
+     gripMotionRunning() || gripGestureRunning() ||
+     start>C::servoUpLimitUs || start>=C::box5PushUs ||
+     ServoDriver::contactPin()>=0) {
+    noticef("BOX5 PUSH_Z_REFUSED us=%d",int(start));
+    return false;
+  }
+  int16_t us=start;
+  noticef("BOX5 PUSH_Z_DESCEND from=%d to=%d",int(start),int(C::box5PushUs));
+  while(us<C::box5PushUs) {
+    if(zInterrupted() || !stationary()) return false;
+    us=min<int16_t>(int16_t(us+C::zProbeStepUs),C::box5PushUs);
+    ServoDriver::writeUs(us);
+    serviceWhileWaiting(C::zProbeDwellMs);
+    if(zInterrupted() || !stationary()) return false;
+    if(ServoDriver::contactPin()>=0) {
+      serviceWhileWaiting(15);
+      if(zInterrupted() || !stationary()) return false;
+      if(ServoDriver::contactPin()>=0) {
+        noticef("BOX5 PUSH_Z_CONTACT %s us=%d",
+                ServoDriver::contactName(uint8_t(ServoDriver::contactPin())),
+                int(ServoDriver::pulseUs()));
+        return false;
+      }
+    }
+  }
+  noticef("BOX5 PUSH_Z us=%d",int(ServoDriver::pulseUs()));
+  return !zInterrupted() && ServoDriver::pulseUs()==C::box5PushUs;
+}
+
 bool zDescendToContact(int16_t preOpenUs,bool (*preOpen)(),int16_t maxUs) {
   zHalted=false;
   zLastBottom=false;

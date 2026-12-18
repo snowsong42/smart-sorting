@@ -615,6 +615,72 @@ bool placeInBox(int32_t dropX,int32_t dropY,PickCompletion& result) {
   return dropAtDestination(dropX,dropY,false,result);
 }
 
+bool pushFromInspection(int32_t startX,int32_t y,int32_t endX) {
+  if(startX!=toSteps(C::box5PushStartXTenths) || y!=toSteps(C::box5PushYTenths) ||
+     endX!=toSteps(C::box5PushEndXTenths)) {
+    notice("BOX5 PUSH_BLOCKED wrong points");
+    return false;
+  }
+  if(!Runtime::active()) { notice("BOX5 PUSH_BLOCKED competition not active"); return false; }
+  if(!gripBaseKnown() || gripHolding() || gripMotionRunning() || gripGestureRunning() ||
+     !readyForXyMove() || !stationary() || ServoDriver::contactPin()>=0) {
+    notice("BOX5 PUSH_BLOCKED pose not ready");
+    return false;
+  }
+  if(!gripperAtWorkingBase()) {
+    notice("BOX5 PUSH_CLOSE");
+    if(!openGripperToBase(true) || Runtime::aborted()) {
+      notice("BOX5 PUSH_CLOSE_FAILED");
+      return false;
+    }
+  }
+  if(!gripperAtWorkingBase() || gripHolding()) {
+    notice("BOX5 PUSH_CLOSE_UNCONFIRMED");
+    return false;
+  }
+  if(!goToPoint(startX,y)) {
+    noticef("BOX5 PUSH_APPROACH_FAILED x10=%d y10=%d",toTenths(xSteps()),toTenths(ySteps()));
+    return false;
+  }
+  if(Runtime::aborted()) return false;
+  if(!lowerForBox5Push()) {
+    notice("BOX5 PUSH_DESCEND_FAILED");
+    return false;
+  }
+  if(Runtime::aborted()) return false;
+  if(!syncGripNet() || !gripperAtWorkingBase() || ServoDriver::contactPin()>=0) {
+    notice("BOX5 PUSH_GRIP_OR_Z_UNCONFIRMED");
+    return false;
+  }
+  if(!startBox5PushMove(endX)) {
+    notice("BOX5 PUSH_START_FAILED");
+    return false;
+  }
+  const bool moved=waitForGantry(60000);
+  if(Runtime::aborted()) return false;
+  if(!moved || !xyAt(endX,y)) {
+    noticef("BOX5 PUSH_MOVE_FAILED x10=%d y10=%d target10=%d,%d",
+            toTenths(xSteps()),toTenths(ySteps()),toTenths(endX),toTenths(y));
+    return false;
+  }
+  if(!raiseServo()) {
+    notice("BOX5 PUSH_LIFT_FAILED");
+    return false;
+  }
+  if(Runtime::aborted()) return false;
+  if(!goToPoint(toSteps(C::parkXTenths),toSteps(C::parkYTenths))) {
+    notice("BOX5 PUSH_PARK_FAILED");
+    return false;
+  }
+  if(Runtime::aborted() || !stationary() || !gripperAtWorkingBase() ||
+     ServoDriver::pulseUs()>C::servoUpLimitUs) {
+    notice("BOX5 PUSH_END_POSE_INVALID");
+    return false;
+  }
+  noticef("BOX5 PUSH_DONE x10=%d y10=%d",toTenths(xSteps()),toTenths(ySteps()));
+  return true;
+}
+
 bool returnStandby(int32_t parkX,int32_t parkY,PickCompletion& result) {
   const bool parkStarted=moveCartesian(parkX,parkY);
   const bool rel=homeGripperAfterDrop();

@@ -8,6 +8,8 @@ struct Calibration {int32_t xMax=0,yMax=0;};
 struct Motion {
   bool running=false,stopping=false,active[2]={false,false};
   bool jog=false;
+  // 低位推块运动：禁止 serviceMotion 的自动补发/续推。
+  bool push=false;
   uint32_t startedMs=0,timeoutMs=0,stopStartedMs=0;
   uint32_t commandRepliesAtStart[2]={0,0};
   int32_t startPulse[2]={0,0};
@@ -69,7 +71,9 @@ void sendStop(bool includeGripper=true);
 void failMotion(FaultReason reason);
 void abortMotion(const char* why);
 void stopMotion();
-bool startMotorMove(int32_t d0,int32_t d1);
+bool startMotorMove(int32_t d0,int32_t d1,uint16_t speedRpm=C::speedRpm);
+// 仅用于 5 号盒推入：要求已处于指定起点、推入高度且空爪在基准，只允许 +X 单段运动。
+bool startBox5PushMove(int32_t targetX);
 bool moveCartesian(int32_t x,int32_t y);
 void jog(int8_t axis,int8_t direction,int16_t tenths);
 void tenthsText(char* out,size_t n,int32_t steps);

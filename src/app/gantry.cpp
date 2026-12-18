@@ -181,8 +181,9 @@ void abortMotion(const char* why) {
 
 void stopMotion() {sendStop();statusState=(faultState || !feedbackReady())?Error:Stopped;}
 
-bool startMotorMove(int32_t d0,int32_t d1) {
-  if(!stationary() || gripMotionRunning()) return false;
+bool startMotorMove(int32_t d0,int32_t d1,uint16_t speedRpm) {
+  if(!stationary() || gripMotionRunning() || speedRpm==0) return false;
+  motionState.push=false;
   const int32_t d[2]={d0,d1};
   const uint32_t big=max(uint32_t(abs32(d0)),uint32_t(abs32(d1)));
   if(big==0) {refreshUi();return true;}
@@ -218,7 +219,7 @@ bool startMotorMove(int32_t d0,int32_t d1) {
     motionState.retried[i]=false;
     motionState.commandRepliesAtStart[i]=Zdt::axes()[i].commandReplies;
     const uint16_t speed=max(uint16_t(1),
-       uint16_t((uint32_t(C::speedRpm)*abs32(d[i])+big/2)/big));
+       uint16_t((uint32_t(speedRpm)*abs32(d[i])+big/2)/big));
     if(!Zdt::sendPosition(Zdt::axes()[i],d[i],speed)) sentAll=false;
     const uint32_t estimate=uint32_t((uint64_t(abs32(d[i]))*60000)/
                                       (uint32_t(speed)*C::pulsesPerRev));
@@ -247,6 +248,39 @@ bool moveCartesian(int32_t x,int32_t y) {
   if(d0<INT32_MIN || d0>INT32_MAX || d1<INT32_MIN || d1>INT32_MAX) return false;
   if(!startMotorMove(int32_t(d0),int32_t(d1))) return false;
   if(Runtime::active()) Runtime::setTravelTarget(x,y);
+  return true;
+}
+
+// 整个低 Z 推块例外都封装在这里：只有指定起点、Y、终点和推入高度同时满足，
+// 且空爪在基准、机器静止时，才允许绕过 moveCartesian() 的 1250 µs 限制。
+bool startBox5PushMove(int32_t targetX) {
+  const int32_t x=xSteps(),y=ySteps();
+  const int32_t startX=toSteps(C::box5PushStartXTenths);
+  const int32_t lineY=toSteps(C::box5PushYTenths);
+  const int32_t endX=toSteps(C::box5PushEndXTenths);
+  const int32_t tolerance=toSteps(15);
+  if(!Runtime::active() || Runtime::aborted() || Runtime::stopped() ||
+     !calibrated() || !stationary() || gantryFault() ||
+     Homing::xyStage()!=HomeIdle ||
+     !gripBaseKnown() || gripHolding() || gripMotionRunning() || gripGestureRunning() ||
+     !gripperAtWorkingBase() || ServoDriver::pulseUs()!=C::box5PushUs ||
+     targetX!=endX || abs32(x-startX)>tolerance || abs32(y-lineY)>tolerance) {
+    noticef("BOX5 PUSH_MOVE_REFUSED x10=%d y10=%d z=%d target=%d",
+            toTenths(x),toTenths(y),int(ServoDriver::pulseUs()),toTenths(targetX));
+    return false;
+  }
+  const int32_t dx=targetX-x;
+  if(dx<=0) return false;
+  const int64_t d0=-int64_t(dx),d1=-int64_t(dx);
+  if(d0<INT32_MIN || d0>INT32_MAX || d1<INT32_MIN || d1>INT32_MAX ||
+     !startMotorMove(int32_t(d0),int32_t(d1),C::box5PushSpeedRpm)) {
+    notice("BOX5 PUSH_MOVE_START_FAILED");
+    return false;
+  }
+  motionState.push=true;
+  if(Runtime::active()) Runtime::setTravelTarget(targetX,y);
+  noticef("BOX5 PUSH_MOVE from10=%d,%d to10=%d,%d",
+          toTenths(x),toTenths(y),toTenths(targetX),toTenths(y));
   return true;
 }
 
@@ -342,7 +376,7 @@ void serviceMotion() {
         }
       }
     }
-    if(millis()-motionState.startedMs>800) {
+    if(!motionState.push && millis()-motionState.startedMs>800) {
       for(uint8_t i=0;i<2;++i) {
         Axis& a=Zdt::axes()[i];
         if(!motionState.active[i] || motionState.retried[i] || a.accepted ||

@@ -84,7 +84,8 @@ def run(process,scenario,shape):
     inspection_rounds=set()
     original_scan=None
     for i in range(1000):
-        phase,count,grabs,drops,homes,box,x,y=map(int,status[:8])
+        phase,count,grabs,drops,homes,pushes,box,x,y,stage=map(int,status[:10])
+        failure=status[10] if len(status)>10 else ""
         if len(boxes)<count:
             boxes.append(box)
         # omega once publishes D in the same tick that it enters Done.
@@ -117,7 +118,7 @@ def run(process,scenario,shape):
                 tray,status=exchange(2,bus.packet)
                 bus.packet=None
             if cam.scan is not None:
-                occupied=(drops%2==1)
+                occupied=bool(stage)
                 if occupied:
                     assert (x,y)==(600,1950)
                     inspection_rounds.add(cam.scan)
@@ -137,18 +138,23 @@ def run(process,scenario,shape):
     else:
         raise AssertionError((scenario,status))
     if scenario in ("stop","stop_recheck"):
-        assert phase==6 and count==0 and grabs==1 and status[8]=="operator_stop",status
+        assert phase==6 and count==0 and grabs==1 and failure=="operator_stop",status
     elif scenario in ("stale","excess"):
-        assert phase==6 and status[8]=="release_unconfirmed",status
+        assert phase==6 and failure=="release_unconfirmed",status
         assert (count,grabs,drops,homes,x,y)==(0,1,1,0,1500,1950),status
     elif scenario=="release":
-        assert phase==6 and status[8]=="release_unconfirmed",status
+        assert phase==6 and failure=="release_unconfirmed",status
         assert (count,grabs,drops,homes,x,y)==(0,1,0,1,1500,1950),status
     else:
-        expected_count=len(BATCH_BOXES) if scenario=="batch" else 1
-        assert phase==7 and count==expected_count and drops==grabs==count*2,status
-        assert homes==expected_count+int(scenario=="release_rebase"),status
+        expected_boxes=[2] if scenario in ("offline","unstable") else (
+            BATCH_BOXES if scenario=="batch" else [3+shape])
+        expected_count=len(expected_boxes)
+        expected_pushes=expected_boxes.count(5)
+        assert phase==7 and count==expected_count and pushes==expected_pushes,status
+        assert grabs==drops==count*2-expected_pushes,status
+        assert homes==expected_count-expected_pushes+int(scenario=="release_rebase"),status
         assert (x,y)==(1500,50) and original_scan is None,status
+        assert not stage,status
         # Cam1 fixture always reports a cylinder. Only fallback should use it.
         if scenario in ("offline","unstable"):
             assert boxes==[2],boxes
@@ -156,7 +162,7 @@ def run(process,scenario,shape):
         else:
             assert boxes==(BATCH_BOXES if scenario=="batch" else [3+shape]),boxes
         if scenario=="retry": assert len(inspection_rounds)==2
-    print("PASS",scenario,shape,boxes,status[8:])
+    print("PASS",scenario,shape,boxes,failure,"pushes",pushes,"stage",stage)
 
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as root:

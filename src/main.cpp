@@ -152,6 +152,10 @@ bool start(bool once) {
      !insideTravel(toSteps(C::stageXTenths),toSteps(C::stageYTenths)) || !insideTravel(xp,yp)) {
     motionLog().println("ERR omega box, standby or inspection platform outside travel");return false;
   }
+  if(!insideTravel(toSteps(C::box5PushStartXTenths),toSteps(C::box5PushYTenths)) ||
+     !insideTravel(toSteps(C::box5PushEndXTenths),toSteps(C::box5PushYTenths))) {
+    motionLog().println("ERR omega box 5 push points outside travel");return false;
+  }
   clearBatch();batch.singleItem=once;
   phase=Phase::Parking;
   setTravelTarget(xp,yp);
@@ -431,11 +435,26 @@ void sortInspected(const Vision::Target& target) {
     noticef("OMEGA WARN box=%u already placed=%u",unsigned(boxNumber),unsigned(batch.boxCount[index]));
   phase=Phase::Picking;
   previewRoute(boxNumber);
-  noticef("OMEGA SETTLE %ums before going back to the stage",
-          unsigned(C::inspectionSettleMs));
+  noticef("OMEGA SETTLE %ums before %s",unsigned(C::inspectionSettleMs),
+          boxNumber==C::omegaPushBox?"pushing box 5":"going back to the stage");
   serviceWhileWaiting(C::inspectionSettleMs);
   if(batch.abortFlag) {pause("operator_stop");return;}
-  if(!pickFromInspection(boxNumber)) {batch.pendingCode=0;return;}
+  if(boxNumber==C::omegaPushBox) {
+    noticef("OMEGA PUSH box=%u",unsigned(boxNumber));
+    if(!pushFromInspection(toSteps(C::box5PushStartXTenths),
+                           toSteps(C::box5PushYTenths),
+                           toSteps(C::box5PushEndXTenths))) {
+      batch.pendingCode=0;
+      if(batch.abortFlag) {pause("operator_stop");return;}
+      if(ServoDriver::pulseUs()>C::servoUpLimitUs && !raiseServo()) {
+        markStopped("z_lift_failed");return;
+      }
+      markStopped("box5_push_failed");
+      return;
+    }
+  } else if(!pickFromInspection(boxNumber)) {
+    batch.pendingCode=0;return;
+  }
   ++batch.boxCount[index];
   recordPlacement();
   batch.emptyCount=batch.retries=0;

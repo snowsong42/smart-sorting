@@ -56,6 +56,7 @@ int main(int argc,char **argv){
       std::cout<<'|';
     }
     std::cout<<int(Competition::phaseNumber())<<' '<<Competition::placedCount()<<' '<<grabs<<' '
-             <<drops<<' '<<homes<<' '<<box<<' '<<x<<' '<<y<<' '<<Competition::failureReason()<<std::endl;
+             <<drops<<' '<<homes<<' '<<pushes<<' '<<box<<' '<<x<<' '<<y<<' '
+             <<int(mockStageOccupied)<<' '<<Competition::failureReason()<<std::endl;
   }
 }
