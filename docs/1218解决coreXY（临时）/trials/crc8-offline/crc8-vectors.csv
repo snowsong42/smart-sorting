@@ -1,0 +1,23 @@
+﻿case,data_hex,crc8_manual_table,crc8_bitwise,fixed_frame_hex,crc8_frame_hex,basis
+req_position_0x36,01 36,3D,3D,01 36 6B,01 36 3D,manual 7.1 P109-110 table; query
+req_status_0x3A,01 3A,9E,9E,01 3A 6B,01 3A 9E,manual 7.1 P109-110 table; query
+req_speed_0x35,01 35,DF,DF,01 35 6B,01 35 DF,manual 7.1 P109-110 table; query
+req_current_0x27,01 27,FE,FE,01 27 6B,01 27 FE,manual 7.1 P109-110 table; query
+req_homeflags_0x3B,01 3B,C0,C0,01 3B 6B,01 3B C0,manual 7.1 P109-110 table; query
+req_homeflags_0x3C,01 3C,43,43,01 3C 6B,01 3C 43,manual 7.1 P109-110 table; query
+req_zero_coord_0x0A,01 0A 6D,BB,BB,01 0A 6D 6B,01 0A 6D BB,manual 7.1 P109-110 table; command
+req_clear_stall_0x0E,01 0E 52,7F,7F,01 0E 52 6B,01 0E 52 7F,manual 7.1 P109-110 table; command
+req_enable_0xF3,01 F3 AB 01 00,85,85,01 F3 AB 01 00 6B,01 F3 AB 01 00 85,manual 7.1 P109-110 table; command
+req_current_3000mA_0x45,01 45 66 00 0B B8,BC,BC,01 45 66 00 0B B8 6B,01 45 66 00 0B B8 BC,manual 7.1 P109-110 table; command
+req_home_trigger_0x9A,01 9A 02 00,78,78,01 9A 02 00 6B,01 9A 02 00 78,manual 7.1 P109-110 table; command
+req_rear_angle_10_0x5C,01 5C AC 00 00 0A,BC,BC,01 5C AC 00 00 0A 6B,01 5C AC 00 00 0A BC,manual 7.1 P109-110 table; command
+req_position_relative_0xFD,01 FD 00 00 64 0A 00 00 0D 48 02 00,08,08,01 FD 00 00 64 0A 00 00 0D 48 02 00 6B,01 FD 00 00 64 0A 00 00 0D 48 02 00 08,manual 7.1 P109-110 table; command
+req_home_config_0x4C,01 4C AE 00 02 00 00 14 00 00 61 A8 00 0A 03 20 00 1E 00,E5,E5,01 4C AE 00 02 00 00 14 00 00 61 A8 00 0A 03 20 00 1E 00 6B,01 4C AE 00 02 00 00 14 00 00 61 A8 00 0A 03 20 00 1E 00 E5,manual 7.1 P109-110 table; command
+manual_example_01_06_45,01 06 45,17,17,01 06 45 6B,01 06 45 17,manual 7.1 P109-110 table; manual P109 example
+rep_position_0x36,01 36 00 00 0C 80 00,FC,FC,01 36 00 00 0C 80 00 6B,01 36 00 00 0C 80 00 FC,manual 7.1 P109-110 table; reply
+rep_position_neg_0x36,01 36 01 00 0C 80 00,31,31,01 36 01 00 0C 80 00 6B,01 36 01 00 0C 80 00 31,manual 7.1 P109-110 table; reply
+rep_status_0x3A,01 3A 03,EC,EC,01 3A 03 6B,01 3A 03 EC,manual 7.1 P109-110 table; reply
+rep_speed_0x35,01 35 00 00 00,46,46,01 35 00 00 00 6B,01 35 00 00 00 46,manual 7.1 P109-110 table; reply
+rep_current_0x27,01 27 02 73,CE,CE,01 27 02 73 6B,01 27 02 73 CE,manual 7.1 P109-110 table; reply
+rep_homeflags_0x3C,01 3C 02 03,BD,BD,01 3C 02 03 6B,01 3C 02 03 BD,manual 7.1 P109-110 table; reply
+rep_fd_ack_0xFD,01 FD 02,68,68,01 FD 02 6B,01 FD 02 68,manual 7.1 P109-110 table; reply

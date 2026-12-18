@@ -1,0 +1,9 @@
+scenario,n,boundary,reported_out_before_boundary,fault,retry,stale_retry,first_boundary_ms,max_lateral_mm,max_reported_lateral_mm
+bad_pos_ack,204,0,92,0,10,10,,4.999,23.069
+cgi,204,0,0,204,0,0,,0.011,0.681
+cgp,204,0,0,204,0,0,,0.011,0.681
+clean,102,0,24,0,0,0,,0.042,11.287
+lost_ack,204,0,48,0,0,0,,0.042,11.287
+lost_fd,204,72,0,0,126,0,574,75.002,75.005
+no_pos,204,0,66,204,0,0,,0.042,18.752
+skip_first_pos,204,0,49,0,0,0,,0.042,11.287

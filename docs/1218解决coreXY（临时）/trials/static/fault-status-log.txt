@@ -1,0 +1,36 @@
+STATUS-NOW: MANUAL |  | None
+state=5 fault=1 x10=810 y10=1000 m1_flags=0xE3 m1_rpm=0 m2_flags=0x03 m2_rpm=0
+> log
+LOG lines=32
+[10929ms] INIT grip retry=1
+[11429ms] GRIP_HOME closing rpm=30 limit=350mA
+[11567ms] GRIP_HOME before_seek drive flags=0x01
+[11595ms] GRIP_HOME detect=260mA
+[11704ms] GRIP_HOME seek_start ack=0x82
+[11724ms] INIT grip retry=2
+[12224ms] GRIP_HOME closing rpm=30 limit=350mA
+[12362ms] GRIP_HOME before_seek drive flags=0x03
+[12415ms] GRIP_HOME detect=260mA
+[13299ms] GRIP_HOME seek=1 flags=0x3
+[13381ms] GRIP_HOME after_contact drive flags=0x03
+[13381ms] GRIP_HOME stop_raw=0 opening=0 pulses
+[16476ms] INIT failed=park; inspect, then home
+[63446ms] POS_FRAME_REJECT M1 raw=8398726
+[63506ms] POS_FRAME_REJECT M2 raw=4219104
+[63806ms] POS_FRAME_REJECT M1 raw=-1602214010
+[64226ms] POS_FRAME_REJECT M2 raw=-2134875936
+[108866ms] POS_FRAME_REJECT M2 raw=4219104
+[194126ms] POS_FRAME_REJECT M1 raw=-2147473530
+[196646ms] POS_FRAME_REJECT M1 raw=-2147473530
+[242366ms] POS_FRAME_REJECT M1 raw=4204422
+[244226ms] POS_FRAME_REJECT M2 raw=8413410
+[2328902ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100
+[2328902ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520
+[2472190ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100
+[2472190ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520
+[2661678ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100
+[2661678ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520
+[2972083ms] MOVE_NO_ACK M2; no fault, stillness decides
+[2973223ms] MOVE_DONE_NO_ACK position reached; 0xFD ack missing
+[3348375ms] FAULT=1
+[3348375ms] STALL M1 flags=0x09 rpm=0 XY10=810,1000
