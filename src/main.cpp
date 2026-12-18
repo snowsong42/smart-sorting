@@ -446,10 +446,10 @@ void sortInspected(const Vision::Target& target) {
                            toSteps(C::box5PushEndXTenths))) {
       batch.pendingCode=0;
       if(batch.abortFlag) {pause("operator_stop");return;}
-      if(ServoDriver::pulseUs()>C::servoUpLimitUs && !raiseServo()) {
-        markStopped("z_lift_failed");return;
-      }
-      markStopped("box5_push_failed");
+      // 不停机规则：5号推入失败走统一恢复流程，不直接 markStopped；
+      // 本次推入失败不累计触发连续恢复上限。
+      batch.recoverStreak=0;
+      pause("box5_push_failed");
       return;
     }
   } else if(!pickFromInspection(boxNumber)) {
