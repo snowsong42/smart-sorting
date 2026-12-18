@@ -285,6 +285,7 @@ bool recoverTravelFeedback(int32_t tx,int32_t ty) {
     }
     delay(1);
   }
+  // 超时只表示停稳尚未确认。上层须保留当前任务，等反馈可信再恢复，不能停批或盲补位移。
   notice("OMEGA LINK_TIMEOUT no verified stop");
   return false;
 }
@@ -418,6 +419,7 @@ bool dropAtDestination(int32_t dropX,int32_t dropY,bool toStage,PickCompletion& 
             long(gripperSentNet()),unsigned(opened));
   else noticef("PICK_DROP_OPEN target=%ld feedback unavailable",long(dropOpening));
   if(!opened) {
+    // 释放未确认时保持当前姿态，交给 Omega 自动复核，不能当作投放成功或整批终止。
     result.releaseUnconfirmed=true;
     if(toStage) notice("STAGE release unconfirmed; holding XY/Z");
     else requestStripRestore();

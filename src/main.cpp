@@ -87,6 +87,8 @@ void clearBatch() {
   batch.recoverStreak=0;
   Vision::clearIgnoredTarget();
 }
+// Omega 不停机约束：可恢复异常只能中止当前动作，不能让整批停在 PAUSED 等待人工重启。
+// 保留持物状态与当前阶段，确认停稳、反馈和坐标可信后原地恢复。操作者 STOP 始终优先。
 void markStopped(const char *why="operator_stop") {
   Lighting::endVisionLighting();
   batch.pendingCode=0;
@@ -116,6 +118,7 @@ void pause(const char *why) {
   motionLog().print("OMEGA RECOVER reason=");motionLog().print(why);
   motionLog().println(" -> check gripper before rescan");
   noticef("OMEGA recover from %s",why);
+  // TODO：抬升或空爪校准暂时失败要自动复核。未确认 Z 安全前保持 XY 静止。
   if(ServoDriver::pulseUs()>C::servoUpLimitUs && !raiseServo()) {markStopped(batch.abortFlag?"operator_stop":"z_lift_failed");return;}
   if(batch.abortFlag) {markStopped();return;}
   if(Recovery::plan(gripHolding(),batch.recoverStreak)==Recovery::Action::Abort) {
@@ -244,6 +247,7 @@ bool resetForRetry(PickLeg leg,bool approachFailed) {
   if(gantryFault()) {
     if(!approachFailed) return false;
     const bool stall=gantryFaultReason()==StallM1 || gantryFaultReason()==StallM2;
+    // TODO：托盘接近时的可恢复堵转也需停稳后原地清障，不能因阶段不同就放弃整批或自动回零。
     if(stall && (handoff || scan!=Scan::Inspection)) return false;
     if(!stall && gantryFaultReason()!=MoveTimeout) return false;
     if(!clearApproachFaultInPlace()) return false;
@@ -270,9 +274,11 @@ bool resetForRetry(PickLeg leg,bool approachFailed) {
 bool confirmPick(const PickCompletion& result,PickLeg leg) {
   const bool toStage=leg!=PickLeg::StageToBox;
   if(batch.abortFlag) {pause("operator_stop");return false;}
+  // TODO：校准或释放未确认时先复核，空爪才可重校。持物不松爪，未确认投放不计数，不能直接停批。
   if(result.gripCalibrationFailed) {markStopped("grip_rebase_failed");return false;}
   if(result.releaseUnconfirmed) {markStopped("release_unconfirmed");return false;}
   if(result.liftFailed) {pause("z_lift_failed_holding_xy");return false;}
+  // TODO：短时失联应等双轴反馈恢复后续跑当前阶段。基准确实丢失时禁止沿用旧坐标。
   if(gantryFault() && gantryFaultReason()==LostFeedback) {
     pause(calibrated()?"xy_feedback_unverified":"xy_reference_lost");
     return false;
@@ -298,6 +304,7 @@ bool confirmPick(const PickCompletion& result,PickLeg leg) {
     noticef("OMEGA SKIP_ITEM retries exhausted (%s); scanning again",
             gantryFault() && (gantryFaultReason()==StallM1 || gantryFaultReason()==StallM2)
             ?"stall":"xy_unconfirmed");
+    // TODO：单件重试耗尽不能停批。检查恢复结果，复检台未清空时不能切回取新件。
     resetForRetry(leg,false);
     if(batch.abortFlag) {pause("operator_stop");return false;}
     batch.retries=0;
@@ -460,6 +467,7 @@ void sortInspected(const Vision::Target& target) {
   batch.emptyCount=batch.retries=0;
   const bool inspectionDone=target.camera==1 || Vision::complete(0,Channel::Inspection);
   const bool trayDone=Vision::complete(0,Channel::Tray);
+  // 投放已记账，回执失败只能补通信，不能重复投放、重复计数或停批。
   if(!inspectionDone || !trayDone) {pause("camera_result_failed");return;}
   motionLog().print("OMEGA PLACED count=");motionLog().println(batch.placed);
   if(batch.singleItem || batch.placed>=C::omegaBatchSize) {
@@ -550,6 +558,7 @@ void service() {
       if(!calibrated()) {markStopped("xy_reference_lost");return;}
       if(gantryFault()) {
         if(!retryPoseSafe() || !clearApproachFaultInPlace()) {
+          // TODO：一次清障未确认不能终止 Omega。保持停稳并重新核验双轴，禁止盲发位移。
           markStopped(batch.abortFlag?"operator_stop":"xy_fault_unverified");
           return;
         }
@@ -574,6 +583,7 @@ void service() {
   Vision::Target target;
   if(Vision::selected(target,channel)) {
     if(scan==Scan::EmptyInspection) {
+      // TODO：复检台疑似有物应自动复查并处理台上物块，不能停批或继续叠放。
       markStopped("inspection_platform_occupied");
       return;
     }
@@ -616,6 +626,7 @@ void service() {
 
   const bool keepLooking=scan==Scan::Inspection && scene==3 &&
                          int32_t(inspectionDeadline-millis())>0;
+  // 超时或识别不稳可恢复，重试耗尽也不能让整批停机，不能把通信失败计为空盘。
   if(batch.sceneRetries<C::cameraMaxSceneRetries || keepLooking) {
     ++batch.sceneRetries;
     noticef("OMEGA RETRY stage=%s scene=%u n=%u%s",scanName(),unsigned(scene),

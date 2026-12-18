@@ -28,6 +28,7 @@ bool pending() {return recoveryPendingState;}
 uint32_t startedAtMs() {return recoveryStartedMsState;}
 
 Action plan(bool holding,uint8_t recoverStreak) {
+  // TODO：持物要求保夹，连续失败应退避复核。两者都不能单独作为可恢复异常停批的理由。
   return (holding || recoverStreak>=kRecoverLimit) ? Action::Abort : Action::Retry;
 }
 
