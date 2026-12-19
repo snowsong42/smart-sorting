@@ -1,0 +1,97 @@
+=== session 2026-12-20 01:18:28 port=COM9 ===
+>>> go 20 190
+--- host 01:18:30 ---
+go 20 190
+GO XY10=200,1900
+> >>> reboot
+--- device detached ---
+!!! USB detached as expected
+=== reconnected on COM9 ===
+--- host 01:18:36 ---
+[2045ms] HOME_WAIT display X=162.0mm then Y=0
+[2369ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[2376ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[3050ms] HOME_X_CONFIG M1- M2-
+[3137ms] HOME_9A_SENT immediate trigger
+[3137ms] HOME_X_RUNNING
+=== session 2026-12-20 01:18:41 port=COM9 ===
+--- host 01:18:42 ---
+[11120ms] HOME_Y_CONFIG M1+ M2-
+[11207ms] HOME_9A_SENT immediate trigger
+[11207ms] HOME_Y_RUNNING
+>>> status
+--- host 01:18:44 ---
+status
+INIT=XY STATE=3 FAULT=0 HOME_STAGE=5 STEP=4 MOVING=0 CAL=0 RESET=reset pin
+XY10=1620,-537 Z_US=1150 GRIP_NET=0 BASE_OK=0 HOLD=0 GRIP_mA=0 GRIP_FLAGS=03
+M1=01/0 M2=01/0 (flags/rpm) UI_RX=343 TOUCH=0 BAD_CRC=0
+OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason=
+> >>> log
+--- host 01:18:45 ---
+log
+LOG lines=20
+[33ms] CRC8 drivers ready
+[42ms] BOOT reset_cause=reset pin
+[42ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100
+[42ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520
+[42ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0
+[42ms] INIT WAIT auto_home=1 auto_omega=0
+[1082ms] GRIP_BOOT stop clear limit=800mA
+[2045ms] HOME_WAIT display X=162.0mm then Y=0
+[2369ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[2376ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[3050ms] HOME_X_CONFIG M1- M2-
+[3137ms] HOME_9A_SENT immediate trigger
+[3137ms] HOME_X_RUNNING
+[9607ms] HOME_CONTACT X first=M1 why=homing-done seek_ms=6470 peak_mA=M1:527 M2:515
+[9638ms] HOME_PEER_CLEAN no interrupt needed
+[10519ms] HOME_ZERO_SETTLE dM1=0 dM2=-2 after=661ms
+[10519ms] HOME_X_MAX_SET
+[11120ms] HOME_Y_CONFIG M1+ M2-
+[11207ms] HOME_9A_SENT immediate trigger
+[11207ms] HOME_Y_RUNNING
+> === session 2026-12-20 01:19:17 port=COM9 ===
+>>> log
+--- host 01:19:19 ---
+log
+LOG lines=32
+[3137ms] HOME_9A_SENT immediate trigger
+[3137ms] HOME_X_RUNNING
+[9607ms] HOME_CONTACT X first=M1 why=homing-done seek_ms=6470 peak_mA=M1:527 M2:515
+[9638ms] HOME_PEER_CLEAN no interrupt needed
+[10519ms] HOME_ZERO_SETTLE dM1=0 dM2=-2 after=661ms
+[10519ms] HOME_X_MAX_SET
+[11120ms] HOME_Y_CONFIG M1+ M2-
+[11207ms] HOME_9A_SENT immediate trigger
+[11207ms] HOME_Y_RUNNING
+[20088ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=8880 peak_mA=M1:933 M2:1123
+[20177ms] HOME_PEER_CLEAN no interrupt needed
+[20879ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=481ms
+[22880ms] HOME_ZERO_REST dY=2 pulses dM1=-12 dM2=26 after=2000ms
+[22880ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=18837 seekX=6470 seekY=8880
+[22880ms] GRIP_HOME closing rpm=30 limit=350mA
+[23018ms] GRIP_HOME before_seek drive flags=0x03
+[23046ms] GRIP_HOME detect=260mA
+[24510ms] GRIP_HOME no progress ms=1185 n=11 min=266 avg=266 peak=267 raw=-2
+[24510ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+[24530ms] INIT grip retry=1 why=no_progress
+[25030ms] GRIP_HOME closing rpm=30 limit=350mA
+[25168ms] GRIP_HOME before_seek drive flags=0x03
+[25196ms] GRIP_HOME detect=260mA
+[26660ms] GRIP_HOME no progress ms=1185 n=11 min=267 avg=267 peak=269 raw=-4
+[26660ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+[26680ms] INIT grip retry=2 why=no_progress
+[27180ms] GRIP_HOME closing rpm=30 limit=350mA
+[27318ms] GRIP_HOME before_seek drive flags=0x01
+[27346ms] GRIP_HOME detect=260mA
+[28810ms] GRIP_HOME no progress ms=1185 n=11 min=266 avg=266 peak=267 raw=-2
+[28810ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+[28830ms] INIT failed=grip; inspect, then home
+> >>> status
+--- host 01:19:20 ---
+status
+INIT=MANUAL STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin
+XY10=1620,0 Z_US=1150 GRIP_NET=0 BASE_OK=0 HOLD=0 GRIP_mA=267 GRIP_FLAGS=03
+M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0
+OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason=
+> 

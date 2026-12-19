@@ -1,0 +1,69 @@
+=== session 2026-12-20 01:15:50 port=COM9 ===
+>>> go 80 195
+--- host 01:15:52 ---
+go 80 195
+GO XY10=800,1950
+> >>> go 150 5
+--- host 01:15:54 ---
+go 150 5
+ERR busy; status or stop
+> >>> go 20 100
+--- host 01:15:55 ---
+go 20 100
+ERR busy; status or stop
+> >>> go 161 0
+--- host 01:15:57 ---
+go 161 0
+ERR busy; status or stop
+> >>> go 150 5
+--- host 01:15:58 ---
+go 150 5
+ERR busy; status or stop
+> [167475ms] MOVE_DONE_TOLERANCE why=0x2 dP=5/-13 after=6267ms
+>>> status
+--- host 01:16:00 ---
+status
+INIT=MANUAL STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin
+XY10=801,1949 Z_US=1150 GRIP_NET=0 BASE_OK=0 HOLD=0 GRIP_mA=239 GRIP_FLAGS=03
+M1=03/0 M2=01/0 (flags/rpm) UI_RX=4809 TOUCH=0 BAD_CRC=0
+OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason=
+> === session 2026-12-20 01:16:15 port=COM9 ===
+>>> go 150 5
+--- host 01:16:17 ---
+go 150 5
+GO XY10=1500,50
+> === session 2026-12-20 01:16:25 port=COM9 ===
+>>> go 20 100
+--- host 01:16:27 ---
+go 20 100
+GO XY10=200,1000
+> === session 2026-12-20 01:16:34 port=COM9 ===
+>>> go 161 0
+--- host 01:16:36 ---
+go 161 0
+GO XY10=1610,0
+> === session 2026-12-20 01:16:44 port=COM9 ===
+>>> go 150 5
+--- host 01:16:46 ---
+go 150 5
+GO XY10=1500,50
+> === session 2026-12-20 01:16:53 port=COM9 ===
+>>> go 80 195
+--- host 01:16:56 ---
+go 80 195
+GO XY10=800,1950
+> [225454ms] MOVE_NO_ACK M2; no fault, stillness decides
+=== session 2026-12-20 01:17:04 port=COM9 ===
+>>> go 150 5
+--- host 01:17:06 ---
+go 150 5
+GO XY10=1500,50
+> === session 2026-12-20 01:17:13 port=COM9 ===
+>>> status
+--- host 01:17:15 ---
+status
+INIT=MANUAL STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin
+XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=0 HOLD=0 GRIP_mA=239 GRIP_FLAGS=03
+M1=03/0 M2=03/0 (flags/rpm) UI_RX=6909 TOUCH=0 BAD_CRC=0
+OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason=
+> 
