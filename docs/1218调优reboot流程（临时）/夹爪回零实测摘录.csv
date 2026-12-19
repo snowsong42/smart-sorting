@@ -1,0 +1,7 @@
+session,attempt,home_start_ms,detect_log_ms,no_progress_ms,still_ms,limit_mA,detect_mA,avg_mA,peak_mA,raw_counts,home_flags_3B,seek,exit_ms,exit_event
+pre_reboot,1,7907,8073,9397,1035,350,260,270,274,0,0x07,0,9417,retry_1
+pre_reboot,2,9917,10083,11407,1035,350,260,271,272,0,0x07,0,11427,retry_2
+pre_reboot,3,11927,12093,13417,1035,350,260,271,274,0,0x07,0,13437,failed_grip
+soft_reboot,1,7877,8043,9367,1035,350,260,270,272,-2,0x07,0,9387,retry_1
+soft_reboot,2,9887,10053,11377,1035,350,260,270,271,-2,0x07,0,11397,retry_2
+soft_reboot,3,11897,12063,13387,1035,350,260,269,270,0,0x07,0,13407,failed_grip

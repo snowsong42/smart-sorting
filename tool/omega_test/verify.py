@@ -37,6 +37,11 @@ def build(tmp):
     for i in range(12):
         assert f"icon_{i}:0xFFFF,2,0x{0x140+i:04X}," in cfg
     print("PASS startup combinations, retry, STOP, REAL screen binding")
+    seek = tmp/"grip_seek_test.exe"
+    subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
+                    str(HERE/"grip_seek_test.cpp"),"-o",str(seek)],check=True)
+    subprocess.run([str(seek)],check=True)
+    print("PASS grip seek judge replay (no progress, thresholds, isolation)")
     crc8 = tmp/"crc8_test.exe"
     subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
                     str(HERE/"crc8_test.cpp"),"-o",str(crc8)],check=True)

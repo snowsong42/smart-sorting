@@ -48,8 +48,9 @@ int digitalRead(int){return 1;}
 #include "logic/startup.h"
 
 int runs=0,homes=0,grips=0,parks=0,badGrip=0;
-bool interruptGrip=false,interruptPark=false;
+bool interruptGrip=false,interruptPark=false,hardFailGrip=false;
 HomeStage homingStage=HomeIdle;
+Homing::SeekOutcome gripOutcome=Homing::SeekOutcome::Found;
 
 void notice(const char*){}
 void noticef(const char*,...){}
@@ -77,8 +78,12 @@ bool startXY(){++homes;homingStage=HomeWaitFeedback;return true;}
 bool startGripper(Source,bool,int32_t){
   ++grips;
   if(interruptGrip) Startup::stop();
+  if(hardFailGrip) {gripOutcome=SeekOutcome::DriverFailed;return false;}
+  gripOutcome=SeekOutcome::Found;
   return grips>badGrip;
 }
+SeekOutcome lastGripperSeekOutcome(){return gripOutcome;}
+void resetGripperBootRetry(){}
 bool active(){return homingStage!=HomeIdle;}
 void service(){}
 void stop(){homingStage=HomeIdle;}
@@ -109,7 +114,8 @@ void settle() {
 }
 void reset(bool autohome=true,bool autorun=true) {
   runs=homes=grips=parks=badGrip=0;
-  interruptGrip=interruptPark=false;
+  interruptGrip=interruptPark=hardFailGrip=false;
+  gripOutcome=Homing::SeekOutcome::Found;
   C::autoHomingOnBoot=autohome;
   C::autoOmegaAfterHome=autorun;
   Startup::begin();
@@ -142,4 +148,7 @@ int main() {
   reset();interruptPark=true;settle();assert(Startup::stopped()&&!runs);
   reset();badGrip=2;settle();assert(grips==3&&runs==1);
   reset();badGrip=5;settle();assert(grips==3&&!runs&&!parks);
+  // 驱动明确失败（0x3B 失败位）：不盲目重试，一次即转 MANUAL。
+  reset();hardFailGrip=true;settle();
+  assert(grips==1&&!runs&&!parks&&!Startup::ready());
 }

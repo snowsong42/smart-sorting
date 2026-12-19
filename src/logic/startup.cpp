@@ -25,6 +25,7 @@ const char* resetCauseText="unknown";
 void fail(const char *reason) {
   step=Step::Manual;
   autoRun=false;
+  Homing::resetGripperBootRetry();   // Startup 周期结束：清空软阈值重试上下文
   noticef("INIT failed=%s; inspect, then home",reason);
   requestStripRestore();
 }
@@ -49,6 +50,7 @@ bool stopped() {return step==Step::Stopped;}
 
 void begin() {
   autoRun=C::autoOmegaAfterHome;
+  Homing::resetGripperBootRetry();
   step=C::autoHomingOnBoot?Step::Wait:Step::Manual;
   due=millis()+C::bootHomingDelayMs;
   noticef("INIT %s auto_home=%u auto_omega=%u",name(),unsigned(C::autoHomingOnBoot),unsigned(autoRun));
@@ -63,6 +65,7 @@ void home() {
     return;
   }
   retries=0;
+  Homing::resetGripperBootRetry();
   due=millis();
   step=Step::Wait;
   notice("INIT home");
@@ -76,6 +79,7 @@ void stop() {
   Recovery::cancel();
   stopZMotion();
   cancelGripperHome();
+  Homing::resetGripperBootRetry();
   if(Runtime::active() && stopCompetition) stopCompetition();
   else if(Homing::xyStage()!=HomeIdle) stopHoming(false,NoFault,"operator stop");
   else stopMotion();
@@ -102,9 +106,15 @@ void service() {
       const bool ok=Homing::startGripper(Homing::Source::Boot);
       if(stopped()) return;
       if(!ok) {
-        if(++retries>=3 || (Zdt::gripper().homeFlags&0x30)) {fail("grip");return;}
+        // 先分原因再重试：驱动明确失败/未退出回零/保护置位不盲目重试。
+        const Homing::SeekOutcome outcome=Homing::lastGripperSeekOutcome();
+        const bool hard=outcome==Homing::SeekOutcome::DriverFailed ||
+                        outcome==Homing::SeekOutcome::StillHoming ||
+                        (Zdt::gripper().homeFlags&0x30)!=0;
+        if(++retries>=3 || hard) {fail("grip");return;}
         due=millis()+C::gripBootRetryMs;
-        noticef("INIT grip retry=%u",unsigned(retries));
+        noticef("INIT grip retry=%u why=%s",unsigned(retries),
+                Homing::seekOutcomeText(outcome));
         return;
       }
       step=Step::Park;
@@ -116,6 +126,7 @@ void service() {
       if(stopped()) return;
       if(!ok || !stationary() || !gripperAtWorkingBase()) {fail("park");return;}
       step=Step::Ready;
+      Homing::resetGripperBootRetry();
       requestStripRestore();
       notice("INIT READY");
       // 每次上电只允许一次自动启动。

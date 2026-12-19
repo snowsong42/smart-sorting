@@ -1,6 +1,7 @@
 #include "config.h"
 #include "app/gantry.h"
 #include "app/gripper.h"
+#include "app/grip_seek.h"
 #include "app/homing.h"
 #include "app/lighting.h"
 #include "app/pick.h"
@@ -526,18 +527,16 @@ void serviceHoming() {
 namespace {
 bool homeRunning=false,homeCancelled=false;
 enum class GripHomeSource { Manual, Boot, AfterDrop };
-constexpr int16_t kContactRpm=5;
+using Homing::CurrentSamples;
+using Homing::GripSeekJudge;
+using Homing::SeekOutcome;
+using Homing::kGripContactRpm;
 
-struct CurrentSamples {
-  uint32_t sum=0,count=0;
-  uint16_t peak=0;
-  void add(uint16_t ma) {sum+=ma;++count;peak=max(peak,ma);}
-  void report(const char* stage) const {
-    noticef("GRIP_CURRENT %s n=%lu avg=%lu peak=%u mA",stage,
-            static_cast<unsigned long>(count),
-            static_cast<unsigned long>(count?sum/count:0),unsigned(peak));
-  }
-};
+void reportSamples(const CurrentSamples& samples,const char* stage) {
+  noticef("GRIP_CURRENT %s n=%lu min=%u avg=%lu peak=%u mA",stage,
+          static_cast<unsigned long>(samples.count),unsigned(samples.min),
+          static_cast<unsigned long>(samples.average()),unsigned(samples.peak));
+}
 
 void gripYield(uint32_t ms) {gripWait(ms);}
 bool gripCancelled() {return gripActionAborted();}
@@ -624,92 +623,113 @@ bool verifyDriveReady(const char* phase) {
 }
 
 bool softerBootRetry=false;
+SeekOutcome lastSeekOutcome=SeekOutcome::Cancelled;
+
+// 上次寻挡若未正常退出，驱动可能仍在回零；先中断并确认已退出，未确认不重发。
+bool ensureNotHoming() {
+  for(uint8_t n=0;n<3 && !gripActionAborted();++n) {
+    waitGripBusQuiet();
+    if(gripActionAborted()) return false;
+    const uint32_t before=Zdt::gripper().homeFlagsMs;
+    Zdt::queryGripper(0x3B);gripWait(35);
+    if(Zdt::gripper().homeFlagsMs==before) return false;  // 无应答，不重发
+    if(!(Zdt::gripper().homeFlags&0x04)) return true;     // 已不在回零
+    Zdt::interruptGripper();
+    notice("GRIP_HOME pre_seek 0x9C; drive still homing");
+    gripWait(300);
+  }
+  return false;
+}
 
 bool seekClosedLimit(bool probeCurrent,bool fromBoot) {
   const uint16_t detectMa=fromBoot && softerBootRetry?C::gripBootRetryDetectMa:C::gripHomeDetectMa;
   softerBootRetry=false;
   if(fromBoot) noticef("GRIP_HOME detect=%umA",unsigned(detectMa));
   const uint32_t timeout=C::gripHomeSeekMs;
-  if(!applyGripSetting(Zdt::GripSetting::RearAngle,10,"rear_angle")) return false;
+  if(!ensureNotHoming()) {
+    lastSeekOutcome=SeekOutcome::StillHoming;
+    notice("GRIP_HOME pre_seek not confirmed idle");
+    return false;
+  }
+  if(!applyGripSetting(Zdt::GripSetting::RearAngle,10,"rear_angle")) {
+    lastSeekOutcome=SeekOutcome::Silent;return false;
+  }
   gripWait(20);
-  if(!applyGripHomeConfig(detectMa,"seek_config")) return false;
+  if(!applyGripHomeConfig(detectMa,"seek_config")) {
+    lastSeekOutcome=SeekOutcome::Silent;return false;
+  }
   gripWait(60);
   const uint8_t startResult=sendGripSettingOnce(Zdt::GripSetting::HomeStart,0,100);
   if(startResult!=0x02 && startResult!=0xFF) {
-    noticef("GRIP_HOME seek_start ack=0x%02X",unsigned(startResult));return false;
+    noticef("GRIP_HOME seek_start ack=0x%02X",unsigned(startResult));
+    lastSeekOutcome=SeekOutcome::Silent;return false;
   }
   if(startResult==0xFF) notice("GRIP_HOME seek_start no ACK; checking homing status");
-  bool sawRunning=false,sawReply=false;
+  GripSeekJudge judge;
+  judge.begin(fromBoot,detectMa,millis());
   bool found=false;
   CurrentSamples moving,slow;
-  const uint32_t start=millis();
-  uint32_t lastReply=start;
-  uint32_t stillSince=0,lastSample=0;
-  int32_t anchor=0;
-  CurrentSamples stillCurrent;
-  bool stalledSeek=false;
-  while(!gripActionAborted() && millis()-start<timeout+400 && millis()-lastReply<400) {
-    if(!sawRunning && millis()-start>700) break;
+  while(!gripActionAborted()) {
+    const uint32_t now=millis();
+    if(judge.overallTimeout(now,timeout)) {lastSeekOutcome=SeekOutcome::SeekTimeout;break;}
+    if(judge.replyTimedOut(now)) {lastSeekOutcome=SeekOutcome::Silent;break;}
+    if(judge.notRunningYet(now)) break;  // 交给循环后的“已在挡块”判定
     const uint32_t before=Zdt::gripper().homeFlagsMs;
     Zdt::queryGripper(0x3B);gripWait(25);
     if(Zdt::gripper().homeFlagsMs==before) continue;
-    sawReply=true;
-    lastReply=millis();
-    if(Zdt::gripper().homeFlags&0x38) break;
-    if(Zdt::gripper().homeFlags&0x04) sawRunning=true;
-    else if(sawRunning && (Zdt::gripper().homeFlags&0x03)==0x03) {found=true;break;}
-    if(fromBoot && stalledSeek) {
-      if(Zdt::gripper().homeFlags&0x04) {
-        const uint32_t avg=stillCurrent.count?stillCurrent.sum/stillCurrent.count:0;
-        softerBootRetry=detectMa==C::gripHomeDetectMa && stillCurrent.count>=4 &&
-                        avg>=C::gripBootRetryDetectMa && avg<C::gripHomeDetectMa;
-        noticef("GRIP_HOME no progress ms=%lu avg=%lumA peak=%u raw=%ld",
-                (unsigned long)(millis()-stillSince),(unsigned long)avg,
-                unsigned(stillCurrent.peak),long(Zdt::gripper().position));
-        break;
-      }
-      stalledSeek=false;
+    const uint8_t homeFlags=Zdt::gripper().homeFlags;
+    const GripSeekJudge::Decision decision=judge.feedFlags(homeFlags,now);
+    if(decision==GripSeekJudge::Decision::Found) {
+      found=true;lastSeekOutcome=SeekOutcome::Found;break;
     }
-    if(fromBoot && (Zdt::gripper().homeFlags&0x04) && millis()-lastSample>=100) {
-      lastSample=millis();
+    if(decision==GripSeekJudge::Decision::DriverFailed) {
+      lastSeekOutcome=SeekOutcome::DriverFailed;break;
+    }
+    if(decision==GripSeekJudge::Decision::NoProgress) {
+      softerBootRetry=judge.softerRetry;
+      noticef("GRIP_HOME no progress ms=%lu n=%lu min=%u avg=%lu peak=%u raw=%ld",
+              (unsigned long)(now-judge.stillSinceMs),
+              (unsigned long)judge.stillCurrent.count,unsigned(judge.stillCurrent.min),
+              (unsigned long)judge.stillCurrent.average(),
+              unsigned(judge.stillCurrent.peak),long(Zdt::gripper().position));
+      lastSeekOutcome=SeekOutcome::NoProgress;break;
+    }
+    if(fromBoot && (homeFlags&0x04) && judge.sampleDue(now)) {
+      judge.markSampled(now);
       const uint32_t posBefore=Zdt::gripper().positionReplies;
       Zdt::queryGripper(0x36);gripWait(20);
       const uint32_t speedBefore=Zdt::gripper().speedMs;
       Zdt::queryGripper(0x35);gripWait(20);
       if(gripActionAborted()) break;
-      if(posBefore==Zdt::gripper().positionReplies || speedBefore==Zdt::gripper().speedMs ||
-         abs32(Zdt::gripper().speedNowRpm)>=kContactRpm) {
-        stillSince=0;
-        continue;
-      }
-      if(!stillSince || abs32(Zdt::gripper().position-anchor)>C::gripStepMovedCounts) {
-        anchor=Zdt::gripper().position;
-        stillSince=millis();
-        stillCurrent={};
-      }
       const uint32_t prior=Zdt::gripper().currentMs;
       Zdt::queryGripper(0x27);gripWait(20);
-      if(Zdt::gripper().currentMs!=prior) stillCurrent.add(Zdt::gripper().phaseCurrentMa);
-      stalledSeek=millis()-stillSince>=C::gripBootStillMs;
+      judge.feedMotion(now,Zdt::gripper().position,Zdt::gripper().speedNowRpm,
+                       Zdt::gripper().phaseCurrentMa,
+                       posBefore!=Zdt::gripper().positionReplies,
+                       speedBefore!=Zdt::gripper().speedMs,
+                       Zdt::gripper().currentMs!=prior);
     }
-    if(probeCurrent && sawRunning) {
+    if(probeCurrent && judge.sawRunning) {
       const uint32_t speedBefore=Zdt::gripper().speedMs;
       Zdt::queryGripper(0x35);gripWait(20);
       const uint32_t prior=Zdt::gripper().currentMs;
       Zdt::queryGripper(0x27);gripWait(20);
       if(Zdt::gripper().speedMs!=speedBefore && Zdt::gripper().currentMs!=prior) {
-        CurrentSamples& samples=abs32(Zdt::gripper().speedNowRpm)<kContactRpm?slow:moving;
+        CurrentSamples& samples=abs32(Zdt::gripper().speedNowRpm)<kGripContactRpm?slow:moving;
         samples.add(Zdt::gripper().phaseCurrentMa);
       }
     }
   }
-  if(!found && !sawRunning && sawReply && startResult==0x02 &&
-     !gripActionAborted() && (Zdt::gripper().homeFlags&0x3F)==0x03) {
+  if(gripActionAborted()) lastSeekOutcome=SeekOutcome::Cancelled;
+  if(!found && judge.alreadyClosed(Zdt::gripper().homeFlags,startResult==0x02,
+                                   gripActionAborted())) {
     notice("GRIP_HOME seek: drive already at the closed stop");
     found=true;
+    lastSeekOutcome=SeekOutcome::AlreadyClosed;
   }
-  noticef("GRIP_HOME seek=%u flags=0x%X",unsigned(found),unsigned(Zdt::gripper().homeFlags));
-  if(probeCurrent) {moving.report("moving");slow.report("low_rpm");}
+  noticef("GRIP_HOME seek=%u flags=0x%X why=%s",unsigned(found),
+          unsigned(Zdt::gripper().homeFlags),Homing::seekOutcomeText(lastSeekOutcome));
+  if(probeCurrent) {reportSamples(moving,"moving");reportSamples(slow,"low_rpm");}
   return found;
 }
 
@@ -771,6 +791,7 @@ static bool runGripHome(GripHomeSource source,bool probeCurrent,int32_t openPuls
   int32_t closedRaw=0;
   noticef("GRIP_HOME closing rpm=%u limit=%umA",unsigned(C::gripHomeRpm),unsigned(C::gripHomeCurrentMa));
   bool ok=setHomeCurrent(C::gripHomeCurrentMa) && verifyDriveReady("before_seek");
+  if(!ok) lastSeekOutcome=SeekOutcome::Silent;
   if(ok) {
     ok=gripStoppedAt(closedRaw);
     if(!ok) notice("GRIP_HOME before_seek no stationary position");
@@ -885,6 +906,9 @@ bool active() {
 }
 bool completed() {return operationCompleted;}
 bool failed() {return operationFailed;}
+
+SeekOutcome lastGripperSeekOutcome() {return lastSeekOutcome;}
+void resetGripperBootRetry() {softerBootRetry=false;}
 
 Stage stage() {
   if(gripHomeInProgress() || fullAfterXy) return Stage::Gripper;

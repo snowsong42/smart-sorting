@@ -1,5 +1,6 @@
 #pragma once
 #include "config.h"
+#include "app/grip_seek.h"
 
 // XY 寻边的子状态（沿用原数值，便于状态行排查）。
 enum HomeStage : uint8_t {
@@ -15,6 +16,8 @@ enum class Stage : uint8_t { Idle, Xy, Gripper, Done, Failed, Stopped };
 bool start();        // 整机：先 XY，再夹爪
 bool startXY();
 bool startGripper(Source source=Source::Manual,bool probeCurrent=false,int32_t openPulses=0);
+SeekOutcome lastGripperSeekOutcome();  // 最近一次夹爪寻挡的退出原因（供上层决定重试）
+void resetGripperBootRetry();          // 新的上电/home 周期开始时清空软阈值重试上下文
 void service();
 void stop();
 bool active();

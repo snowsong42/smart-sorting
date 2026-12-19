@@ -210,6 +210,8 @@ void stop(){mockHomeStage=HomeIdle;}
 bool start(){mockHomeStage=HomeWaitFeedback;return true;}
 bool startXY(){mockHomeStage=HomeWaitFeedback;return true;}
 bool startGripper(Source,bool,int32_t){return true;}
+SeekOutcome lastGripperSeekOutcome(){return SeekOutcome::Found;}
+void resetGripperBootRetry(){}
 }
 
 void stopHoming(bool,FaultReason,const char*){mockHomeStage=HomeIdle;}
