@@ -112,6 +112,9 @@ void reportConfig() {
   noticef("Z_US start=%d up_limit=%d open=%d edge=%d max=%d stage=%d/%d",C::servoStartUs,
           C::servoUpLimitUs,C::zPreOpenUs,C::zEdgePreOpenUs,C::zProbeMaxUs,C::stageReleaseUs,C::stagePickMaxUs);
   limits();
+  noticef("XY_CHECKSUM=crc8 M1bad=%lu M2bad=%lu GRIPbad=%lu",
+          (unsigned long)Zdt::axes()[0].badChecksum,(unsigned long)Zdt::axes()[1].badChecksum,
+          (unsigned long)Zdt::gripper().badFrames);
   for(const auto& b:C::omegaRoutes)
     emit("BOX color=%u shape=%u XY10=%d,%d",b.color,b.shape,b.xTenths,b.yTenths);
 }

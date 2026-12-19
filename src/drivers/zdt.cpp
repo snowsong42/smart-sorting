@@ -2,6 +2,7 @@
 #include "common/board.h"
 #include "common/logger.h"
 #include "common/math_utils.h"
+#include "common/crc8.h"
 #include <string.h>
 
 namespace {
@@ -43,10 +44,11 @@ void begin() {
 }
 
 void sendGripperMoveFrame(bool reverse,uint32_t count,uint16_t speed,uint8_t mode) {
-  const uint8_t frame[13]={C::address,0xFD,uint8_t(reverse),
+  uint8_t frame[13]={C::address,0xFD,uint8_t(reverse),
     uint8_t(speed>>8),uint8_t(speed),C::gripperAcceleration,
     uint8_t(count>>24),uint8_t(count>>16),uint8_t(count>>8),uint8_t(count),
-    mode,0x00,C::checksum};
+    mode,0x00,0};
+  frame[12]=Crc8::compute(frame,12);
   gripperSerial.write(frame,sizeof(frame));
   gripperSerial.flush();
 }
@@ -81,7 +83,7 @@ void serviceGripperRx() {
     } else {
       g.frame[g.used++]=b;
       if(g.used==g.expected) {
-        if(b==C::checksum) {
+        if(b==Crc8::compute(g.frame,uint8_t(g.expected-1))) {
           const uint8_t code=g.frame[1];
           if(code==0xFD || code==0xFE || code==0x0E || code==0xF3 ||
              code==0x45 || code==0x4C || code==0x5C || code==0x9A || code==0x9C ||
@@ -143,8 +145,9 @@ void serviceGripperRx() {
 }
 
 void sendGripperCurrent(uint16_t milliamps) {
-  const uint8_t frame[7]={C::address,0x45,0x66,0x00,
-                          uint8_t(milliamps>>8),uint8_t(milliamps),C::checksum};
+  uint8_t frame[7]={C::address,0x45,0x66,0x00,
+                    uint8_t(milliamps>>8),uint8_t(milliamps),0};
+  frame[6]=Crc8::compute(frame,6);
   gripperSerial.write(frame,sizeof(frame));
   gripperSerial.flush();
 }
@@ -158,46 +161,53 @@ void serviceGripperQueries(bool moving) {
 }
 
 void queryGripper(uint8_t code) {
-  const uint8_t frame[3]={C::address,code,C::checksum};
+  uint8_t frame[3]={C::address,code,0};
+  frame[2]=Crc8::compute(frame,2);
   gripperSerial.write(frame,sizeof(frame));
 }
 
 void stopGripper(bool flush) {
-  const uint8_t frame[5]={C::address,0xFE,0x98,0x00,C::checksum};
+  uint8_t frame[5]={C::address,0xFE,0x98,0x00,0};
+  frame[4]=Crc8::compute(frame,4);
   gripperSerial.write(frame,sizeof(frame));
   if(flush) gripperSerial.flush();
 }
 
 void interruptGripper(bool flush) {
-  const uint8_t frame[4]={C::address,0x9C,0x48,C::checksum};
+  uint8_t frame[4]={C::address,0x9C,0x48,0};
+  frame[3]=Crc8::compute(frame,3);
   gripperSerial.write(frame,sizeof(frame));
   if(flush) gripperSerial.flush();
 }
 
 void clearGripperFault(bool flush) {
-  const uint8_t frame[4]={C::address,0x0E,0x52,C::checksum};
+  uint8_t frame[4]={C::address,0x0E,0x52,0};
+  frame[3]=Crc8::compute(frame,3);
   gripperSerial.write(frame,sizeof(frame));
   if(flush) gripperSerial.flush();
 }
 
 void enableGripper(bool flush) {
-  const uint8_t frame[6]={C::address,0xF3,0xAB,0x01,0x00,C::checksum};
+  uint8_t frame[6]={C::address,0xF3,0xAB,0x01,0x00,0};
+  frame[5]=Crc8::compute(frame,5);
   gripperSerial.write(frame,sizeof(frame));
   if(flush) gripperSerial.flush();
 }
 
 void sendGripperRearAngle(uint16_t tenthsDeg) {
-  const uint8_t frame[7]={C::address,0x5C,0xAC,0x00,
-                          uint8_t(tenthsDeg>>8),uint8_t(tenthsDeg),C::checksum};
+  uint8_t frame[7]={C::address,0x5C,0xAC,0x00,
+                    uint8_t(tenthsDeg>>8),uint8_t(tenthsDeg),0};
+  frame[6]=Crc8::compute(frame,6);
   gripperSerial.write(frame,sizeof(frame));
   gripperSerial.flush();
 }
 
 void sendGripperHomeConfig(uint16_t detectMa,uint32_t timeoutMs) {
-  const uint8_t frame[]={C::address,0x4C,0xAE,0x00,0x02,
+  uint8_t frame[]={C::address,0x4C,0xAE,0x00,0x02,
     uint8_t(!C::gripperUpReverse),0,uint8_t(C::gripHomeRpm),
     uint8_t(timeoutMs>>24),uint8_t(timeoutMs>>16),uint8_t(timeoutMs>>8),uint8_t(timeoutMs),
-    0,uint8_t(kGripperContactRpm),uint8_t(detectMa>>8),uint8_t(detectMa),0,180,0,C::checksum};
+    0,uint8_t(kGripperContactRpm),uint8_t(detectMa>>8),uint8_t(detectMa),0,180,0,0};
+  frame[sizeof(frame)-1]=Crc8::compute(frame,uint8_t(sizeof(frame)-1));
   gripperSerial.write(frame,sizeof(frame));
   gripperSerial.flush();
 }
@@ -237,7 +247,8 @@ uint8_t sendGripperSetting(GripSetting setting,uint16_t arg,uint32_t timeoutMs,
       frame[n++]=0x9A;frame[n++]=0x02;frame[n++]=0x00;
       break;
   }
-  frame[n++]=C::checksum;
+  frame[n]=Crc8::compute(frame,n);
+  ++n;
   const uint32_t before=gripFeedback.ackCount;
   gripperSerial.write(frame,n);
   gripperSerial.flush();
@@ -253,11 +264,12 @@ uint8_t sendGripperSetting(GripSetting setting,uint16_t arg,uint32_t timeoutMs,
 
 uint8_t sendGripperHomingConfigSetting(uint16_t detectMa,uint32_t homingTimeoutMs,
                                        uint32_t replyTimeoutMs,YieldFn yield,CancelFn cancel) {
-  const uint8_t frame[]={C::address,0x4C,0xAE,0x00,0x02,
+  uint8_t frame[]={C::address,0x4C,0xAE,0x00,0x02,
     uint8_t(!C::gripperUpReverse),0,uint8_t(C::gripHomeRpm),
     uint8_t(homingTimeoutMs>>24),uint8_t(homingTimeoutMs>>16),
     uint8_t(homingTimeoutMs>>8),uint8_t(homingTimeoutMs),
-    0,uint8_t(kGripperContactRpm),uint8_t(detectMa>>8),uint8_t(detectMa),0,180,0,C::checksum};
+    0,uint8_t(kGripperContactRpm),uint8_t(detectMa>>8),uint8_t(detectMa),0,180,0,0};
+  frame[sizeof(frame)-1]=Crc8::compute(frame,uint8_t(sizeof(frame)-1));
   const uint32_t before=gripFeedback.ackCount;
   gripperSerial.write(frame,sizeof(frame));
   gripperSerial.flush();
@@ -275,10 +287,11 @@ uint8_t sendGripperHomingConfigSetting(uint16_t detectMa,uint32_t homingTimeoutM
 bool sendPosition(Axis& a,int32_t delta,uint16_t speed) {
   const uint32_t count=uint32_t(abs32(delta));
   const bool reverse=(delta<0)!=C::reversePositive[a.index];
-  const uint8_t frame[13]={
+  uint8_t frame[13]={
     C::address,0xFD,uint8_t(reverse),uint8_t(speed>>8),uint8_t(speed),
     C::acceleration,uint8_t(count>>24),uint8_t(count>>16),
-    uint8_t(count>>8),uint8_t(count),0x02,0x00,C::checksum};
+    uint8_t(count>>8),uint8_t(count),0x02,0x00,0};
+  frame[12]=Crc8::compute(frame,12);
   a.accepted=false;a.reached=false;a.targetPulse=axisPulses(a)+delta;
   const size_t sent=a.port->write(frame,sizeof(frame));
   a.port->flush();
@@ -291,7 +304,7 @@ bool sendPosition(Axis& a,int32_t delta,uint16_t speed) {
 
 void consumeAxisFrame(Axis& a) {
   const uint8_t code=a.frame[1];
-  if(a.frame[a.expected-1]!=C::checksum) {++a.badChecksum;return;}
+  if(a.frame[a.expected-1]!=Crc8::compute(a.frame,uint8_t(a.expected-1))) {++a.badChecksum;return;}
   if(code==0x36 && a.frame[2]<=1) {
     uint32_t magnitude=0;
     for(uint8_t i=3;i<7;++i) magnitude=(magnitude<<8)|a.frame[i];
@@ -423,13 +436,15 @@ void serviceAxis(Axis& a) {
 
 void queryAxis(Axis& a,uint8_t code) {
   if(a.pending) return;
-  const uint8_t frame[3]={C::address,code,C::checksum};
+  uint8_t frame[3]={C::address,code,0};
+  frame[2]=Crc8::compute(frame,2);
   a.pending=code;a.pendingMs=millis();a.txBytes+=a.port->write(frame,sizeof(frame));
   ++a.queriesSent;
 }
 
 void sendQuery(uint8_t motor,uint8_t code) {
-  const uint8_t frame[3]={C::address,code,C::checksum};
+  uint8_t frame[3]={C::address,code,0};
+  frame[2]=Crc8::compute(frame,2);
   axisStore[motor].port->write(frame,sizeof(frame));
   axisStore[motor].port->flush();
 }
@@ -460,7 +475,8 @@ void serviceQueries() {
 void resetQueryTimer(uint32_t whenMs) {nextQueryMs=whenMs;}
 
 void stopAxes(bool flush) {
-  const uint8_t frame[5]={C::address,0xFE,0x98,0x00,C::checksum};
+  uint8_t frame[5]={C::address,0xFE,0x98,0x00,0};
+  frame[4]=Crc8::compute(frame,4);
   for(Axis& a:axisStore) {
     a.port->write(frame,sizeof(frame));
     if(flush) a.port->flush();
@@ -469,7 +485,8 @@ void stopAxes(bool flush) {
 }
 
 void interruptAxes(bool flush) {
-  const uint8_t frame[4]={C::address,0x9C,0x48,C::checksum};
+  uint8_t frame[4]={C::address,0x9C,0x48,0};
+  frame[3]=Crc8::compute(frame,3);
   for(Axis& a:axisStore) {
     a.port->write(frame,sizeof(frame));
     if(flush) a.port->flush();
@@ -477,13 +494,15 @@ void interruptAxes(bool flush) {
 }
 
 void requestClearAxes() {
-  const uint8_t frame[4]={C::address,0x0E,0x52,C::checksum};
+  uint8_t frame[4]={C::address,0x0E,0x52,0};
+  frame[3]=Crc8::compute(frame,3);
   for(Axis& a:axisStore) {a.clearAck=false;a.clearResult=0xFF;a.port->write(frame,sizeof(frame));}
 }
 
 void sendClosedLoopCurrent(uint16_t milliamps) {
-  const uint8_t frame[7]={C::address,0x45,0x66,0x00,
-                          uint8_t(milliamps>>8),uint8_t(milliamps),C::checksum};
+  uint8_t frame[7]={C::address,0x45,0x66,0x00,
+                    uint8_t(milliamps>>8),uint8_t(milliamps),0};
+  frame[6]=Crc8::compute(frame,6);
   for(Axis& a:axisStore) {
     a.currentLimitAck=0xFF;
     a.port->write(frame,sizeof(frame));
@@ -496,15 +515,17 @@ void resetCurrentAck() {
 }
 
 void sendClosedLoopCurrentTo(uint8_t motor,uint16_t milliamps) {
-  const uint8_t frame[7]={C::address,0x45,0x66,0x00,
-                          uint8_t(milliamps>>8),uint8_t(milliamps),C::checksum};
+  uint8_t frame[7]={C::address,0x45,0x66,0x00,
+                    uint8_t(milliamps>>8),uint8_t(milliamps),0};
+  frame[6]=Crc8::compute(frame,6);
   axisStore[motor].port->write(frame,sizeof(frame));
   axisStore[motor].port->flush();
 }
 
 void sendRearAngle(uint16_t tenthsDeg) {
-  const uint8_t frame[7]={C::address,0x5C,0xAC,0x00,
-                          uint8_t(tenthsDeg>>8),uint8_t(tenthsDeg),C::checksum};
+  uint8_t frame[7]={C::address,0x5C,0xAC,0x00,
+                    uint8_t(tenthsDeg>>8),uint8_t(tenthsDeg),0};
+  frame[6]=Crc8::compute(frame,6);
   for(Axis& a:axisStore) {
     a.rearAck=0xFF;
     a.port->write(frame,sizeof(frame));
@@ -513,31 +534,35 @@ void sendRearAngle(uint16_t tenthsDeg) {
 }
 
 void sendHomeStart(uint8_t motor,bool syncStart) {
-  const uint8_t frame[5]={C::address,0x9A,0x02,uint8_t(syncStart?0x01:0x00),C::checksum};
+  uint8_t frame[5]={C::address,0x9A,0x02,uint8_t(syncStart?0x01:0x00),0};
+  frame[4]=Crc8::compute(frame,4);
   axisStore[motor].port->write(frame,sizeof(frame));
   axisStore[motor].port->flush();
 }
 
 void sendSyncHoming() {
-  const uint8_t frame[4]={0x00,0xFF,0x66,C::checksum};
+  uint8_t frame[4]={0x00,0xFF,0x66,0};
+  frame[3]=Crc8::compute(frame,3);
   for(Axis& a:axisStore) {a.port->write(frame,sizeof(frame));a.port->flush();}
 }
 
 void queryCurrentAxes() {
-  const uint8_t frame[3]={C::address,0x27,C::checksum};
+  uint8_t frame[3]={C::address,0x27,0};
+  frame[2]=Crc8::compute(frame,2);
   for(Axis& a:axisStore) {a.port->write(frame,sizeof(frame));a.port->flush();}
 }
 
 void sendHomeConfig(uint8_t motor,uint8_t direction,uint16_t speedRpm,
                     uint16_t detectRpm,uint16_t detectMa,uint16_t detectMs,
                     uint32_t timeoutMs) {
-  const uint8_t frame[20]={C::address,0x4C,0xAE,0x00,0x02,direction,
+  uint8_t frame[20]={C::address,0x4C,0xAE,0x00,0x02,direction,
     uint8_t(speedRpm>>8),uint8_t(speedRpm),
     uint8_t(timeoutMs>>24),uint8_t(timeoutMs>>16),uint8_t(timeoutMs>>8),uint8_t(timeoutMs),
     uint8_t(detectRpm>>8),uint8_t(detectRpm),
     uint8_t(detectMa>>8),uint8_t(detectMa),
     uint8_t(detectMs>>8),uint8_t(detectMs),
-    0x00,C::checksum};
+    0x00,0};
+  frame[19]=Crc8::compute(frame,19);
   axisStore[motor].homeConfigAck=0xFF;
   axisStore[motor].port->write(frame,sizeof(frame));
   axisStore[motor].port->flush();
@@ -545,13 +570,119 @@ void sendHomeConfig(uint8_t motor,uint8_t direction,uint16_t speedRpm,
 
 void clearLatchedStall(const char* why) {
   if(!axisStore[0].stall && !axisStore[1].stall) return;
-  const uint8_t frame[4]={C::address,0x0E,0x52,C::checksum};
+  uint8_t frame[4]={C::address,0x0E,0x52,0};
+  frame[3]=Crc8::compute(frame,3);
   for(Axis& a:axisStore) {
     a.stall=false;
     a.port->write(frame,sizeof(frame));
     a.port->flush();
   }
   noticef("HOME_STALL_CLEARED %s",why);
+}
+
+// 把驱动器通讯校验方式设为 CRC-8 并写入其 Flash（0x42/0x6C 读配置 -> 0x48/0xD1 写配置）。
+// 只在启动时做一次；驱动器已经是 CRC8 时只读不写。首次从出厂 0x6B 切换时，读/写配置帧
+// 仍要用驱动器当前校验方式（0x6B），所以这里有仅用于配置的 0x6B 兼容分支。
+namespace {
+constexpr uint8_t kLegacyChecksum=0x6B;
+
+void drainDriverPort(Uart* port) {
+  while(port->available()) (void)port->read();
+}
+
+bool readDriverConfig(Uart* port,bool legacyChecksum,uint8_t params[28],uint32_t timeoutMs) {
+  drainDriverPort(port);
+  uint8_t request[4]={C::address,0x42,0x6C,0};
+  request[3]=legacyChecksum?kLegacyChecksum:Crc8::compute(request,3);
+  port->write(request,sizeof(request));
+  port->flush();
+  uint8_t buffer[48]; uint8_t used=0;
+  const uint32_t start=millis();
+  while(millis()-start<timeoutMs) {
+    while(port->available() && used<sizeof(buffer)) buffer[used++]=uint8_t(port->read());
+    for(uint8_t i=0;i+33<=used;++i) {
+      if(buffer[i]!=C::address || buffer[i+1]!=0x42 || buffer[i+2]!=0x21 || buffer[i+3]!=0x15) continue;
+      const uint8_t* frame=buffer+i;
+      if(frame[32]!=(legacyChecksum?kLegacyChecksum:Crc8::compute(frame,32))) return false;
+      memcpy(params,frame+4,28);
+      return true;
+    }
+    delay(1);
+  }
+  return false;
+}
+
+bool writeDriverConfig(Uart* port,bool legacyChecksum,const uint8_t params[28]) {
+  uint8_t frame[33];
+  frame[0]=C::address; frame[1]=0x48; frame[2]=0xD1;
+  frame[3]=0x01;                      // 存储到驱动器 Flash，之后上电保持 CRC8
+  memcpy(frame+4,params,28);
+  frame[32]=legacyChecksum?kLegacyChecksum:Crc8::compute(frame,32);
+  drainDriverPort(port);
+  port->write(frame,sizeof(frame));
+  port->flush();
+  uint8_t buffer[16]; uint8_t used=0;
+  const uint32_t start=millis();
+  while(millis()-start<300) {
+    while(port->available() && used<sizeof(buffer)) buffer[used++]=uint8_t(port->read());
+    for(uint8_t i=0;i+4<=used;++i) {
+      if(buffer[i]!=C::address || buffer[i+1]!=0x48) continue;
+      const uint8_t* reply=buffer+i;
+      const uint8_t oldCheck=legacyChecksum?kLegacyChecksum:Crc8::compute(reply,3);
+      const uint8_t newCheck=legacyChecksum?Crc8::compute(reply,3):kLegacyChecksum;
+      if(reply[3]==oldCheck || reply[3]==newCheck) return reply[2]==0x02;
+    }
+    delay(1);
+  }
+  return false;
+}
+
+bool provisionCrc8(Uart* port,const char* name) {
+  uint8_t params[28];
+  bool legacy=false;
+  bool found=readDriverConfig(port,false,params,200);
+  if(!found) {
+    legacy=true;
+    found=readDriverConfig(port,true,params,200);
+  }
+  if(!found) {
+    noticef("CRC8 %s config read failed",name);
+    return false;
+  }
+  if(params[17]==0x02) return true;  // 已经是 CRC8
+  params[7]=0;    // 读回第12字节(自动熄屏)；写入帧同位为保留
+  params[16]=0;   // 读回第21字节(ID/地址)；写入帧同位为保留
+  params[17]=0x02; // 第22字节：通讯校验方式=CRC8
+  writeDriverConfig(port,legacy,params);
+  delay(30);
+  uint8_t verify[28];
+  if(!readDriverConfig(port,false,verify,250) || verify[17]!=0x02) {
+    noticef("CRC8 %s verify failed",name);
+    return false;
+  }
+  noticef("CRC8 %s set",name);
+  return true;
+}
+}
+
+bool ensureCrc8() {
+  for(uint8_t attempt=0;attempt<4;++attempt) {
+    const bool ok=provisionCrc8(&motor1Serial,"M1") &&
+                  provisionCrc8(&motor2Serial,"M2") &&
+                  provisionCrc8(&gripperSerial,"GRIP");
+    if(ok) {
+      drainDriverPort(&motor1Serial);
+      drainDriverPort(&motor2Serial);
+      drainDriverPort(&gripperSerial);
+      axisStore[0].used=axisStore[1].used=0;
+      axisStore[0].pending=axisStore[1].pending=0;
+      gripFeedback.used=0;
+      noticef("CRC8 drivers ready");
+      return true;
+    }
+    delay(150);
+  }
+  return false;
 }
 
 void setReferenceLostHandler(void (*handler)(uint8_t axis)) {referenceLostHandler=handler;}

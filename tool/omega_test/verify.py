@@ -37,6 +37,10 @@ def build(tmp):
     for i in range(12):
         assert f"icon_{i}:0xFFFF,2,0x{0x140+i:04X}," in cfg
     print("PASS startup combinations, retry, STOP, REAL screen binding")
+    crc8 = tmp/"crc8_test.exe"
+    subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
+                    str(HERE/"crc8_test.cpp"),"-o",str(crc8)],check=True)
+    subprocess.run([str(crc8)],check=True)
     exe=tmp/"verify.exe"
     subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
                     str(HERE/"simulation.cpp"),"-o",str(exe)],check=True)

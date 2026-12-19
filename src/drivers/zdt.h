@@ -77,6 +77,7 @@ void sendHomeConfig(uint8_t motor,uint8_t direction,uint16_t speedRpm,
                     uint16_t detectRpm,uint16_t detectMa,uint16_t detectMs,
                     uint32_t timeoutMs);
 void clearLatchedStall(const char* why);
+bool ensureCrc8();                                // 把 M1/M2/夹爪的通讯校验方式设为 CRC8 并写入驱动器
 
 // --- 夹爪协议 ---
 void serviceGripperRx();

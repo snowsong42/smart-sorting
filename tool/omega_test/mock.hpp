@@ -194,6 +194,7 @@ void serviceGripperRx(){
   if(stopRecheck && drops==1) {stopRecheck=false;Competition::stop();}
 }
 void requestClearAxes(){}
+bool ensureCrc8(){return true;}
 }
 
 namespace Homing {

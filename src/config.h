@@ -14,7 +14,6 @@ constexpr uint16_t screenBrightnessHoming=10;   // 回零时的屏幕亮度
 
 // ===== CoreXY 运动 =====
 constexpr uint8_t address=1;                    // 驱动器地址（三台都是 1）
-constexpr uint8_t checksum=0x6B;                // 协议帧尾固定字节
 constexpr uint8_t acceleration=10;              // 0xFD 加减速档位
 constexpr uint16_t speedRpm=100;                // 普通 XY 移动速度（RPM）
 constexpr bool reversePositive[2]={false,false}; // M1/M2 正方向取反

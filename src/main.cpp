@@ -685,6 +685,7 @@ void setup() {
   gantrySetLimits(toSteps(C::defaultXMaxTenths),toSteps(C::defaultYMaxTenths));
   Display::begin();
   Zdt::begin();
+  const bool crc8Ok=Zdt::ensureCrc8();
   requestGripperBoot();
   ServoDriver::begin(C::servoStartUs);
   ServoDriver::beginContact();
@@ -701,6 +702,10 @@ void setup() {
   reportConfig();
   gantrySetStatus(Error);
   Startup::begin();
+  if(!crc8Ok) {
+    noticef("INIT failed=crc8; inspect, then home");
+    Startup::stop();
+  }
   updateStatus();refreshUi();
 }
 

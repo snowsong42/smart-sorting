@@ -78,3 +78,16 @@ trials/
   各点/各轮节奏一致，记录见 `static/static.csv`。之后修复了读取逻辑（运动组为快速轮询）。
 - 运动中异步 `status` 的电机坐标/转速只作“是否仍在动”的参考，未据此判打滑；打滑/偏差均以停稳后的
   `status` 反馈判定。
+
+## CRC8 轮次（2026-12-18 晚）
+
+- 首轮 CRC8（固件第一版，运行时 `xy crc8 on` 切换后）：`crc8-precheck/`、`crc8-static/`、`crc8-motion/`。
+  静止组 15 窗 × 20 样本 = 300 个样本全部完整应答、0 超时；换点 88 段全部到位。
+  运动组 120/120 段到位、换组 30 段到位、0 次重试、终点偏差最大 0.1 mm、法向漂移 0。
+  异常：`MOVE_REJECT` 0 次、`STALL M1`/锁存故障 0 次（固定 0x6B 时为 4 次 reject、1 次 STALL）；
+  `MOVE_NO_ACK M2` 仍在：静止 2 次、运动 6 次，均有 `MOVE_DONE_NO_ACK position reached`；
+  3 次 `status` 应答不完整（906–922 ms，raw 可见主机侧断行 `...GRIP_FLAGstatus`，USB 控制台丢行）。
+- 启动自动切换：第一版在 381 ms 读配置失败（驱动器未就绪）；改为 Startup 等待 2 s 后执行并重试。
+  第二版烧录后启动日志 `XY_CHECKSUM=crc8 M1bad=0 M2bad=0`，CRC8 下 XY 回零成功（`HOME_DONE total_ms=21213`，
+  `CAL=1`）；随后夹爪回零连续 3 次 `GRIP_HOME no progress`（机械/绕线问题，已处理），未再跑全量实验。
+- 最终代码（`docs/改动日志/09-M1M2与夹爪统一CRC8.md`）：三台驱动器都固化为 CRC8，删除 0x6B 模式与切换命令。
