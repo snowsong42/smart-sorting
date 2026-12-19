@@ -2,6 +2,7 @@
 // Host-only hardware substitution. Distances in tenths of a millimetre.
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -23,24 +24,68 @@ struct Uart {
   void write(const uint8_t*,unsigned){}
   int availableForWrite(){return 64;}
 };
+// 真实格式化的 Print（供上位机反馈测试捕获输出；simulation 的被测代码
+// 在比赛版下 motionLog 走 nullLog，不进 Serial，行为不受影响）。
 struct Print {
-  template<class... T> void print(T...) {}
-  template<class... T> void println(T...) {}
-  int availableForWrite(){return 64;}
-  size_t write(const uint8_t*,size_t n){return n;}
+  virtual size_t write(uint8_t)=0;
+  virtual size_t write(const uint8_t*,size_t)=0;
+  virtual ~Print()=default;
+  size_t print(const char* s) {return write(reinterpret_cast<const uint8_t*>(s),strlen(s));}
+  size_t print(char c) {return write(uint8_t(c));}
+  size_t print(int v) {char b[16];std::snprintf(b,sizeof b,"%d",v);return print(b);}
+  size_t print(unsigned v) {char b[16];std::snprintf(b,sizeof b,"%u",v);return print(b);}
+  size_t print(long v) {char b[24];std::snprintf(b,sizeof b,"%ld",v);return print(b);}
+  size_t print(unsigned long v) {char b[24];std::snprintf(b,sizeof b,"%lu",v);return print(b);}
+  size_t print(double v,int digits=2) {char b[40];std::snprintf(b,sizeof b,"%.*f",digits,v);return print(b);}
+  size_t println() {return write(reinterpret_cast<const uint8_t*>("\r\n"),2);}
+  template<class T> size_t println(T v) {const size_t n=print(v);return n+println();}
+  virtual int availableForWrite() {return 64;}
+};
+// 可注入输入、捕获输出的 USB CDC 模拟（writable 置零模拟拥塞）。
+struct TestSerial : Print {
+  std::string rx; size_t rxPos=0;
+  std::string tx; int writable=64;
+  int available() {return int(rx.size()-rxPos);}
+  int read() {return rxPos<rx.size()?int(uint8_t(rx[rxPos++])):-1;}
+  int availableForWrite() override {return writable;}
+  void begin(int) {}
+  void flush() {}
+  void end() {writable=0;}
+  size_t write(uint8_t c) override {if(writable>0)tx+=char(c);return 1;}
+  size_t write(const uint8_t* d,size_t n) override {
+    if(writable>0)tx.append(reinterpret_cast<const char*>(d),n);
+    return n;
+  }
 } Serial;
-Print& motionLog(){return Serial;}
+// 宿主端用函数 mock：解除 logger.h 的宏，让被测代码调用下面的空实现。
+// motionLog 由 logger.h 的 inline 版本接管（比赛版返回 nullLog）。
+// printNoticeLog 转发真实回放：调试版（含 logger.cpp 的测试）走 Impl，
+// 比赛版的调用在编译期丢弃，simulation 无需链接 Impl。
+#include "common/logger.h"
+#undef notice
+#undef noticef
+#undef printNoticeLog
+inline void printNoticeLog() {
+  if constexpr(C::hostFeedback) printNoticeLogImpl();
+}
+
 enum {PC0,PC1,PC4,PD14,PB8,PB9,PB10,PB11,PD5,PD6,PD8,PD9,PD0,PD1,
       PE9,PA1,PA9,PA10,PA9_ALT1,PA10_ALT1,OUTPUT,HIGH,LOW=0,
       INPUT_PULLUP,INPUT_PULLDOWN,HEX};
 uint32_t tick=100;
 uint32_t millis(){return tick;}
+// micros 每次调用前进 500µs：BoundedCdc 拥塞测试需要时钟推进（simulation 不调它）。
+uint32_t microsCalls=0;
+uint32_t micros(){return tick*1000+(microsCalls++)*500;}
 void delay(unsigned ms){tick+=ms;}
 void delayMicroseconds(unsigned){}
 void noInterrupts(){}
 void interrupts(){}
 void pinMode(int,int){}
 int digitalRead(int){return 1;}
+void digitalWrite(int,int){}
+// 高密度诊断：直接编译真实实现（比赛版全空，两模式行为正确）。
+#include "common/diag.cpp"
 struct I2C_TypeDef {uint32_t CR1=1,OAR1=0x8000;} port1,port2;
 auto I2C1=&port1,I2C2=&port2;
 struct Port {uint32_t PUPDR=0,IDR=0;} port;
@@ -291,12 +336,14 @@ Action plan(bool holding,uint8_t recoverStreak){
 }
 }
 
+// 动作计数器：host_feedback_test 用它断言两版命令派发一致（simulation 不读）。
+int startupHomeCalls=0,startupStopCalls=0;
 namespace Startup {
 void setCompetitionHandlers(Action,Action){}
 void begin(){}
 void service(){}
-void home(){}
-void stop(){}
+void home(){++startupHomeCalls;}
+void stop(){++startupStopCalls;}
 bool busy(){return false;}
 bool ready(){return true;}
 bool stopped(){return false;}
@@ -327,14 +374,21 @@ void setBrightness(uint8_t){}
 bool writable(){return true;}
 bool readKey(uint16_t&){return false;}
 void acceptByte(uint8_t){}
+uint32_t rxBytes(){return 0;}
+uint32_t goodFrames(){return 0;}
+uint32_t touchBadCrc(){return 0;}
 }
 
+// 上位机反馈回放测试（host_feedback_test.cpp）编译真实 usb.cpp/console.cpp，
+// 跳过这批与之冲突的空 mock。
+#ifndef HOST_FEEDBACK_REAL_CONSOLE
 namespace Usb {
 void begin(){}
 void service(){}
 void setLineHandler(LineHandler){}
 void enterRomDfu(){}
 }
+#endif
 
 namespace Lighting {
 void begin(){}
@@ -352,6 +406,7 @@ void requestStripRestore(){}
 void cancelStripRestore(){}
 void serviceDeferred(){}
 
+#ifndef HOST_FEEDBACK_REAL_CONSOLE
 void setCompetitionHandlers(CompetitionCommandHandler,CompetitionStatusHandler,
                             CompetitionTravelHandler){}
 void usbCommand(const char*){}
@@ -360,6 +415,7 @@ void serviceCameraProbe(){}
 void printStatus(){}
 void reportConfig(){}
 bool machineBusy(){return false;}
+#endif
 
 void serviceUi(){}
 void serviceGripperMotion(){}

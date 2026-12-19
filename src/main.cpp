@@ -8,6 +8,7 @@
 #include "app/real_ui.h"
 #include "app/vision.h"
 #include "app/zaxis.h"
+#include "common/diag.h"
 #include "common/logger.h"
 #include "drivers/camera.h"
 #include "drivers/display.h"
@@ -661,7 +662,11 @@ void begin() {
   Runtime::setRecoveryQuery([]() {return Recovery::pending();});
   Runtime::setTravelTargetSetter([](int32_t x,int32_t y) {Competition::setTravelTarget(x,y);});
   Startup::setCompetitionHandlers([]() {Competition::stop();}, []() {Competition::command("omega");});
-  setCompetitionHandlers(Competition::command,Competition::printStatus,Competition::travelTarget);
+  // 比赛版不注册状态打印：printStatus(Print&) 及其全部格式化字符串随引用消失。
+  if constexpr(C::hostFeedback)
+    setCompetitionHandlers(Competition::command,Competition::printStatus,Competition::travelTarget);
+  else
+    setCompetitionHandlers(Competition::command,nullptr,Competition::travelTarget);
   RealUI::setCellProvider(Competition::realCell);
   RealUI::setStopHandler([]() {Startup::stop();});
 }
@@ -744,9 +749,23 @@ void loop() {
   serviceDeferred();
   if(Startup::ready() || Competition::active()) Competition::service();
   static uint32_t lastWatchMs=0;
-  if(watchInterval() && Serial.availableForWrite()>64 &&
-     millis()-lastWatchMs>=watchInterval()) {
-    lastWatchMs=millis();printStatus();
+  if constexpr(C::hostFeedback) {   // watch 周期输出仅调试版
+    if(watchInterval() && Serial.availableForWrite()>64 &&
+       millis()-lastWatchMs>=watchInterval()) {
+      lastWatchMs=millis();printStatus();
+    }
+  }
+  if constexpr(C::hostFeedback) {   // 高密度诊断：XY 运动快照 + 分批发送
+    static uint32_t lastXySnapMs=0;
+    if((gantryMotion().running || gantryMotion().stopping) &&
+       millis()-lastXySnapMs>=100) {
+      lastXySnapMs=millis();
+      Diag::xySample(xSteps(),ySteps(),
+                     Zdt::axes()[0].speedNowRpm,Zdt::axes()[1].speedNowRpm,
+                     Zdt::axes()[0].lastFlags,Zdt::axes()[1].lastFlags,
+                     uint8_t(gantryStatus()));
+    }
+    Diag::service();
   }
   static uint32_t nextSyncMs=2000;
   if(int32_t(millis()-nextSyncMs)>=0) {

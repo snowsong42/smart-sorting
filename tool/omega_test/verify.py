@@ -24,7 +24,25 @@ def build(tmp):
         "#define RCC_FLAG_IWDG1RST 5\n#define RCC_FLAG_WWDG1RST 6\n"
         "#define RCC_FLAG_LPWR1RST 7\n"
         "#define __HAL_RCC_GET_FLAG(flag) false\n"
-        "#define __HAL_RCC_CLEAR_RESET_FLAGS() ((void)0)\n",
+        "#define __HAL_RCC_CLEAR_RESET_FLAGS() ((void)0)\n"
+        "#define SCB_CCR_DC_Msk 16\n#define SCB_CCR_IC_Msk 18\n"
+        "#define RCC_AHB1ENR_USB2OTGFSEN (1u<<31)\n"
+        "#define __DSB() ((void)0)\n#define __ISB() ((void)0)\n"
+        "#define __disable_irq() ((void)0)\n#define __enable_irq() ((void)0)\n"
+        "inline void HAL_DeInit(){}\ninline void HAL_RCC_DeInit(){}\n"
+        "inline void SCB_DisableDCache(){}\ninline void SCB_DisableICache(){}\n"
+        "inline void NVIC_SystemReset(){}\n"
+        "inline void __set_CONTROL(uint32_t){}\ninline void __set_MSP(uint32_t){}\n"
+        "struct HalRcc{uint32_t AHB1ENR;};inline HalRcc halRcc;"
+        "inline HalRcc*const RCC=&halRcc;\n"
+        "struct HalScb{uint32_t CCR,VTOR;};inline HalScb halScb;"
+        "inline HalScb*const SCB=&halScb;\n"
+        "struct HalMpu{uint32_t CTRL;};inline HalMpu halMpu;"
+        "inline HalMpu*const MPU=&halMpu;\n"
+        "struct HalNvic{uint32_t ICER[8],ICPR[8];};inline HalNvic halNvic;"
+        "inline HalNvic*const NVIC=&halNvic;\n"
+        "struct HalSysTick{uint32_t CTRL,LOAD,VAL;};inline HalSysTick halSysTick;"
+        "inline HalSysTick*const SysTick=&halSysTick;\n",
         encoding="utf-8")
     init=tmp/"startup.exe"
     subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
@@ -42,6 +60,25 @@ def build(tmp):
                     str(HERE/"grip_seek_test.cpp"),"-o",str(seek)],check=True)
     subprocess.run([str(seek)],check=True)
     print("PASS grip seek judge replay (no progress, thresholds, isolation)")
+    # 上位机反馈总开关：双模式回放（比赛版业务 TX=0；调试版输出可解析、
+    # 拥塞不挂死、Diag 行与丢弃计数）。调试版临时切换 config.h 后还原。
+    hf = tmp/"host_feedback_contest.exe"
+    subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
+                    str(HERE/"host_feedback_test.cpp"),"-o",str(hf)],check=True)
+    subprocess.run([str(hf)],check=True)
+    config = SRC/"config.h"
+    original = config.read_text(encoding="utf-8")
+    try:
+        config.write_text(original.replace(
+            "constexpr bool hostFeedback = false;",
+            "constexpr bool hostFeedback = true;"), encoding="utf-8")
+        hfd = tmp/"host_feedback_debug.exe"
+        subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
+                        str(HERE/"host_feedback_test.cpp"),"-o",str(hfd)],check=True)
+    finally:
+        config.write_text(original, encoding="utf-8")
+    subprocess.run([str(hfd)],check=True)
+    print("PASS host feedback dual-mode replay (contest TX=0, debug parseable)")
     crc8 = tmp/"crc8_test.exe"
     subprocess.run(["g++","-std=c++17","-I",str(tmp),"-I",str(SRC),
                     str(HERE/"crc8_test.cpp"),"-o",str(crc8)],check=True)

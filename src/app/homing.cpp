@@ -3,6 +3,7 @@
 #include "app/gripper.h"
 #include "app/grip_seek.h"
 #include "app/homing.h"
+#include "common/diag.h"
 #include "app/lighting.h"
 #include "app/pick.h"
 #include "app/real_ui.h"
@@ -703,20 +704,33 @@ bool seekClosedLimit(bool probeCurrent,bool fromBoot) {
       if(gripActionAborted()) break;
       const uint32_t prior=Zdt::gripper().currentMs;
       Zdt::queryGripper(0x27);gripWait(20);
+      const bool positionFresh=posBefore!=Zdt::gripper().positionReplies;
+      const bool speedFresh=speedBefore!=Zdt::gripper().speedMs;
+      const bool currentFresh=Zdt::gripper().currentMs!=prior;
       judge.feedMotion(now,Zdt::gripper().position,Zdt::gripper().speedNowRpm,
                        Zdt::gripper().phaseCurrentMa,
-                       posBefore!=Zdt::gripper().positionReplies,
-                       speedBefore!=Zdt::gripper().speedMs,
-                       Zdt::gripper().currentMs!=prior);
+                       positionFresh,speedFresh,currentFresh);
+      if constexpr(C::hostFeedback)   // 高密度快照：复用刚到达的反馈，不新增查询
+        Diag::gripSample(fromBoot?1:2,homeFlags,Zdt::gripper().flags,
+                         Zdt::gripper().position,Zdt::gripper().speedNowRpm,
+                         Zdt::gripper().phaseCurrentMa,
+                         (positionFresh?1:0)|(speedFresh?2:0)|(currentFresh?4:0));
     }
     if(probeCurrent && judge.sawRunning) {
       const uint32_t speedBefore=Zdt::gripper().speedMs;
       Zdt::queryGripper(0x35);gripWait(20);
       const uint32_t prior=Zdt::gripper().currentMs;
       Zdt::queryGripper(0x27);gripWait(20);
-      if(Zdt::gripper().speedMs!=speedBefore && Zdt::gripper().currentMs!=prior) {
+      const bool speedFresh=Zdt::gripper().speedMs!=speedBefore;
+      const bool currentFresh=Zdt::gripper().currentMs!=prior;
+      if(speedFresh && currentFresh) {
         CurrentSamples& samples=abs32(Zdt::gripper().speedNowRpm)<kGripContactRpm?slow:moving;
         samples.add(Zdt::gripper().phaseCurrentMa);
+        if constexpr(C::hostFeedback)
+          Diag::gripSample(2,Zdt::gripper().homeFlags,Zdt::gripper().flags,
+                           Zdt::gripper().position,Zdt::gripper().speedNowRpm,
+                           Zdt::gripper().phaseCurrentMa,
+                           (speedFresh?2:0)|(currentFresh?4:0));
       }
     }
   }
@@ -729,6 +743,8 @@ bool seekClosedLimit(bool probeCurrent,bool fromBoot) {
   }
   noticef("GRIP_HOME seek=%u flags=0x%X why=%s",unsigned(found),
           unsigned(Zdt::gripper().homeFlags),Homing::seekOutcomeText(lastSeekOutcome));
+  if constexpr(C::hostFeedback)   // 成功路径同样记录结束事件
+    Diag::gripSeekEnd(fromBoot?1:2,uint8_t(lastSeekOutcome),found?1:0);
   if(probeCurrent) {reportSamples(moving,"moving");reportSamples(slow,"low_rpm");}
   return found;
 }

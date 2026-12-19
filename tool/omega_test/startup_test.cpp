@@ -1,4 +1,5 @@
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <initializer_list>
@@ -16,10 +17,13 @@ struct Uart {
   void flush(){}
 };
 struct Print {
+  virtual size_t write(uint8_t) {return 1;}
+  virtual size_t write(const uint8_t*,size_t n) {return n;}
   template<class... T> void print(T...) {}
   template<class... T> void println(T...) {}
 } Serial;
-Print& motionLog(){return Serial;}
+// motionLog 由 logger.h 的 inline 版本接管；宿主端用函数 mock，
+// 解除宏后 notice/noticef 调用下面的空实现。
 enum {PC0,PC1,PC4,PD14,PB8,PB9,PB10,PB11,PD5,PD6,PD8,PD9,PD0,PD1,
       PE9,PA1,PA9,PA10,PA9_ALT1,PA10_ALT1,OUTPUT,HIGH,LOW=0,
       INPUT_PULLUP,INPUT_PULLDOWN,HEX};
@@ -34,6 +38,9 @@ int digitalRead(int){return 1;}
 
 #include "config.h"
 #include "common/logger.h"
+#undef notice
+#undef noticef
+#undef printNoticeLog
 #include "drivers/display.h"
 #include "drivers/servo.h"
 #include "drivers/zdt.h"

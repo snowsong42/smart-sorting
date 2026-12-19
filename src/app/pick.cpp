@@ -459,9 +459,6 @@ bool pickupTray(int32_t tx,int32_t ty,int16_t preOpenUs,PickCompletion& result) 
     return false;
   }
   noticef("PICK_AT_TARGET XY=%d,%d (0.1 mm)",toTenths(xSteps()),toTenths(ySteps()));
-  char xb[12],yb[12];
-  tenthsText(xb,sizeof(xb),xSteps());
-  tenthsText(yb,sizeof(yb),ySteps());
   bool zOk=false;
   if(preOpenUs==0) preOpenUs=C::pickPreOpenUs(toTenths(xSteps())*0.1f,toTenths(ySteps())*0.1f);
   if(Runtime::aborted()) return false;
@@ -473,11 +470,16 @@ bool pickupTray(int32_t tx,int32_t ty,int16_t preOpenUs,PickCompletion& result) 
     return false;
   }
   if(Runtime::aborted()) return false;
-  motionLog().print("PICK x=");motionLog().print(xb);
-  motionLog().print(" y=");motionLog().print(yb);
-  motionLog().print(" z=");motionLog().print(zOk?1:0);
-  motionLog().print(" grip=");motionLog().print(g?1:0);
-  motionLog().print(" z_us=");motionLog().println(ServoDriver::pulseUs());
+  if constexpr(C::hostFeedback) {   // 坐标文本仅调试版生成（XY 静止，采样时点等价）
+    char xb[12],yb[12];
+    tenthsText(xb,sizeof(xb),xSteps());
+    tenthsText(yb,sizeof(yb),ySteps());
+    motionLog().print("PICK x=");motionLog().print(xb);
+    motionLog().print(" y=");motionLog().print(yb);
+    motionLog().print(" z=");motionLog().print(zOk?1:0);
+    motionLog().print(" grip=");motionLog().print(g?1:0);
+    motionLog().print(" z_us=");motionLog().println(ServoDriver::pulseUs());
+  }
   if(!zOk || !g) {
     result.graspFailed=true;
     notice("PICK_BLOCKED descent or close failed");
@@ -516,9 +518,6 @@ bool pickupStage(int32_t tx,int32_t ty,PickCompletion& result) {
     return false;
   }
   noticef("PICK_AT_TARGET XY=%d,%d (0.1 mm)",toTenths(xSteps()),toTenths(ySteps()));
-  char xb[12],yb[12];
-  tenthsText(xb,sizeof(xb),xSteps());
-  tenthsText(yb,sizeof(yb),ySteps());
   bool zOk=false;
   if(!ensureInspectionOpening()) {
     result.openingFailed=true;
@@ -533,11 +532,16 @@ bool pickupStage(int32_t tx,int32_t ty,PickCompletion& result) {
     return false;
   }
   if(Runtime::aborted()) return false;
-  motionLog().print("PICK x=");motionLog().print(xb);
-  motionLog().print(" y=");motionLog().print(yb);
-  motionLog().print(" z=");motionLog().print(zOk?1:0);
-  motionLog().print(" grip=");motionLog().print(g?1:0);
-  motionLog().print(" z_us=");motionLog().println(ServoDriver::pulseUs());
+  if constexpr(C::hostFeedback) {   // 坐标文本仅调试版生成（XY 静止，采样时点等价）
+    char xb[12],yb[12];
+    tenthsText(xb,sizeof(xb),xSteps());
+    tenthsText(yb,sizeof(yb),ySteps());
+    motionLog().print("PICK x=");motionLog().print(xb);
+    motionLog().print(" y=");motionLog().print(yb);
+    motionLog().print(" z=");motionLog().print(zOk?1:0);
+    motionLog().print(" grip=");motionLog().print(g?1:0);
+    motionLog().print(" z_us=");motionLog().println(ServoDriver::pulseUs());
+  }
   if(!zOk || !g) {
     result.graspFailed=true;
     notice("PICK_BLOCKED descent or close failed");
@@ -552,12 +556,14 @@ bool pickupStage(int32_t tx,int32_t ty,PickCompletion& result) {
 
 bool placeOnStage(int32_t stageX,int32_t stageY,int32_t viewX,int32_t viewY,
                   PickCompletion& result) {
-  char bx_t[12],by_t[12];
-  tenthsText(bx_t,sizeof(bx_t),stageX);
-  tenthsText(by_t,sizeof(by_t),stageY);
-  motionLog().print(" carrying to the re-identify stage ");
-  motionLog().print(bx_t);
-  motionLog().print(',');motionLog().println(by_t);
+  if constexpr(C::hostFeedback) {   // 坐标文本仅调试版生成
+    char bx_t[12],by_t[12];
+    tenthsText(bx_t,sizeof(bx_t),stageX);
+    tenthsText(by_t,sizeof(by_t),stageY);
+    motionLog().print(" carrying to the re-identify stage ");
+    motionLog().print(bx_t);
+    motionLog().print(',');motionLog().println(by_t);
+  }
   bool arrived=goToPoint(stageX,stageY);
   if(Runtime::active() && !arrived)
     arrived=gripHolding() && retryMove(stageX,stageY,"destination");
@@ -584,26 +590,30 @@ bool placeOnStage(int32_t stageX,int32_t stageY,int32_t viewX,int32_t viewY,
     home=rel && retryMove(viewX,viewY,"stage_clear");
   result.gripperHomeFailed=!rel;
   result.gantryParked=home;
-  char hx[12],hy[12];
-  tenthsText(hx,sizeof(hx),xSteps());
-  tenthsText(hy,sizeof(hy),ySteps());
-  motionLog().print("PICK opened_at_drop=1 keep_open=");
-  motionLog().print(rel?1:0);
-  motionLog().print(" home=");motionLog().print(home?1:0);
-  motionLog().print(" xy=");motionLog().print(hx);
-  motionLog().print(',');motionLog().print(hy);
-  motionLog().print(" net=");motionLog().println(gripperSentNet());
+  if constexpr(C::hostFeedback) {   // 坐标文本仅调试版生成
+    char hx[12],hy[12];
+    tenthsText(hx,sizeof(hx),xSteps());
+    tenthsText(hy,sizeof(hy),ySteps());
+    motionLog().print("PICK opened_at_drop=1 keep_open=");
+    motionLog().print(rel?1:0);
+    motionLog().print(" home=");motionLog().print(home?1:0);
+    motionLog().print(" xy=");motionLog().print(hx);
+    motionLog().print(',');motionLog().print(hy);
+    motionLog().print(" net=");motionLog().println(gripperSentNet());
+  }
   requestStripRestore();
   return rel && home;
 }
 
 bool placeInBox(int32_t dropX,int32_t dropY,PickCompletion& result) {
-  char bx_t[12],by_t[12];
-  tenthsText(bx_t,sizeof(bx_t),dropX);
-  tenthsText(by_t,sizeof(by_t),dropY);
-  motionLog().print(" carrying to box ");
-  motionLog().print(bx_t);
-  motionLog().print(',');motionLog().println(by_t);
+  if constexpr(C::hostFeedback) {   // 坐标文本仅调试版生成
+    char bx_t[12],by_t[12];
+    tenthsText(bx_t,sizeof(bx_t),dropX);
+    tenthsText(by_t,sizeof(by_t),dropY);
+    motionLog().print(" carrying to box ");
+    motionLog().print(bx_t);
+    motionLog().print(',');motionLog().println(by_t);
+  }
   bool arrived=goToPoint(dropX,dropY);
   if(Runtime::active() && !arrived)
     arrived=gripHolding() && retryMove(dropX,dropY,"destination");
@@ -692,15 +702,17 @@ bool returnStandby(int32_t parkX,int32_t parkY,PickCompletion& result) {
     home=rel && gripperAtWorkingBase() && retryMove(parkX,parkY,"park");
   result.gripperHomeFailed=!rel;
   result.gantryParked=home;
-  char hx[12],hy[12];
-  tenthsText(hx,sizeof(hx),xSteps());
-  tenthsText(hy,sizeof(hy),ySteps());
-  motionLog().print("PICK opened_at_drop=1 grip_base=");
-  motionLog().print(rel?1:0);
-  motionLog().print(" home=");motionLog().print(home?1:0);
-  motionLog().print(" xy=");motionLog().print(hx);
-  motionLog().print(',');motionLog().print(hy);
-  motionLog().print(" net=");motionLog().println(gripperSentNet());
+  if constexpr(C::hostFeedback) {   // 坐标文本仅调试版生成
+    char hx[12],hy[12];
+    tenthsText(hx,sizeof(hx),xSteps());
+    tenthsText(hy,sizeof(hy),ySteps());
+    motionLog().print("PICK opened_at_drop=1 grip_base=");
+    motionLog().print(rel?1:0);
+    motionLog().print(" home=");motionLog().print(home?1:0);
+    motionLog().print(" xy=");motionLog().print(hx);
+    motionLog().print(',');motionLog().print(hy);
+    motionLog().print(" net=");motionLog().println(gripperSentNet());
+  }
   requestStripRestore();
   return rel && home;
 }

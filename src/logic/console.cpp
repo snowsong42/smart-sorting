@@ -31,7 +31,7 @@ CompetitionCommandHandler competitionCommand=nullptr;
 CompetitionStatusHandler competitionStatus=nullptr;
 CompetitionTravelHandler competitionTravel=nullptr;
 
-void emit(const char *fmt,...) {
+void emitImpl(const char *fmt,...) {
   char text[192];
   va_list args;
   va_start(args,fmt);
@@ -39,6 +39,9 @@ void emit(const char *fmt,...) {
   va_end(args);
   motionLog().println(text);
 }
+// 上位机反馈总开关：关闭时连实参求值一并裁掉。
+// 带副作用的实参（如 moveGripperCount）必须先移入独立语句再输出。
+#define emit(...) do{ if constexpr(C::hostFeedback) emitImpl(__VA_ARGS__); }while(0)
 bool number(const char *p,long& v,long lo,long hi) {
   char* end=nullptr;
   errno=0;
@@ -93,7 +96,8 @@ void grip(const char* cmd) {
   } else if(!strncmp(cmd,"hold ",5) && number(cmd+5,v,0,5000) && (!v || v>=50)) {
     setGripHoldOverrideMa(v);
   } else if(!strncmp(cmd,"move ",5) && number(cmd+5,v,-400,400) && v) {
-    emit("GRIP move queued=%d",int(moveGripperCount(v>0,abs(v))));return;
+    const int queued=int(moveGripperCount(v>0,abs(v)));   // 动作先行，输出随后
+    emit("GRIP move queued=%d",queued);return;
   } else if(!strncmp(cmd,"goto ",5) && number(cmd+5,v,gripMinPulses(),gripMaxPulses())) {
     if(!gripBaseKnown() || !gripGoto(v)) emit("ERR grip not at target");
     return;
@@ -108,30 +112,34 @@ bool machineBusy() {
          gripMotionRunning() || Recovery::pending() || probing || gripBootStep();
 }
 void reportConfig() {
-  noticef("CFG auto_home=%u auto_omega=%u XY10=%d,%d rpm=%u",C::autoHomingOnBoot,
+  if constexpr(C::hostFeedback) {   // 比赛版整块裁掉：不构造报文、不进 Flash
+    noticef("CFG auto_home=%u auto_omega=%u XY10=%d,%d rpm=%u",C::autoHomingOnBoot,
           C::autoOmegaAfterHome,C::defaultXMaxTenths,C::defaultYMaxTenths,C::speedRpm);
-  noticef("Z_US start=%d up_limit=%d open=%d edge=%d max=%d stage=%d/%d",C::servoStartUs,
+    noticef("Z_US start=%d up_limit=%d open=%d edge=%d max=%d stage=%d/%d",C::servoStartUs,
           C::servoUpLimitUs,C::zPreOpenUs,C::zEdgePreOpenUs,C::zProbeMaxUs,C::stageReleaseUs,C::stagePickMaxUs);
-  limits();
-  noticef("XY_CHECKSUM=crc8 M1bad=%lu M2bad=%lu GRIPbad=%lu",
-          (unsigned long)Zdt::axes()[0].badChecksum,(unsigned long)Zdt::axes()[1].badChecksum,
-          (unsigned long)Zdt::gripper().badFrames);
-  for(const auto& b:C::omegaRoutes)
-    emit("BOX color=%u shape=%u XY10=%d,%d",b.color,b.shape,b.xTenths,b.yTenths);
+    limits();
+    noticef("XY_CHECKSUM=crc8 M1bad=%lu M2bad=%lu GRIPbad=%lu",
+            (unsigned long)Zdt::axes()[0].badChecksum,(unsigned long)Zdt::axes()[1].badChecksum,
+            (unsigned long)Zdt::gripper().badFrames);
+    for(const auto& b:C::omegaRoutes)
+      emit("BOX color=%u shape=%u XY10=%d,%d",b.color,b.shape,b.xTenths,b.yTenths);
+  }
 }
 void printStatus() {
-  emit("INIT=%s STATE=%u FAULT=%u HOME_STAGE=%u STEP=%lu MOVING=%d CAL=%d RESET=%s",Startup::name(),
-       unsigned(gantryStatus()),unsigned(gantryFaultReason()),unsigned(Homing::xyStage()),(unsigned long)Homing::homeStep(),gantryMotion().running,calibrated(),Startup::resetCause());
-  emit("XY10=%d,%d Z_US=%d GRIP_NET=%ld BASE_OK=%d HOLD=%d GRIP_mA=%u GRIP_FLAGS=%02X",
-       toTenths(xSteps()),toTenths(ySteps()),ServoDriver::pulseUs(),long(gripperSentNet()),gripBaseKnown(),
-       gripHolding(),Zdt::gripper().phaseCurrentMa,Zdt::gripper().flags);
-  emit("M1=%02X/%d M2=%02X/%d (flags/rpm) UI_RX=%lu TOUCH=%lu BAD_CRC=%lu",
-       Zdt::axes()[0].lastFlags,Zdt::axes()[0].speedNowRpm,Zdt::axes()[1].lastFlags,Zdt::axes()[1].speedNowRpm,
-       (unsigned long)Display::rxBytes(),(unsigned long)Display::goodFrames(),(unsigned long)Display::touchBadCrc());
-  int32_t x,y;
-  if(Runtime::active() && competitionTravel && competitionTravel(x,y))
-    emit("TARGET_XY10=%d,%d",toTenths(x),toTenths(y));
-  if(competitionStatus) competitionStatus(motionLog());
+  if constexpr(C::hostFeedback) {   // 比赛版整块裁掉：不构造报文、不进 Flash
+    emit("INIT=%s STATE=%u FAULT=%u HOME_STAGE=%u STEP=%lu MOVING=%d CAL=%d RESET=%s",Startup::name(),
+         unsigned(gantryStatus()),unsigned(gantryFaultReason()),unsigned(Homing::xyStage()),(unsigned long)Homing::homeStep(),gantryMotion().running,calibrated(),Startup::resetCause());
+    emit("XY10=%d,%d Z_US=%d GRIP_NET=%ld BASE_OK=%d HOLD=%d GRIP_mA=%u GRIP_FLAGS=%02X",
+         toTenths(xSteps()),toTenths(ySteps()),ServoDriver::pulseUs(),long(gripperSentNet()),gripBaseKnown(),
+         gripHolding(),Zdt::gripper().phaseCurrentMa,Zdt::gripper().flags);
+    emit("M1=%02X/%d M2=%02X/%d (flags/rpm) UI_RX=%lu TOUCH=%lu BAD_CRC=%lu",
+         Zdt::axes()[0].lastFlags,Zdt::axes()[0].speedNowRpm,Zdt::axes()[1].lastFlags,Zdt::axes()[1].speedNowRpm,
+         (unsigned long)Display::rxBytes(),(unsigned long)Display::goodFrames(),(unsigned long)Display::touchBadCrc());
+    int32_t x,y;
+    if(Runtime::active() && competitionTravel && competitionTravel(x,y))
+      emit("TARGET_XY10=%d,%d",toTenths(x),toTenths(y));
+    if(competitionStatus) competitionStatus(motionLog());
+  }
 }
 
 void serviceCameraProbe() {
@@ -162,27 +170,30 @@ static void runCommand(const char* s) {
   }
   if(!strcmp(s,"status")) return printStatus();
   if(!strcmp(s,"params")) return reportConfig();
-  if(!strcmp(s,"log")) return printNoticeLog();
+  if(!strcmp(s,"log")) {printNoticeLog();return;}
   if(!strcmp(s,"grip limits")) return limits();
   if(!strcmp(s,"omega status")) {
     if(competitionStatus) competitionStatus(motionLog());
     return;
   }
-  if(!strcmp(s,"camera status")) return CameraLink::printStatus(motionLog());
+  if(!strcmp(s,"camera status")) {
+    if constexpr(C::hostFeedback) CameraLink::printStatus(motionLog());
+    return;
+  }
   if(!strcmp(s,"watch off")) watchIntervalValue=0;
   else if(!strcmp(s,"watch")) watchIntervalValue=1000;
   else if(!strncmp(s,"watch ",6) && number(s+6,v,200,10000)) watchIntervalValue=v;
   else if(!strcmp(s,"reboot")) {
     // 只软复位 MCU：三台驱动器不断电；USB CDC 会断开再回来
     emit("REBOOTING");
-    Serial.flush();
+    if constexpr(C::hostFeedback) Serial.flush();   // 比赛版无输出，跳过发送等待
     delay(50);
     NVIC_SystemReset();
   }
   else if(machineBusy()) emit("ERR busy; status or stop");
   else if(!strcmp(s,"home")) Startup::home();
   else if(!strcmp(s,"recover")) Recovery::request();
-  else if(!strcmp(s,"z up")) emit("Z_UP=%d",int(raiseServo()));
+  else if(!strcmp(s,"z up")) {const int up=int(raiseServo());emit("Z_UP=%d",up);}   // 动作先行
   else if(Runtime::stopped()) emit("ERR stopped; inspect then home");
   else if(!strcmp(s,"omega clear")) {
     if(competitionCommand) competitionCommand(s);
