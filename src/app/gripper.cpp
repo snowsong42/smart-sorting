@@ -443,7 +443,7 @@ bool gripCloseUntilStall() {
     if(int32_t(peakMa)>=gripMeterFull()) {stalled=true;why="red";break;}
     if(showClosingCurrent && travelled==0 && Zdt::gripper().positionReplies!=repliesBefore &&
        abs32(Zdt::gripper().position-closeStartRaw)<C::gripStepMovedCounts &&
-       s.currentFresh && peakMa<C::gripHomeDetectMa && !(Zdt::gripper().flags&0x0C)) {
+       s.currentFresh && peakMa<C::gripPickNoTravelMa && !(Zdt::gripper().flags&0x0C)) {
       if(++stillSamples>=2) {
         noticef("GRIP_NO_TRAVEL close raw=%ld peak=%umA; lift and recalibrate",
                 long(Zdt::gripper().position),unsigned(peakMa));

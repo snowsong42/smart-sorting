@@ -56,7 +56,7 @@ int main() {
     assert(!j.alreadyClosed(0x03,true,false));  // 旧帧：从未见过新鲜回包
     assert(!j.sawReply);
   }
-  // 4. 软阈值重试的电流边界：220 ≤ 平均 < 260 且样本 ≥ 4。
+  // 4. 软阈值重试的电流边界：220 ≤ 平均 < 240（寻挡阈值）且样本 ≥ 4。
   {
     const auto softer=[](uint32_t avgMa,uint32_t count) {
       GripSeekJudge j; j.begin(true,C::gripHomeDetectMa,0);
@@ -68,10 +68,10 @@ int main() {
     };
     assert(!softer(219,4));
     assert(softer(220,4));
-    assert(softer(259,4));
-    assert(!softer(260,4));
+    assert(softer(239,4));
+    assert(!softer(240,4));
     assert(!softer(270,4));
-    assert(!softer(250,3));   // 样本数不足
+    assert(!softer(230,3));   // 样本数不足
   }
   // 5. 失败位：0x08 回零失败、0x10 过热、0x20 过流。
   {

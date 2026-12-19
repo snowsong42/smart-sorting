@@ -1,0 +1,45 @@
+=== session 2026-12-20 01:44:48 port=COM9 ===
+>>> status
+--- host 01:44:50 ---
+status
+INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin
+XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=66 GRIP_FLAGS=03
+M1=03/0 M2=03/0 (flags/rpm) UI_RX=770 TOUCH=0 BAD_CRC=0
+OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason=
+> >>> log
+--- host 01:44:52 ---
+log
+LOG lines=32
+[33ms] CRC8 drivers ready
+[42ms] BOOT reset_cause=reset pin
+[42ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100
+[42ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520
+[42ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0
+[42ms] INIT WAIT auto_home=1 auto_omega=0
+[1082ms] GRIP_BOOT stop clear limit=800mA
+[2045ms] HOME_WAIT display X=162.0mm then Y=0
+[2048ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[2056ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[3046ms] HOME_X_CONFIG M1- M2-
+[3133ms] HOME_9A_SENT immediate trigger
+[3133ms] HOME_X_RUNNING
+[3384ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=251 peak_mA=M1:0 M2:0
+[3564ms] HOME_PEER_CLEAN no interrupt needed
+[4206ms] HOME_ZERO_SETTLE dM1=-2 dM2=4 after=421ms
+[4206ms] HOME_X_MAX_SET
+[4807ms] HOME_Y_CONFIG M1+ M2-
+[4894ms] HOME_9A_SENT immediate trigger
+[4894ms] HOME_Y_RUNNING
+[5144ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:872 M2:1033
+[5324ms] HOME_PEER_CLEAN no interrupt needed
+[5966ms] HOME_ZERO_SETTLE dM1=0 dM2=-4 after=421ms
+[7967ms] HOME_ZERO_REST dY=4 pulses dM1=-46 dM2=32 after=2000ms
+[7967ms] HOME_DONE display X=162.1mm Y=0.0mm total_ms=3924 seekX=251 seekY=250
+[7967ms] GRIP_HOME closing rpm=30 limit=350mA
+[8105ms] GRIP_HOME before_seek drive flags=0x03
+[8133ms] GRIP_HOME detect=240mA
+[9267ms] GRIP_HOME seek=1 flags=0x3 why=found
+[9349ms] GRIP_HOME after_contact drive flags=0x03
+[9349ms] GRIP_HOME stop_raw=0 opening=0 pulses
+[11247ms] INIT READY
+> 

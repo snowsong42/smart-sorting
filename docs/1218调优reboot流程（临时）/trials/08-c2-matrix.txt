@@ -1,0 +1,606 @@
+=== C2 matrix 2026-12-20 01:45:36 ===
+
+>>> home
+home
+[74583ms] INIT home
+> [74587ms] HOME_WAIT display X=162.0mm then Y=0
+[74590ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[74598ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[75588ms] HOME_X_CONFIG M1- M2-
+[75675ms] HOME_9A_SENT immediate trigger
+[75675ms] HOME_X_RUNNING
+[76675ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:885 M2:819
+[76705ms] HOME_PEER_CLEAN no interrupt needed
+[77467ms] HOME_ZERO_SETTLE dM1=0 dM2=-4 after=541ms
+[77467ms] HOME_X_MAX_SET
+[78068ms] HOME_Y_CONFIG M1+ M2-
+[78155ms] HOME_9A_SENT immediate trigger
+[78155ms] HOME_Y_RUNNING
+[78796ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=640 peak_mA=M1:960 M2:1005
+[78825ms] HOME_PEER_CLEAN no interrupt needed
+[79467ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms
+[81468ms] HOME_ZERO_REST dY=11 pulses dM1=-14 dM2=214 after=2000ms
+[81468ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4884 seekX=1000 seekY=640
+[81468ms] GRIP_HOME closing rpm=30 limit=350mA
+[81606ms] GRIP_HOME before_seek drive flags=0x03
+[81634ms] GRIP_HOME detect=240mA
+[83098ms] GRIP_HOME no progress ms=1185 n=11 min=241 avg=242 peak=244 raw=12
+[83098ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[83118ms] INIT grip retry=1 why=no_progress
+[83618ms] GRIP_HOME closing rpm=30 limit=350mA
+[83756ms] GRIP_HOME before_seek drive flags=0x03
+[83784ms] GRIP_HOME detect=240mA
+[85248ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=241 peak=243 raw=0
+[85248ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[85268ms] INIT grip retry=2 why=no_progress
+[85768ms] GRIP_HOME closing rpm=30 limit=350mA
+[85906ms] GRIP_HOME before_seek drive flags=0x03
+[85934ms] GRIP_HOME detect=240mA
+[87398ms] GRIP_HOME no progress ms=1185 n=11 min=239 avg=240 peak=243 raw=-2
+[87398ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[87418ms] INIT failed=grip; inspect, then home
+
+>>> home
+home
+[94422ms] INIT home
+> [94427ms] HOME_WAIT display X=162.0mm then Y=0
+[94750ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[94757ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[95431ms] HOME_X_CONFIG M1- M2-
+[95519ms] HOME_9A_SENT immediate trigger
+[95519ms] HOME_X_RUNNING
+[95769ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:837 M2:1008
+[95919ms] HOME_PEER_CLEAN no interrupt needed
+[96621ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=481ms
+[96621ms] HOME_X_MAX_SET
+[97222ms] HOME_Y_CONFIG M1+ M2-
+[97309ms] HOME_9A_SENT immediate trigger
+[97309ms] HOME_Y_RUNNING
+[97559ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:945 M2:936
+[97709ms] HOME_PEER_CLEAN no interrupt needed
+[98351ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms
+[100352ms] HOME_ZERO_REST dY=12 pulses dM1=-16 dM2=208 after=2000ms
+[100352ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=3929 seekX=250 seekY=250
+[100352ms] GRIP_HOME closing rpm=30 limit=350mA
+[100490ms] GRIP_HOME before_seek drive flags=0x03
+[100518ms] GRIP_HOME detect=240mA
+[101982ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=241 peak=244 raw=0
+[101982ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[102002ms] INIT grip retry=1 why=no_progress
+[102502ms] GRIP_HOME closing rpm=30 limit=350mA
+[102640ms] GRIP_HOME before_seek drive flags=0x03
+[102668ms] GRIP_HOME detect=240mA
+[104132ms] GRIP_HOME no progress ms=1185 n=11 min=239 avg=241 peak=245 raw=2
+[104132ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[104152ms] INIT grip retry=2 why=no_progress
+[104652ms] GRIP_HOME closing rpm=30 limit=350mA
+[104790ms] GRIP_HOME before_seek drive flags=0x03
+[104818ms] GRIP_HOME detect=240mA
+[106282ms] GRIP_HOME no progress ms=1185 n=11 min=237 avg=240 peak=247 raw=-4
+[106282ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[106302ms] INIT failed=grip; inspect, then home
+
+>>> home
+home
+[114259ms] INIT home
+> [114264ms] HOME_WAIT display X=162.0mm then Y=0
+[114587ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[114595ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[115268ms] HOME_X_CONFIG M1- M2-
+[115355ms] HOME_9A_SENT immediate trigger
+[115355ms] HOME_X_RUNNING
+[115605ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:914 M2:913
+[115725ms] HOME_PEER_CLEAN no interrupt needed
+[116547ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=601ms
+[116547ms] HOME_X_MAX_SET
+[117148ms] HOME_Y_CONFIG M1+ M2-
+[117235ms] HOME_9A_SENT immediate trigger
+[117235ms] HOME_Y_RUNNING
+[117486ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=251 peak_mA=M1:0 M2:1129
+[117606ms] HOME_PEER_CLEAN no interrupt needed
+[118248ms] HOME_ZERO_SETTLE dM1=0 dM2=2 after=421ms
+[120249ms] HOME_ZERO_REST dY=12 pulses dM1=-12 dM2=226 after=2000ms
+[120249ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=3989 seekX=250 seekY=251
+[120249ms] GRIP_HOME closing rpm=30 limit=350mA
+[120387ms] GRIP_HOME before_seek drive flags=0x03
+[120415ms] GRIP_HOME detect=240mA
+[121879ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=244 peak=248 raw=2
+[121879ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[121899ms] INIT grip retry=1 why=no_progress
+[122399ms] GRIP_HOME closing rpm=30 limit=350mA
+[122537ms] GRIP_HOME before_seek drive flags=0x03
+[122565ms] GRIP_HOME detect=240mA
+[124029ms] GRIP_HOME no progress ms=1185 n=11 min=241 avg=243 peak=246 raw=-4
+[124029ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[124049ms] INIT grip retry=2 why=no_progress
+[124549ms] GRIP_HOME closing rpm=30 limit=350mA
+[124687ms] GRIP_HOME before_seek drive flags=0x03
+[124715ms] GRIP_HOME detect=240mA
+[126179ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=244 peak=247 raw=0
+[126179ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[126199ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 300
+grip goto 300
+ERR grip not at target
+> 
+>>> home
+home
+[140897ms] INIT home
+> [140902ms] HOME_WAIT display X=162.0mm then Y=0
+[141225ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[141232ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[141906ms] HOME_X_CONFIG M1- M2-
+[141993ms] HOME_9A_SENT immediate trigger
+[141993ms] HOME_X_RUNNING
+[142243ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1016
+[142363ms] HOME_PEER_CLEAN no interrupt needed
+[143245ms] HOME_ZERO_SETTLE dM1=0 dM2=4 after=661ms
+[143245ms] HOME_X_MAX_SET
+[143846ms] HOME_Y_CONFIG M1+ M2-
+[143933ms] HOME_9A_SENT immediate trigger
+[143933ms] HOME_Y_RUNNING
+[144184ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=251 peak_mA=M1:0 M2:1135
+[144304ms] HOME_PEER_CLEAN no interrupt needed
+[145006ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=481ms
+[147007ms] HOME_ZERO_REST dY=13 pulses dM1=-20 dM2=246 after=2000ms
+[147007ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4109 seekX=250 seekY=251
+[147007ms] GRIP_HOME closing rpm=30 limit=350mA
+[147145ms] GRIP_HOME before_seek drive flags=0x03
+[147173ms] GRIP_HOME detect=240mA
+[148637ms] GRIP_HOME no progress ms=1185 n=11 min=243 avg=244 peak=247 raw=-2
+[148637ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[148657ms] INIT grip retry=1 why=no_progress
+[149157ms] GRIP_HOME closing rpm=30 limit=350mA
+[149295ms] GRIP_HOME before_seek drive flags=0x03
+[149323ms] GRIP_HOME detect=240mA
+[150787ms] GRIP_HOME no progress ms=1185 n=11 min=243 avg=244 peak=245 raw=2
+[150787ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[150807ms] INIT grip retry=2 why=no_progress
+[151307ms] GRIP_HOME closing rpm=30 limit=350mA
+[151445ms] GRIP_HOME before_seek drive flags=0x03
+[151473ms] GRIP_HOME detect=240mA
+[152937ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=241 peak=243 raw=8
+[152937ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[152957ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 300
+grip goto 300
+ERR grip not at target
+> 
+>>> home
+home
+[167521ms] INIT home
+> [167525ms] HOME_WAIT display X=162.0mm then Y=0
+[167848ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[167856ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[168530ms] HOME_X_CONFIG M1- M2-
+[168617ms] HOME_9A_SENT immediate trigger
+[168617ms] HOME_X_RUNNING
+[168868ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1047
+[168987ms] HOME_PEER_CLEAN no interrupt needed
+[169689ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=481ms
+[169689ms] HOME_X_MAX_SET
+[170290ms] HOME_Y_CONFIG M1+ M2-
+[170377ms] HOME_9A_SENT immediate trigger
+[170377ms] HOME_Y_RUNNING
+[170627ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1120
+[170747ms] HOME_PEER_CLEAN no interrupt needed
+[171389ms] HOME_ZERO_SETTLE dM1=2 dM2=2 after=421ms
+[173390ms] HOME_ZERO_REST dY=13 pulses dM1=-14 dM2=266 after=2000ms
+[173390ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=3868 seekX=250 seekY=250
+[173390ms] GRIP_HOME closing rpm=30 limit=350mA
+[173528ms] GRIP_HOME before_seek drive flags=0x03
+[173556ms] GRIP_HOME detect=240mA
+[175020ms] GRIP_HOME no progress ms=1185 n=11 min=241 avg=242 peak=243 raw=2
+[175020ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[175040ms] INIT grip retry=1 why=no_progress
+[175540ms] GRIP_HOME closing rpm=30 limit=350mA
+[175678ms] GRIP_HOME before_seek drive flags=0x03
+[175706ms] GRIP_HOME detect=240mA
+[177170ms] GRIP_HOME no progress ms=1185 n=11 min=241 avg=242 peak=246 raw=-2
+[177170ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[177190ms] INIT grip retry=2 why=no_progress
+[177690ms] GRIP_HOME closing rpm=30 limit=350mA
+[177828ms] GRIP_HOME before_seek drive flags=0x03
+[177856ms] GRIP_HOME detect=240mA
+[179320ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=242 peak=244 raw=0
+[179320ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[179340ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 300
+grip goto 300
+ERR grip not at target
+> 
+>>> home
+home
+[194167ms] INIT home
+> [194172ms] HOME_WAIT display X=162.0mm then Y=0
+[194495ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[194503ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[195176ms] HOME_X_CONFIG M1- M2-
+[195263ms] HOME_9A_SENT immediate trigger
+[195263ms] HOME_X_RUNNING
+[195513ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1049
+[195633ms] HOME_PEER_CLEAN no interrupt needed
+[196455ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=601ms
+[196455ms] HOME_X_MAX_SET
+[197056ms] HOME_Y_CONFIG M1+ M2-
+[197143ms] HOME_9A_SENT immediate trigger
+[197143ms] HOME_Y_RUNNING
+[197393ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1106
+[197513ms] HOME_PEER_CLEAN no interrupt needed
+[198155ms] HOME_ZERO_SETTLE dM1=0 dM2=2 after=421ms
+[200156ms] HOME_ZERO_REST dY=13 pulses dM1=-12 dM2=262 after=2000ms
+[200156ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=3988 seekX=250 seekY=250
+[200156ms] GRIP_HOME closing rpm=30 limit=350mA
+[200294ms] GRIP_HOME before_seek drive flags=0x03
+[200322ms] GRIP_HOME detect=240mA
+[201786ms] GRIP_HOME no progress ms=1185 n=11 min=241 avg=244 peak=248 raw=-6
+[201786ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[201806ms] INIT grip retry=1 why=no_progress
+[202306ms] GRIP_HOME closing rpm=30 limit=350mA
+[202444ms] GRIP_HOME before_seek drive flags=0x03
+[202472ms] GRIP_HOME detect=240mA
+[203936ms] GRIP_HOME no progress ms=1185 n=11 min=239 avg=241 peak=243 raw=6
+[203936ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[203956ms] INIT grip retry=2 why=no_progress
+[204456ms] GRIP_HOME closing rpm=30 limit=350mA
+[204594ms] GRIP_HOME before_seek drive flags=0x03
+[204622ms] GRIP_HOME detect=240mA
+[206086ms] GRIP_HOME no progress ms=1185 n=11 min=240 avg=243 peak=246 raw=2
+[206086ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[206106ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 1000
+grip goto 1000
+ERR grip not at target
+> 
+>>> home
+home
+[220825ms] INIT home
+> [220830ms] HOME_WAIT display X=162.0mm then Y=0
+[221153ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[221160ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[221834ms] HOME_X_CONFIG M1- M2-
+[221921ms] HOME_9A_SENT immediate trigger
+[221921ms] HOME_X_RUNNING
+[222171ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1041
+[222291ms] HOME_PEER_CLEAN no interrupt needed
+[223533ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=1021ms
+[223533ms] HOME_X_MAX_SET
+[224134ms] HOME_Y_CONFIG M1+ M2-
+[224221ms] HOME_9A_SENT immediate trigger
+[224221ms] HOME_Y_RUNNING
+[224471ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1090
+[224591ms] HOME_PEER_CLEAN no interrupt needed
+[225293ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=481ms
+[227294ms] HOME_ZERO_REST dY=14 pulses dM1=-22 dM2=268 after=2000ms
+[227294ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4468 seekX=250 seekY=250
+[227294ms] GRIP_HOME closing rpm=30 limit=350mA
+[227432ms] GRIP_HOME before_seek drive flags=0x03
+[227460ms] GRIP_HOME detect=240mA
+[228924ms] GRIP_HOME no progress ms=1185 n=11 min=239 avg=239 peak=244 raw=-2
+[228924ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[228944ms] INIT grip retry=1 why=no_progress
+[229444ms] GRIP_HOME closing rpm=30 limit=350mA
+[229582ms] GRIP_HOME before_seek drive flags=0x03
+[229610ms] GRIP_HOME detect=220mA
+[230769ms] GRIP_HOME seek=1 flags=0x3 why=found
+[230851ms] GRIP_HOME after_contact drive flags=0x03
+[230851ms] GRIP_HOME stop_raw=2 opening=0 pulses
+GRIP_BASE ready opening=0 min=0 max=2600
+[232854ms] INIT READY
+
+>>> grip goto 1000
+grip goto 1000
+[240767ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA
+GRIP_GOTO done net=1006
+> 
+>>> home
+home
+[247478ms] INIT home
+> [247483ms] HOME_WAIT display X=162.0mm then Y=0
+[247486ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[247494ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[248484ms] HOME_X_CONFIG M1- M2-
+[248571ms] HOME_9A_SENT immediate trigger
+[248571ms] HOME_X_RUNNING
+[249571ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:473 M2:1033
+[249601ms] HOME_PEER_CLEAN no interrupt needed
+[250303ms] HOME_ZERO_SETTLE dM1=0 dM2=-2 after=481ms
+[250303ms] HOME_X_MAX_SET
+[250904ms] HOME_Y_CONFIG M1+ M2-
+[250991ms] HOME_9A_SENT immediate trigger
+[250991ms] HOME_Y_RUNNING
+[251482ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:473 M2:527
+[251601ms] HOME_PEER_CLEAN no interrupt needed
+[252243ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms
+[254244ms] HOME_ZERO_REST dY=9 pulses dM1=-16 dM2=174 after=2000ms
+[254244ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4765 seekX=1000 seekY=490
+[254244ms] GRIP_HOME closing rpm=30 limit=350mA
+[254382ms] GRIP_HOME before_seek drive flags=0x03
+[254410ms] GRIP_HOME detect=240mA
+[256424ms] GRIP_HOME no progress ms=1185 n=11 min=245 avg=256 peak=267 raw=-52
+[256424ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[256444ms] INIT grip retry=1 why=no_progress
+[256944ms] GRIP_HOME closing rpm=30 limit=350mA
+[257082ms] GRIP_HOME before_seek drive flags=0x01
+[257110ms] GRIP_HOME detect=240mA
+[258574ms] GRIP_HOME no progress ms=1185 n=11 min=249 avg=253 peak=259 raw=8
+[258574ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[258594ms] INIT grip retry=2 why=no_progress
+[259094ms] GRIP_HOME closing rpm=30 limit=350mA
+[259232ms] GRIP_HOME before_seek drive flags=0x01
+[259260ms] GRIP_HOME detect=240mA
+[260724ms] GRIP_HOME no progress ms=1185 n=11 min=247 avg=250 peak=256 raw=10
+[260724ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[260744ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 1000
+grip goto 1000
+ERR grip not at target
+> 
+>>> home
+home
+[274127ms] INIT home
+> [274131ms] HOME_WAIT display X=162.0mm then Y=0
+[274454ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[274461ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[275135ms] HOME_X_CONFIG M1- M2-
+[275222ms] HOME_9A_SENT immediate trigger
+[275222ms] HOME_X_RUNNING
+[275472ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:858
+[275592ms] HOME_PEER_CLEAN no interrupt needed
+[276234ms] HOME_ZERO_SETTLE dM1=-2 dM2=4 after=421ms
+[276234ms] HOME_X_MAX_SET
+[276835ms] HOME_Y_CONFIG M1+ M2-
+[276922ms] HOME_9A_SENT immediate trigger
+[276922ms] HOME_Y_RUNNING
+[277172ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1129
+[277322ms] HOME_PEER_CLEAN no interrupt needed
+[277964ms] HOME_ZERO_SETTLE dM1=2 dM2=2 after=421ms
+[279965ms] HOME_ZERO_REST dY=12 pulses dM1=-16 dM2=242 after=2000ms
+[279965ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=3837 seekX=250 seekY=250
+[279965ms] GRIP_HOME closing rpm=30 limit=350mA
+[280103ms] GRIP_HOME before_seek drive flags=0x01
+[280131ms] GRIP_HOME detect=240mA
+[281595ms] GRIP_HOME no progress ms=1185 n=11 min=251 avg=254 peak=261 raw=-2
+[281595ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[281615ms] INIT grip retry=1 why=no_progress
+[282115ms] GRIP_HOME closing rpm=30 limit=350mA
+[282253ms] GRIP_HOME before_seek drive flags=0x01
+[282281ms] GRIP_HOME detect=240mA
+[283745ms] GRIP_HOME no progress ms=1185 n=11 min=245 avg=250 peak=258 raw=0
+[283745ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[283765ms] INIT grip retry=2 why=no_progress
+[284265ms] GRIP_HOME closing rpm=30 limit=350mA
+[284403ms] GRIP_HOME before_seek drive flags=0x01
+[284431ms] GRIP_HOME detect=240mA
+[285895ms] GRIP_HOME no progress ms=1185 n=11 min=250 avg=252 peak=256 raw=8
+[285895ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[285915ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 2600
+grip goto 2600
+ERR grip not at target
+> 
+>>> home
+home
+[300766ms] INIT home
+> [300771ms] HOME_WAIT display X=162.0mm then Y=0
+[301094ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[301101ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[301774ms] HOME_X_CONFIG M1- M2-
+[301861ms] HOME_9A_SENT immediate trigger
+[301861ms] HOME_X_RUNNING
+[302111ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:923 M2:1042
+[302231ms] HOME_PEER_CLEAN no interrupt needed
+[302993ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=541ms
+[302993ms] HOME_X_MAX_SET
+[303594ms] HOME_Y_CONFIG M1+ M2-
+[303681ms] HOME_9A_SENT immediate trigger
+[303681ms] HOME_Y_RUNNING
+[303931ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1080
+[304051ms] HOME_PEER_CLEAN no interrupt needed
+[304693ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms
+[306694ms] HOME_ZERO_REST dY=14 pulses dM1=-12 dM2=280 after=2000ms
+[306694ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=3927 seekX=250 seekY=250
+[306694ms] GRIP_HOME closing rpm=30 limit=350mA
+[306832ms] GRIP_HOME before_seek drive flags=0x01
+[306860ms] GRIP_HOME detect=240mA
+[308324ms] GRIP_HOME no progress ms=1185 n=11 min=250 avg=254 peak=259 raw=-2
+[308324ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[308344ms] INIT grip retry=1 why=no_progress
+[308844ms] GRIP_HOME closing rpm=30 limit=350mA
+[308982ms] GRIP_HOME before_seek drive flags=0x01
+[309010ms] GRIP_HOME detect=240mA
+[310474ms] GRIP_HOME no progress ms=1185 n=11 min=258 avg=260 peak=263 raw=16
+[310474ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[310494ms] INIT grip retry=2 why=no_progress
+[310994ms] GRIP_HOME closing rpm=30 limit=350mA
+[311132ms] GRIP_HOME before_seek drive flags=0x01
+[311160ms] GRIP_HOME detect=240mA
+[312624ms] GRIP_HOME no progress ms=1185 n=11 min=255 avg=256 peak=259 raw=-4
+[312624ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[312644ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 2600
+grip goto 2600
+ERR grip not at target
+> 
+>>> home
+home
+[327411ms] INIT home
+> [327415ms] HOME_WAIT display X=162.0mm then Y=0
+[327738ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[327745ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[328419ms] HOME_X_CONFIG M1- M2-
+[328506ms] HOME_9A_SENT immediate trigger
+[328506ms] HOME_X_RUNNING
+[328756ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1027
+[328876ms] HOME_PEER_CLEAN no interrupt needed
+[329758ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=661ms
+[329758ms] HOME_X_MAX_SET
+[330359ms] HOME_Y_CONFIG M1+ M2-
+[330446ms] HOME_9A_SENT immediate trigger
+[330446ms] HOME_Y_RUNNING
+[330697ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=251 peak_mA=M1:0 M2:1064
+[330817ms] HOME_PEER_CLEAN no interrupt needed
+[331459ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms
+[333460ms] HOME_ZERO_REST dY=14 pulses dM1=-14 dM2=294 after=2000ms
+[333460ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4048 seekX=250 seekY=251
+[333460ms] GRIP_HOME closing rpm=30 limit=350mA
+[333598ms] GRIP_HOME before_seek drive flags=0x01
+[333626ms] GRIP_HOME detect=240mA
+[335090ms] GRIP_HOME no progress ms=1185 n=11 min=257 avg=258 peak=260 raw=0
+[335090ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[335110ms] INIT grip retry=1 why=no_progress
+[335610ms] GRIP_HOME closing rpm=30 limit=350mA
+[335748ms] GRIP_HOME before_seek drive flags=0x01
+[335776ms] GRIP_HOME detect=240mA
+[337240ms] GRIP_HOME no progress ms=1185 n=11 min=257 avg=259 peak=260 raw=2
+[337240ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[337260ms] INIT grip retry=2 why=no_progress
+[337760ms] GRIP_HOME closing rpm=30 limit=350mA
+[337898ms] GRIP_HOME before_seek drive flags=0x01
+[337926ms] GRIP_HOME detect=240mA
+[339390ms] GRIP_HOME no progress ms=1185 n=11 min=255 avg=256 peak=258 raw=0
+[339390ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[339410ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 2600
+grip goto 2600
+ERR grip not at target
+> 
+>>> home
+home
+[354055ms] INIT home
+> [354059ms] HOME_WAIT display X=162.0mm then Y=0
+[354062ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2
+[354070ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2
+[355060ms] HOME_X_CONFIG M1- M2-
+[355764ms] HOME_CONFIG_RETRY M2 attempt=2
+[355850ms] HOME_9A_SENT immediate trigger
+[355850ms] HOME_X_RUNNING
+[356100ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=250 peak_mA=M1:0 M2:1017
+[356220ms] HOME_PEER_CLEAN no interrupt needed
+[356922ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=481ms
+[356922ms] HOME_X_MAX_SET
+[357523ms] HOME_Y_CONFIG M1+ M2-
+[357610ms] HOME_9A_SENT immediate trigger
+[357610ms] HOME_Y_RUNNING
+[357980ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=370 peak_mA=M1:0 M2:1069
+[358010ms] HOME_PEER_CLEAN no interrupt needed
+[358652ms] HOME_ZERO_SETTLE dM1=0 dM2=2 after=421ms
+[360653ms] HOME_ZERO_REST dY=15 pulses dM1=-16 dM2=296 after=2000ms
+[360653ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4597 seekX=250 seekY=370
+[360653ms] GRIP_HOME closing rpm=30 limit=350mA
+[360791ms] GRIP_HOME before_seek drive flags=0x01
+[360819ms] GRIP_HOME detect=240mA
+[362283ms] GRIP_HOME no progress ms=1185 n=11 min=254 avg=255 peak=260 raw=-2
+[362283ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[362303ms] INIT grip retry=1 why=no_progress
+[362803ms] GRIP_HOME closing rpm=30 limit=350mA
+[362941ms] GRIP_HOME before_seek drive flags=0x01
+[362969ms] GRIP_HOME detect=240mA
+[364433ms] GRIP_HOME no progress ms=1185 n=11 min=76 avg=205 peak=261 raw=28
+[364433ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[364453ms] INIT grip retry=2 why=no_progress
+[364953ms] GRIP_HOME closing rpm=30 limit=350mA
+[365091ms] GRIP_HOME before_seek drive flags=0x01
+[365119ms] GRIP_HOME detect=240mA
+[366583ms] GRIP_HOME no progress ms=1185 n=11 min=254 avg=254 peak=257 raw=-42
+[366583ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+ERR GRIP_HOME not established; see HOME log and status
+[366603ms] INIT failed=grip; inspect, then home
+
+>>> grip goto 2600
+grip goto 2600
+ERR grip not at target
+> 
+>>> grip base probe
+grip base probe
+[380689ms] GRIP_HOME closing rpm=30 limit=350mA
+[380827ms] GRIP_HOME before_seek drive flags=0x01
+[390059ms] GRIP_HOME seek=0 flags=0xB why=driver_failed
+[390059ms] GRIP_CURRENT moving n=0 min=0 avg=0 peak=0 mA
+[390059ms] GRIP_CURRENT low_rpm n=139 min=204 avg=255 peak=260 mA
+ERR GRIP_HOME not established; see HOME log and status
+> 
+>>> status
+status
+INIT=MANUAL STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin
+XY10=1619,0 Z_US=1150 GRIP_NET=1006 BASE_OK=0 HOLD=0 GRIP_mA=229 GRIP_FLAGS=03
+M1=03/0 M2=01/0 (flags/rpm) UI_RX=11361 TOUCH=0 BAD_CRC=0
+OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason=
+> 
+>>> log
+log
+LOG lines=32
+[356922ms] HOME_X_MAX_SET
+[357523ms] HOME_Y_CONFIG M1+ M2-
+[357610ms] HOME_9A_SENT immediate trigger
+[357610ms] HOME_Y_RUNNING
+[357980ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=370 peak_mA=M1:0 M2:1069
+[358010ms] HOME_PEER_CLEAN no interrupt needed
+[358652ms] HOME_ZERO_SETTLE dM1=0 dM2=2 after=421ms
+[360653ms] HOME_ZERO_REST dY=15 pulses dM1=-16 dM2=296 after=2000ms
+[360653ms] HOME_DONE display X=161.9mm Y=0.0mm total_ms=4597 seekX=250 seekY=370
+[360653ms] GRIP_HOME closing rpm=30 limit=350mA
+[360791ms] GRIP_HOME before_seek drive flags=0x01
+[360819ms] GRIP_HOME detect=240mA
+[362283ms] GRIP_HOME no progress ms=1185 n=11 min=254 avg=255 peak=260 raw=-2
+[362283ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+[362303ms] INIT grip retry=1 why=no_progress
+[362803ms] GRIP_HOME closing rpm=30 limit=350mA
+[362941ms] GRIP_HOME before_seek drive flags=0x01
+[362969ms] GRIP_HOME detect=240mA
+[364433ms] GRIP_HOME no progress ms=1185 n=11 min=76 avg=205 peak=261 raw=28
+[364433ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+[364453ms] INIT grip retry=2 why=no_progress
+[364953ms] GRIP_HOME closing rpm=30 limit=350mA
+[365091ms] GRIP_HOME before_seek drive flags=0x01
+[365119ms] GRIP_HOME detect=240mA
+[366583ms] GRIP_HOME no progress ms=1185 n=11 min=254 avg=254 peak=257 raw=-42
+[366583ms] GRIP_HOME seek=0 flags=0x7 why=no_progress
+[366603ms] INIT failed=grip; inspect, then home
+[380689ms] GRIP_HOME closing rpm=30 limit=350mA
+[380827ms] GRIP_HOME before_seek drive flags=0x01
+[390059ms] GRIP_HOME seek=0 flags=0xB why=driver_failed
+[390059ms] GRIP_CURRENT moving n=0 min=0 avg=0 peak=0 mA
+[390059ms] GRIP_CURRENT low_rpm n=139 min=204 avg=255 peak=260 mA
+> 

@@ -104,7 +104,8 @@ constexpr int32_t gripMinTravelCounts=2048;     // 判定“有位移”的最�
 
 // ===== 夹爪回零 =====
 constexpr uint16_t gripHomeCurrentMa=350;       // 寻挡限流（mA）
-constexpr uint16_t gripHomeDetectMa=260;        // 碰挡检测电流（mA）
+constexpr uint16_t gripHomeDetectMa=240;        // 寻挡碰撞检测电流（mA，C2 实验）
+constexpr uint16_t gripPickNoTravelMa=260;      // 正常抓取无位移判断电流（mA，独立于寻挡）
 constexpr uint16_t gripBootRetryDetectMa=220;   // 开机重试的较软检测电流（mA）
 constexpr uint32_t gripBootStillMs=1000;        // 寻挡时判停住的时间（ms）
 constexpr uint32_t gripBootRetryMs=500;         // 开机寻挡重试间隔（ms）
