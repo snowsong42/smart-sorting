@@ -1,2 +1,0 @@
-﻿wall_time,group,from_point,to_point,seg,target_x10,target_y10,sent,arrived,error,duration_ms,final_x10,final_y10,fault,m1_flags,m1_rpm,m2_flags,m2_rpm,note
-2026-12-18T19:35:31.861,center-X,park,center,1/4,315,1000,1,0,not_arrived,12000,150,1000,0,3,0,3,0,
