@@ -16,6 +16,7 @@
 #include "logic/console.h"
 #include "logic/recovery.h"
 #include "logic/startup.h"
+#include "stm32h7xx_hal.h"
 #include <errno.h>
 
 namespace {
@@ -157,7 +158,7 @@ static void runCommand(const char* s) {
   if(!strcmp(s,"help")) {
     emit("home | omega [once/status/clear] | stop | recover | status | params | log | watch [200..10000/off]");
     emit("go X Y | step 0.1/1/5 | x+ x- y+ y- | z up/US | grip base [probe/pulses] | grip limits/max N/goto N/move N/current mA/hold mA");
-    emit("camera request/inspect/status | xy current mA | brightness 0..255 | dfu");return;
+    emit("camera request/inspect/status | xy current mA | brightness 0..255 | dfu | reboot");return;
   }
   if(!strcmp(s,"status")) return printStatus();
   if(!strcmp(s,"params")) return reportConfig();
@@ -171,6 +172,13 @@ static void runCommand(const char* s) {
   if(!strcmp(s,"watch off")) watchIntervalValue=0;
   else if(!strcmp(s,"watch")) watchIntervalValue=1000;
   else if(!strncmp(s,"watch ",6) && number(s+6,v,200,10000)) watchIntervalValue=v;
+  else if(!strcmp(s,"reboot")) {
+    // 只软复位 MCU：三台驱动器不断电；USB CDC 会断开再回来
+    emit("REBOOTING");
+    Serial.flush();
+    delay(50);
+    NVIC_SystemReset();
+  }
   else if(machineBusy()) emit("ERR busy; status or stop");
   else if(!strcmp(s,"home")) Startup::home();
   else if(!strcmp(s,"recover")) Recovery::request();
