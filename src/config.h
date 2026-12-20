@@ -123,8 +123,8 @@ constexpr int16_t servoStartUs=1580;             // 最高位/待机/抬起目�
 constexpr int16_t servoUpLimitUs=1680;          // “已抬起、允许 XY”的上限（µs，=最高点+100）
 constexpr int16_t zProbeStepUs=20;              // 下探每步脉宽（µs）
 constexpr uint32_t zProbeDwellMs=60;            // 下探每步停留（ms）
-constexpr int16_t zProbeMaxUs=2100;             // 托盘下探最低位（µs）
-constexpr int16_t zEdgeProbeMaxUs=2100;         // 托盘贴边下探最低位（µs）
+constexpr int16_t zProbeMaxUs=2300;             // 托盘下探最低位（µs，2026-12-20 用户改为 2300）
+constexpr int16_t zEdgeProbeMaxUs=2300;         // 托盘贴边下探最低位（µs，2026-12-20 用户改为 2300）
 constexpr int16_t homingZUs=1680;               // 回零过程 Z 目标（µs，=最高点+100，比待机深 100）
 constexpr int16_t zProbeBackoffUs=10;           // 接触后回退（µs）
 constexpr int16_t servoRaiseStepUs=10;          // 抬起斜坡每步（µs）
