@@ -1,0 +1,27 @@
+{
+  "version": "1.9.3",
+  "camera": 1,
+  "transport": {
+    "state": "WAIT_D",
+    "scan": 1
+  },
+  "objects": [
+    {
+      "u": 319.0,
+      "v": 155.5,
+      "box": [
+        267,
+        103,
+        104,
+        105
+      ],
+      "model_class": 0,
+      "confidence": 0.944,
+      "in_roi": true,
+      "stage": "preview"
+    }
+  ],
+  "capture_id": 7,
+  "captured_at": 1797783717.235,
+  "ready": true
+}

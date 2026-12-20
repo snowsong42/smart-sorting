@@ -1,0 +1,69 @@
+{
+  "version": "1.9.3",
+  "camera": 1,
+  "transport": {
+    "state": "IDLE",
+    "scan": 0
+  },
+  "objects": [
+    {
+      "u": 34.0,
+      "v": 194.5,
+      "box": [
+        6,
+        163,
+        56,
+        63
+      ],
+      "model_class": 1,
+      "confidence": 0.925,
+      "in_roi": false,
+      "stage": "preview"
+    },
+    {
+      "u": 54.0,
+      "v": 270.5,
+      "box": [
+        29,
+        249,
+        50,
+        43
+      ],
+      "model_class": 1,
+      "confidence": 0.78,
+      "in_roi": false,
+      "stage": "preview"
+    },
+    {
+      "u": 336.0,
+      "v": 18.5,
+      "box": [
+        300,
+        0,
+        72,
+        37
+      ],
+      "model_class": 1,
+      "confidence": 0.719,
+      "in_roi": false,
+      "stage": "preview"
+    },
+    {
+      "u": 390.5,
+      "v": 8.5,
+      "box": [
+        349,
+        0,
+        83,
+        17
+      ],
+      "model_class": 2,
+      "confidence": 0.501,
+      "in_roi": false,
+      "stage": "preview"
+    }
+  ],
+  "capture_id": 3,
+  "captured_at": 1797777629.16,
+  "ready": true
+}

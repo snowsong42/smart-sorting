@@ -1,12 +1,20 @@
 #include "app/geometry.h"
+#include "config.h"
+#include <cmath>
 
 namespace VisionGeometry {
 bool estimate(const CameraLink::Target& target,float& xRedMm,float& yRedMm) {
   if(target.camera!=1 || target.x10>6400 || target.y10>4800) return false;
-  const float u=target.x10*0.1f;
-  const float v=target.y10*0.1f;
-  xRedMm=-0.576548193f*u-0.021308849f*v+197.497275947f;
-  yRedMm=-0.015875806f*u-0.600445967f*v+192.368136550f;
+  const float du=target.x10*0.1f-C::cam1OriginU;
+  const float dv=target.y10*0.1f-C::cam1OriginV;
+  const auto& h=C::cam1Plane;
+  const float d=1.0f+h[2][0]*du+h[2][1]*dv;
+  if(!std::isfinite(d) || d<=1e-6f) return false;
+  const float x=(h[0][0]*du+h[0][1]*dv)/d;
+  const float y=(h[1][0]*du+h[1][1]*dv)/d;
+  if(!std::isfinite(x) || !std::isfinite(y)) return false;
+  xRedMm=x;
+  yRedMm=y;
   return true;
 }
 

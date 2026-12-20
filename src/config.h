@@ -78,8 +78,8 @@ constexpr uint16_t gripCloseCurrentMa=800;      // 收拢/张开限流（mA）
 constexpr uint16_t gripHoldCurrentMa=800;       // 夹住后的保持限流（mA）
 constexpr int32_t gripStrokePulses=7600;        // 夹爪总行程上限（脉冲）
 constexpr int32_t gripClosedNetPulses=0;        // 工作基准 = 闭合位（相对基准脉冲）
-constexpr int32_t gripOpenNetPulses=2600;       // 常规最大张开（相对基准脉冲）
-constexpr int32_t stagePickOpenExtraPulses=400; // 复检台抓取额外张开（脉冲）
+constexpr int32_t gripOpenNetPulses=3200;       // 常规最大张开（相对基准脉冲，2026-12-20 改 3200）
+constexpr int32_t stagePickOpenExtraPulses=0;   // 复检台抓取额外张开（脉冲，2026-12-20 改为 0：与卸货同为 3200）
 constexpr int32_t gripOpeningOvershootPulses=100; // 张开目标允许的超调（脉冲）
 constexpr int32_t gripMaxPosCounts=400000;      // 位置合理上限（编码器计数）
 constexpr int32_t gripMaxJumpCounts=200000;     // 位置跳变确认门限（编码器计数）
@@ -106,7 +106,7 @@ constexpr uint32_t gripSqueezeTimeoutMs=45000;  // 夹紧的总超时（ms）
 constexpr int32_t gripMinTravelCounts=2048;     // 判定“有位移”的最小累计（计数）
 
 // ===== 夹爪回零 =====
-constexpr uint16_t gripHomeCurrentMa=350;       // 寻挡限流（mA）
+constexpr uint16_t gripHomeCurrentMa=400;       // 寻挡限流（mA，2026-12-21 C1：350→400，阈值仍 240）
 constexpr uint16_t gripHomeDetectMa=240;        // 寻挡碰撞检测电流（mA，C2 实验）
 constexpr uint16_t gripPickNoTravelMa=260;      // 正常抓取无位移判断电流（mA，独立于寻挡）
 constexpr uint16_t gripBootRetryDetectMa=220;   // 开机重试的较软检测电流（mA）
@@ -123,8 +123,8 @@ constexpr int16_t servoStartUs=1580;             // 最高位/待机/抬起目�
 constexpr int16_t servoUpLimitUs=1680;          // “已抬起、允许 XY”的上限（µs，=最高点+100）
 constexpr int16_t zProbeStepUs=20;              // 下探每步脉宽（µs）
 constexpr uint32_t zProbeDwellMs=60;            // 下探每步停留（ms）
-constexpr int16_t zProbeMaxUs=2300;             // 托盘下探最低位（µs，2026-12-20 用户改为 2300）
-constexpr int16_t zEdgeProbeMaxUs=2300;         // 托盘贴边下探最低位（µs，2026-12-20 用户改为 2300）
+constexpr int16_t zProbeMaxUs=2100;             // 托盘下探最低位（µs，2026-12-20 提高 50）
+constexpr int16_t zEdgeProbeMaxUs=2050;         // 托盘贴边下探最低位（µs，2026-12-20 提高 50）
 constexpr int16_t homingZUs=1680;               // 回零过程 Z 目标（µs，=最高点+100，比待机深 100）
 constexpr int16_t zProbeBackoffUs=10;           // 接触后回退（µs）
 constexpr int16_t servoRaiseStepUs=10;          // 抬起斜坡每步（µs）
@@ -137,7 +137,7 @@ constexpr uint32_t zLiftTimeoutMs=2400;         // 抬起超时（ms）
 constexpr uint8_t touchIgnoreMask=0x00;         // 屏蔽的触底位（0 = 不屏蔽）
 
 // ===== 抓取与投放 =====
-constexpr int16_t zPreOpenUs=1765;              // 托盘预张开高度（µs）
+constexpr int16_t zPreOpenUs=1750;              // 托盘预张开高度（µs）
 constexpr int16_t zEdgePreOpenUs=1700;          // 托盘贴边预张开高度（µs）
 constexpr float zEdgeMarginMm=10.0f;            // 贴边判定距离（mm）
 constexpr int16_t pickPreOpenUs(float xMm,float yMm) { // 按位置选预张开高度
@@ -148,11 +148,11 @@ constexpr uint32_t zPreOpenSettleMs=150;        // 张开后的稳定（ms）
 constexpr uint32_t pickDropMs=500;              // 放下张爪后的等待（ms）
 
 // ===== 复检台 =====
-constexpr int16_t stageXTenths=1500;            // 复检台 X（0.1 mm，150 mm）
+constexpr int16_t stageXTenths=1400;            // 复检台 X（0.1 mm，140 mm）
 constexpr int16_t stageYTenths=1950;            // 复检台 Y（0.1 mm，195 mm）
 constexpr int16_t stageViewXTenths=600;         // 退让视野位 X（0.1 mm，60 mm）
-constexpr int16_t stageReleaseUs=1640;          // 放件高度（µs，等比映射 1250+100×0.612）
-constexpr int16_t stagePickMaxUs=1880;          // 复检台抓取下探上限（µs，2026-12-20 用户改为 1880）
+constexpr int16_t stageReleaseUs=1750;          // 放件高度（µs）
+constexpr int16_t stagePickMaxUs=1800;          // 复检台抓取下探上限（µs）
 constexpr uint16_t stageRetractChunk=2400;      // 复检台退让时合爪分块（脉冲）
 constexpr uint32_t inspectionSettleMs=2000;     // 识别后等多久再抓（ms）
 constexpr uint32_t inspectionSearchBudgetMs=6000; // 复检不稳持续重扫的预算（ms）
@@ -165,7 +165,7 @@ constexpr uint8_t omegaPushBox=5;               // 推入的盒号
 constexpr int16_t box5PushStartXTenths=1000;    // 推入起点 X（0.1 mm，100 mm）
 constexpr int16_t box5PushYTenths=1950;         // 推入线 Y（0.1 mm，195 mm）
 constexpr int16_t box5PushEndXTenths=1600;      // 推入终点 X（0.1 mm，160 mm）
-constexpr int16_t box5PushUs=1915;              // 推入高度（µs，仅该路径，等比映射）
+constexpr int16_t box5PushUs=1800;              // 推入高度（µs，仅该路径，等比映射）
 constexpr uint16_t box5PushSpeedRpm=40;         // 推入速度（RPM）
 
 // ===== 储物盒坐标 =====
@@ -173,10 +173,10 @@ struct OmegaRoute {uint8_t color,shape;int16_t xTenths,yTenths;}; // 一个盒�
 // 盒号 = 下标 + 1；颜色 1 红 2 蓝，形状 1 长方体 2 圆柱 3 五棱柱，XY 单位 0.1 mm。
 constexpr OmegaRoute omegaRoutes[]={
   {1,1,1500,  50}, // 1 红·长方体 (150.0, 5.0)
-  {1,2,1500, 600}, // 2 红·圆柱 (150.0, 60.0)
-  {1,3,1500,1300}, // 3 红·五棱柱 (150.0, 130.0)
-  {2,1, 900,1950}, // 4 蓝·长方体 (90.0, 195.0)
-  {2,2, 240,1950}, // 5 蓝·圆柱 (24.0, 195.0)，实际用推入
+  {1,2,1500, 850}, // 2 红·圆柱 (150.0, 85.0)
+  {1,3,1500,1400}, // 3 红·五棱柱 (150.0, 140.0)
+  {2,1, 800,1950}, // 4 蓝·长方体 (80.0, 195.0)
+  {2,2, 140,1950}, // 5 蓝·圆柱 (14.0, 195.0)，实际用推入
   {2,3,   0,1950}, // 6 蓝·五棱柱 (0.0, 195.0)
 };
 constexpr uint8_t omegaBoxCount=sizeof(omegaRoutes)/sizeof(omegaRoutes[0]); // 盒数（6）
@@ -184,6 +184,14 @@ constexpr uint8_t omegaExpectedPerBox=2;         // 每盒预计件数（超了�
 constexpr uint8_t omegaBatchSize=omegaBoxCount*omegaExpectedPerBox; // 整批件数（12）
 
 // ===== 相机识别 =====
+// Cam1 640×480，右下内角点为原点。2026-12-21 用标定台 8 个实测点仿射拟合（透视项为 0），
+// 数据见 release/tool/session.json 与 docs/改动日志/29-标定台8点重新拟合Cam1映射.md。
+constexpr float cam1OriginU=324.4494763317f, cam1OriginV=343.0951984439f;
+constexpr float cam1Plane[3][2]={
+  {-0.5720328625f,-0.0225264117f},
+  {-0.0270458791f,-0.5752197973f},
+  { 0.0f, 0.0f}
+};
 constexpr uint32_t cameraSceneTimeoutMs=8000;   // 托盘（Cam1）判超时（ms）
 constexpr uint32_t cameraInspectTimeoutMs=4000; // 复检（Cam2）判超时（ms）
 constexpr uint32_t cameraLightSettleMs=120;     // 开灯到发请求的等待（ms）

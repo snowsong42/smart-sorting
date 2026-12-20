@@ -138,13 +138,40 @@ bool moveGripperCount(bool up,uint16_t count) {
 }
 
 bool gripGoto(int32_t target,bool allowExtra) {
-  if(!baseKnownState || gripMotionState.running ||
-     gestureRunningState || gantryMotion().running || gantryMotion().stopping ||
-     Homing::xyStage()!=HomeIdle || int32_t(millis()-readyMsState)<0 ||
-     !Zdt::gripper().positionMs || millis()-Zdt::gripper().positionMs>C::freshMs ||
-     !Zdt::gripper().flagsMs || millis()-Zdt::gripper().flagsMs>C::freshMs) {
-    motionLog().println("GRIP_GOTO refused: base/feedback not ready or motion busy");
-    return false;
+  auto refusedReason=[]()->const char* {
+    if(!baseKnownState) return "base";
+    if(gripMotionState.running) return "grip_motion";
+    if(gestureRunningState) return "gesture";
+    if(gantryMotion().running) return "gantry_running";
+    if(gantryMotion().stopping) return "gantry_stopping";
+    if(Homing::xyStage()!=HomeIdle) return "homing";
+    if(int32_t(millis()-readyMsState)<0) return "ready_wait";
+    if(!Zdt::gripper().positionMs || millis()-Zdt::gripper().positionMs>C::freshMs)
+      return "position_feedback";
+    if(!Zdt::gripper().flagsMs || millis()-Zdt::gripper().flagsMs>C::freshMs)
+      return "flags_feedback";
+    return nullptr;
+  };
+  // 夹爪/龙门瞬时忙或反馈暂时旧，先保夹原地等它恢复（最多 3 秒）再判失败；
+  // 期间主动刷夹爪位置/标志反馈，操作者 stop 仍然优先。
+  const uint32_t waitStart=millis();
+  uint32_t nextRefreshMs=waitStart;
+  for(;;) {
+    const char* why=refusedReason();
+    if(!why) break;
+    if(millis()-waitStart>=3000 || Runtime::aborted()) {
+      motionLog().print("GRIP_GOTO refused: ");
+      motionLog().print(why);
+      motionLog().println(" (base/feedback not ready or motion busy)");
+      return false;
+    }
+    if(int32_t(millis()-nextRefreshMs)>=0) {
+      Zdt::queryGripper(0x36);
+      Zdt::queryGripper(0x3A);
+      nextRefreshMs=millis()+60;
+    }
+    serviceAll();
+    delay(1);
   }
   const int32_t maxTarget=allowExtra?inspectionOpeningPulses():maxPulsesState;
   if(target<minPulsesState || target>maxTarget) {

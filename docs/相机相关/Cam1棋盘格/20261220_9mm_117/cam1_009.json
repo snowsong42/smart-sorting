@@ -1,0 +1,55 @@
+{
+  "version": "1.9.3",
+  "camera": 1,
+  "transport": {
+    "state": "IDLE",
+    "scan": 0
+  },
+  "objects": [
+    {
+      "u": 68.5,
+      "v": 275.5,
+      "box": [
+        45,
+        251,
+        47,
+        49
+      ],
+      "model_class": 1,
+      "confidence": 0.868,
+      "in_roi": false,
+      "stage": "preview"
+    },
+    {
+      "u": 27.5,
+      "v": 204.5,
+      "box": [
+        0,
+        177,
+        55,
+        55
+      ],
+      "model_class": 1,
+      "confidence": 0.719,
+      "in_roi": false,
+      "stage": "preview"
+    },
+    {
+      "u": 13.0,
+      "v": 99.5,
+      "box": [
+        0,
+        78,
+        26,
+        43
+      ],
+      "model_class": 0,
+      "confidence": 0.577,
+      "in_roi": false,
+      "stage": "preview"
+    }
+  ],
+  "capture_id": 9,
+  "captured_at": 1797780808.955,
+  "ready": true
+}

@@ -40,18 +40,15 @@ bool raiseServo() {
 bool lowerForInspectionDrop() {
   zHalted=false;
   if(zInterrupted() || !stationary() || !gripHolding() ||
-     ServoDriver::pulseUs()>C::servoUpLimitUs || ServoDriver::contactPin()>=0) return false;
+     ServoDriver::pulseUs()>C::servoUpLimitUs) return false;
+  // 持物时探针可能被工件压着（正常现象）：放件下降不看探针、不因探针压着拒绝或提前停止，
+  // 直接降到 stageReleaseUs 后照常张开。
   int16_t us=ServoDriver::pulseUs();
   while(us<C::stageReleaseUs) {
     us=min<int16_t>(us+C::zProbeStepUs,C::stageReleaseUs);
     ServoDriver::writeUs(us);
     serviceWhileWaiting(C::zProbeDwellMs);
     if(zInterrupted() || !stationary()) return false;
-    if(ServoDriver::contactPin()>=0) {
-      serviceWhileWaiting(15);
-      if(zInterrupted() || !stationary()) return false;
-      if(ServoDriver::contactPin()>=0) break;
-    }
   }
   noticef("STAGE LOWER us=%d contact=%u",int(us),unsigned(ServoDriver::contactMask()));
   return true;

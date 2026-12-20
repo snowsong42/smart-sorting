@@ -437,6 +437,24 @@ bool dropAtDestination(int32_t dropX,int32_t dropY,bool toStage,PickCompletion& 
     }
   }
   if(Runtime::aborted()) return false;
+  // 若仍夹着件，说明开爪命令没有被接受（夹爪/龙门瞬时忙、反馈旧等）；
+  // 保持夹持原地等待并重试开爪，不判释放失败、不停批；操作者 stop 仍然优先。
+  uint32_t lastOpenRetryNotice=0;
+  while(opening!=Opening::Ready && gripHolding() && Runtime::active() && !Runtime::aborted() &&
+        xyAt(dropX,dropY)) {
+    if(!lastOpenRetryNotice || millis()-lastOpenRetryNotice>=2000) {
+      noticef("OMEGA OPEN_RETRY target=%ld feedback=%u net=%ld",
+              long(dropOpening),unsigned(feedback),long(gripperSentNet()));
+      lastOpenRetryNotice=millis();
+    }
+    Zdt::queryGripper(0x36);
+    Zdt::queryGripper(0x3A);
+    waitGripperReady();
+    serviceWhileWaiting(80);
+    feedback=false;
+    opening=openAtDrop(dropOpening,dropX,dropY,feedback);
+  }
+  if(Runtime::aborted()) return false;
   const bool opened=opening==Opening::Ready;
   if(feedback)
     noticef("PICK_DROP_OPEN target=%ld actual=%ld verified=%u",long(dropOpening),

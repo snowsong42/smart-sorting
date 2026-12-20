@@ -73,6 +73,7 @@ void requestStripRestore(){}
 void updateStatus(){}
 bool homingRetryPending(){return false;}
 bool parkMachine(){++parks;if(interruptPark) Startup::stop();return true;}
+bool raiseServo(){return true;}
 namespace ServoDriver {int16_t pulseUs(){return 1200;}}
 namespace Lighting {void endVisionLighting(){}}
 namespace Runtime {bool active(){return false;}}

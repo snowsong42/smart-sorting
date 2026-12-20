@@ -125,6 +125,12 @@ void service() {
       const bool ok=gripperAtWorkingBase() && parkMachine();
       if(stopped()) return;
       if(!ok || !stationary() || !gripperAtWorkingBase()) {fail("park");return;}
+      // 到待机点 (150,5) 之后再升到最高点；之后的作业运动保持最高点
+      if(ServoDriver::pulseUs()!=C::servoStartUs) {
+        const bool up=raiseServo();
+        if(stopped()) return;
+        if(!up) {fail("z_lift");return;}
+      }
       step=Step::Ready;
       Homing::resetGripperBootRetry();
       requestStripRestore();

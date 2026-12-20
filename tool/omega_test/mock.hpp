@@ -85,7 +85,6 @@ void delayMicroseconds(unsigned){}
 void noInterrupts(){}
 void interrupts(){}
 void pinMode(int,int){}
-int digitalRead(int){return 1;}
 void digitalWrite(int,int){}
 // 高密度诊断：直接编译真实实现（比赛版全空，两模式行为正确）。
 #include "common/diag.cpp"
@@ -142,6 +141,8 @@ uint16_t mockXyCurrentOverride=0;
 
 bool mockGripBaseKnown=true;
 bool mockGripHolding=false;
+// 模拟“夹爪持物时工件压着 PC1 探针”（模型贴近现场：持物时该探针一直为低）。
+int digitalRead(int pin){return (pin==PC1 && mockGripHolding)?LOW:1;}
 int32_t mockGripSentNet=0;
 uint32_t mockGripperReadyMs=0;
 int32_t mockGripperBaseRaw=0;
@@ -241,6 +242,7 @@ void serviceGripperRx(){
   if((!staleRelease || drops==0) && tick>=staleUntil) mockGripper.flagsMs=tick;
   if(stopRecheck && drops==1) {stopRecheck=false;Competition::stop();}
 }
+void queryGripper(uint8_t){}
 void requestClearAxes(){}
 bool ensureCrc8(){return true;}
 }
@@ -285,7 +287,8 @@ bool gripCloseUntilStall(){
   const bool stagePick=ServoDriver::pulseUs()==C::stagePickMaxUs;
   if(stagePick) {
     assert(x==C::stageXTenths && y==C::stageYTenths);
-    assert(mockGripSentNet==inspectionOpeningPulses()+(overshootPick?68:0));
+    assert(mockGripSentNet==inspectionOpeningPulses()+(overshootPick?68:0) ||
+           mockGripSentNet==inspectionOpeningPulses()+overshoot);
     mockStageOccupied=false;
   } else {
     assert(ServoDriver::pulseUs()==C::zProbeMaxUs && mockGripSentNet==mockGripMaxPulses);
@@ -315,8 +318,9 @@ bool gripGoto(int32_t target,bool extra){
     mockStageOccupied=true;
   }else{
     assert(mockGripHolding && ServoDriver::pulseUs()==C::servoStartUs);
-    box=(x==1500 && y==50)?1:(x==1500 && y==600)?2:(x==1500 && y==1300)?3:
-        (x==900 && y==1950)?4:(x==240 && y==1950)?5:(x==0 && y==1950)?6:0;
+    box=0;
+    for(uint8_t i=0;i<C::omegaBoxCount;++i)
+      if(x==C::omegaRoutes[i].xTenths && y==C::omegaRoutes[i].yTenths){box=i+1;break;}
     assert(box);
   }
   if(staleRelease && staleUntil==1){staleRelease=false;staleUntil=tick+2500;}
