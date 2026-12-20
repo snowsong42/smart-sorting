@@ -226,7 +226,7 @@ static void runCommand(const char* s) {
   else if((s[0]=='x' || s[0]=='y') && (s[1]=='+' || s[1]=='-') && !s[2]) {
     if(readyForXyMove()) jog(s[0]=='y',s[1]=='+'?1:-1,jogTenthsValue);else emit("ERR XY not ready");
   }
-  else if(!strncmp(s,"z ",2) && number(s+2,v,C::servoStartUs,C::zProbeMaxUs) && stationary()) {
+  else if(!strncmp(s,"z ",2) && number(s+2,v,-32768,32767) && stationary()) {
     const int16_t us=ServoDriver::writeAndRead(v);emit("Z_US=%d",int(us));
   }
   else if(!strncmp(s,"grip ",5) && stationary() && ServoDriver::pulseUs()<=C::servoUpLimitUs) grip(s+5);
