@@ -1,3 +1,0 @@
-run,cycle,t_start,rpm,limit,detect,outcome,found,samples,no_progress_ms,no_progress_n,no_progress_min,no_progress_avg,no_progress_peak,no_progress_raw
-1,2,3.9,30,350,240,no_progress,0,0,1185,11,265,266,269,-2
-2,3,10.5,30,350,240,found,1,12,,,,,,
