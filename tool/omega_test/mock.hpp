@@ -44,17 +44,20 @@ struct Print {
 // 可注入输入、捕获输出的 USB CDC 模拟（writable 置零模拟拥塞）。
 struct TestSerial : Print {
   std::string rx; size_t rxPos=0;
-  std::string tx; int writable=64;
+  std::string tx; int writable=127;
+  size_t maxWrite=127;  // 可写空间充足时，仍可注入实际短写或零写
   int available() {return int(rx.size()-rxPos);}
   int read() {return rxPos<rx.size()?int(uint8_t(rx[rxPos++])):-1;}
   int availableForWrite() override {return writable;}
   void begin(int) {}
   void flush() {}
   void end() {writable=0;}
-  size_t write(uint8_t c) override {if(writable>0)tx+=char(c);return 1;}
+  size_t write(uint8_t c) override {return write(&c,1);}
   size_t write(const uint8_t* d,size_t n) override {
-    if(writable>0)tx.append(reinterpret_cast<const char*>(d),n);
-    return n;
+    if(writable<=0) return 0;
+    const size_t accepted=min(n,min(size_t(writable),maxWrite));
+    tx.append(reinterpret_cast<const char*>(d),accepted);
+    return accepted;
   }
 } Serial;
 // 宿主端用函数 mock：解除 logger.h 的宏，让被测代码调用下面的空实现。

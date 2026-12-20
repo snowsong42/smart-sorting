@@ -2,6 +2,7 @@
 #include "config.h"
 
 void serviceWhileWaiting(uint32_t ms);
+void serviceDiagnostics();
 void serviceAll();
 void gripWait(uint32_t ms);
 bool waitForGantry(uint32_t limitMs);

@@ -1,96 +1,126 @@
 #include "common/diag.h"
 #include "common/logger.h"
 #include "config.h"
+#include <stdio.h>
 
-// 高密度诊断实现。比赛版（hostFeedback=false）经 if constexpr 全部
-// 裁掉：环形槽不分配、记录点不执行、字符串不进 Flash。
 namespace Diag {
 namespace {
 
-constexpr uint8_t kGripSlots=32,kXySlots=32;
-constexpr uint8_t kFlushBatch=4;   // 每次主循环最多发送的快照行数
+constexpr uint8_t kFlushBatch=4;
 
 struct GripSnap {
-  uint32_t ms;
+  uint32_t seq,ms;
   int32_t raw;
   int16_t rpm;
   uint16_t ma;
   uint8_t source,homeFlags,flags,fresh;
 };
 struct XySnap {
-  uint32_t ms;
+  uint32_t seq,ms;
   int32_t x,y;
   int16_t rpm1,rpm2;
-  uint8_t flags1,flags2,state;
+  uint8_t flags1,flags2,state,fresh;
+};
+struct SeekEnd {
+  uint32_t seq,ms;
+  uint8_t source,outcome,found;
+};
+
+template<class T,uint8_t N>
+struct Queue {
+  T slots[N];
+  uint8_t head=0,count=0;
+
+  const T& front() const {return slots[head];}
+  void pop() {head=uint8_t((head+1)%N);--count;}
+  void push(const T& value,uint32_t& dropped) {
+    if(count==N) {pop();++dropped;}
+    slots[(head+count)%N]=value;
+    ++count;
+  }
+  uint32_t age(uint32_t latest) const {return count?latest-front().seq:0;}
 };
 
 template<bool Enabled>
 struct Recorder {
-  GripSnap grip[kGripSlots];
-  XySnap xy[kXySlots];
-  uint8_t gripNext=0,xyNext=0;
-  uint32_t dropped=0,seq=0;
+  Queue<GripSnap,32> grip;
+  Queue<XySnap,32> xy;
+  Queue<SeekEnd,8> ends;  // 高频采样不能挤掉寻挡结论
+  uint32_t dropped=0,nextSeq=1;
+  uint32_t blockedMs=0;
+  bool blocked=false;
 
   void gripSample(uint8_t source,uint8_t homeFlags,uint8_t flags,
                   int32_t raw,int16_t rpm,uint16_t ma,uint8_t freshBits) {
-    GripSnap& s=grip[gripNext];
-    s.ms=millis();s.raw=raw;s.rpm=rpm;s.ma=ma;
-    s.source=source;s.homeFlags=homeFlags;s.flags=flags;s.fresh=freshBits;
-    gripNext=uint8_t((gripNext+1)%kGripSlots);
-    if(gripNext==0) ++dropped;   // 环形覆盖即丢弃计数
+    grip.push({nextSeq++,millis(),raw,rpm,ma,source,homeFlags,flags,freshBits},dropped);
   }
   void gripSeekEnd(uint8_t source,uint8_t outcome,uint8_t found) {
-    // 结束事件独立成行，优先级最高：直接发送不进环。
-    motionLog().print("GS! src=");motionLog().print(source);
-    motionLog().print(" outcome=");motionLog().print(outcome);
-    motionLog().print(" found=");motionLog().println(found);
+    ends.push({nextSeq++,millis(),source,outcome,found},dropped);
   }
   void xySample(int32_t x,int32_t y,int16_t rpm1,int16_t rpm2,
-                uint8_t flags1,uint8_t flags2,uint8_t state) {
-    XySnap& s=xy[xyNext];
-    s.ms=millis();s.x=x;s.y=y;s.rpm1=rpm1;s.rpm2=rpm2;
-    s.flags1=flags1;s.flags2=flags2;s.state=state;
-    xyNext=uint8_t((xyNext+1)%kXySlots);
-    if(xyNext==0) ++dropped;
+                uint8_t flags1,uint8_t flags2,uint8_t state,uint8_t freshBits) {
+    xy.push({nextSeq++,millis(),x,y,rpm1,rpm2,flags1,flags2,state,freshBits},dropped);
   }
+
+  bool submit(const char* line,size_t length) {
+    if(tryDiagnosticLine(line,length)) return true;
+    // CDC 断开时仍可能报告有空间。退避期间不重复格式化队首。
+    blockedMs=millis();
+    blocked=true;
+    return false;
+  }
+
+  template<class Q,class... Args>
+  bool send(Q& q,const char* format,Args... args) {
+    char line[diagnosticLineSize];
+    const int n=snprintf(line,sizeof(line),format,args...);
+    if(n<=0 || n>=int(sizeof(line))) ++dropped;
+    else if(!submit(line,size_t(n))) return false;
+    q.pop();
+    return true;
+  }
+
   void service() {
-    // 先发夹爪（第一优先级），再发 XY；每次有限行数。
-    static uint8_t gripRead=0,xyRead=0;
+    if(blocked && millis()-blockedMs<C::diagRetryMs) return;
+    blocked=false;
+    // 即使队列已空，也需要续完上一次短写的尾部。
+    if(!diagnosticOutputReady()) return;
     uint8_t sent=0;
-    while(gripRead!=gripNext && sent<kFlushBatch) {
-      const GripSnap& s=grip[gripRead];
-      motionLog().print("GS t=");motionLog().print(s.ms);
-      motionLog().print(" src=");motionLog().print(s.source);
-      motionLog().print(" h=");motionLog().print(s.homeFlags);
-      motionLog().print(" f=");motionLog().print(s.flags);
-      motionLog().print(" raw=");motionLog().print(s.raw);
-      motionLog().print(" rpm=");motionLog().print(s.rpm);
-      motionLog().print(" ma=");motionLog().print(s.ma);
-      motionLog().print(" fr=");motionLog().println(s.fresh);
-      gripRead=uint8_t((gripRead+1)%kGripSlots);++sent;
-    }
-    while(xyRead!=xyNext && sent<kFlushBatch) {
-      const XySnap& s=xy[xyRead];
-      motionLog().print("XY t=");motionLog().print(s.ms);
-      motionLog().print(" x=");motionLog().print(s.x);
-      motionLog().print(" y=");motionLog().print(s.y);
-      motionLog().print(" rpm=");motionLog().print(s.rpm1);
-      motionLog().print(',');motionLog().print(s.rpm2);
-      motionLog().print(" fl=");motionLog().print(s.flags1);
-      motionLog().print(',');motionLog().print(s.flags2);
-      motionLog().print(" st=");motionLog().println(s.state);
-      xyRead=uint8_t((xyRead+1)%kXySlots);++sent;
-    }
-    if(dropped) {   // 丢弃计数可见，不静默
-      motionLog().print("GD drop=");motionLog().println(dropped);
+    if(dropped) {
+      char line[32];
+      const int n=snprintf(line,sizeof(line),"GD drop=%lu\r\n",(unsigned long)dropped);
+      if(n<=0 || n>=int(sizeof(line)) || !submit(line,size_t(n))) return;
       dropped=0;
+      ++sent;
+    }
+    for(;sent<kFlushBatch;++sent) {
+      // nextSeq 与队首之差越大，记录越早。无符号减法允许序号回绕。
+      const uint32_t g=grip.age(nextSeq),x=xy.age(nextSeq),e=ends.age(nextSeq);
+      if(!g && !x && !e) break;
+      if(g>=x && g>=e) {
+        const auto& s=grip.front();
+        if(!send(grip,"GS t=%lu src=%u h=%u f=%u raw=%ld rpm=%d ma=%u fr=%u seq=%lu\r\n",
+                 (unsigned long)s.ms,unsigned(s.source),unsigned(s.homeFlags),unsigned(s.flags),
+                 long(s.raw),int(s.rpm),unsigned(s.ma),unsigned(s.fresh),(unsigned long)s.seq)) break;
+      } else if(x>=e) {
+        const auto& s=xy.front();
+        if(!send(xy,"XY t=%lu x=%ld y=%ld rpm=%d,%d fl=%u,%u st=%u fr=%u seq=%lu\r\n",
+                 (unsigned long)s.ms,long(s.x),long(s.y),int(s.rpm1),int(s.rpm2),
+                 unsigned(s.flags1),unsigned(s.flags2),unsigned(s.state),
+                 unsigned(s.fresh),(unsigned long)s.seq)) break;
+      } else {
+        const auto& s=ends.front();
+        if(!send(ends,"GS! src=%u outcome=%u found=%u t=%lu seq=%lu\r\n",
+                 unsigned(s.source),unsigned(s.outcome),unsigned(s.found),
+                 (unsigned long)s.ms,(unsigned long)s.seq)) break;
+      }
     }
   }
 };
 template<> struct Recorder<false> {
   void gripSample(uint8_t,uint8_t,uint8_t,int32_t,int16_t,uint16_t,uint8_t) {}
   void gripSeekEnd(uint8_t,uint8_t,uint8_t) {}
-  void xySample(int32_t,int32_t,int16_t,int16_t,uint8_t,uint8_t,uint8_t) {}
+  void xySample(int32_t,int32_t,int16_t,int16_t,uint8_t,uint8_t,uint8_t,uint8_t) {}
   void service() {}
 };
 Recorder<C::hostFeedback> recorder;
@@ -106,8 +136,8 @@ void gripSeekEnd(uint8_t source,uint8_t outcome,uint8_t found) {
   recorder.gripSeekEnd(source,outcome,found);
 }
 void xySample(int32_t x,int32_t y,int16_t rpm1,int16_t rpm2,
-              uint8_t flags1,uint8_t flags2,uint8_t state) {
-  recorder.xySample(x,y,rpm1,rpm2,flags1,flags2,state);
+              uint8_t flags1,uint8_t flags2,uint8_t state,uint8_t freshBits) {
+  recorder.xySample(x,y,rpm1,rpm2,flags1,flags2,state,freshBits);
 }
 void service() {recorder.service();}
 }

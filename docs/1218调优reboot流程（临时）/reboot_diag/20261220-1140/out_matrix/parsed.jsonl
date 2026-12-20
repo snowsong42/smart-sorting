@@ -1,0 +1,904 @@
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "notice", "text": "status"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=79 GRIP_FLAGS=03"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=2534 TOUCH=0 BAD_CRC=0"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "notice", "text": ">"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "gs", "text": "GS t=9491 src=1 h=7 f=1 raw=16 rpm=0 ma=133 fr=7 seq=5"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "gs", "text": "GS t=9601 src=1 h=7 f=1 raw=16 rpm=0 ma=113 fr=6 seq=6"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "gs", "text": "GS t=9711 src=1 h=7 f=1 raw=26 rpm=0 ma=90 fr=7 seq=7"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "gs", "text": "GS t=9821 src=1 h=7 f=1 raw=26 rpm=0 ma=79 fr=4 seq=8"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=9846 seq=9"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10316 x=11518 y=0 rpm=0,0 fl=1,3 st=3 fr=4 seq=10"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10416 x=11518 y=0 rpm=0,0 fl=1,1 st=3 fr=32 seq=11"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10516 x=11518 y=0 rpm=11,16 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10616 x=11311 y=39 rpm=11,16 fl=1,1 st=3 fr=9 seq=13"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10716 x=11311 y=39 rpm=11,16 fl=1,1 st=3 fr=4 seq=14"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10816 x=11311 y=39 rpm=17,16 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=10916 x=11141 y=-131 rpm=17,40 fl=1,1 st=3 fr=17 seq=16"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=11016 x=10800 y=210 rpm=17,40 fl=1,1 st=3 fr=8 seq=17"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=11116 x=10800 y=210 rpm=17,40 fl=1,1 st=3 fr=36 seq=18"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=11216 x=10800 y=210 rpm=0,12 fl=1,1 st=3 fr=18 seq=19"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=11316 x=10804 y=214 rpm=0,12 fl=1,1 st=3 fr=1 seq=20"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=11416 x=10662 y=356 rpm=0,12 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 0, "t_mono": 0.156, "t_abs": "2026-12-20T12:20:50", "type": "xy", "text": "XY t=11516 x=10662 y=356 rpm=0,12 fl=3,3 st=3 fr=34 seq=22"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "[592ms] BOOT reset_cause=reset pin"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "[592ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "[592ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "GRIP base=0 min=0 max=2600 close_mA=800 hold_mA=800"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "[592ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "BOX color=1 shape=1 XY10=1500,50"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "BOX color=1 shape=2 XY10=1500,600"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "BOX color=1 shape=3 XY10=1500,1300"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "BOX color=2 shape=1 XY10=900,1950"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "BOX color=2 shape=2 XY10=240,1950"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "BOX color=2 shape=3 XY10=0,1950"}
+{"run": 1, "t_mono": 0.875, "t_abs": "2026-12-20T12:20:51", "type": "notice", "text": "[592ms] INIT WAIT auto_home=1 auto_omega=0"}
+{"run": 1, "t_mono": 1.953, "t_abs": "2026-12-20T12:20:52", "type": "notice", "text": "[1633ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 1, "t_mono": 2.828, "t_abs": "2026-12-20T12:20:53", "type": "notice", "text": "[2595ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 1, "t_mono": 2.828, "t_abs": "2026-12-20T12:20:53", "type": "notice", "text": "[2598ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 1, "t_mono": 2.828, "t_abs": "2026-12-20T12:20:53", "type": "notice", "text": "[2606ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 1, "t_mono": 3.906, "t_abs": "2026-12-20T12:20:54", "type": "notice", "text": "[3606ms] HOME_X_CONFIG M1- M2-"}
+{"run": 1, "t_mono": 3.906, "t_abs": "2026-12-20T12:20:54", "type": "notice", "text": "[3693ms] HOME_9A_SENT immediate trigger"}
+{"run": 1, "t_mono": 3.906, "t_abs": "2026-12-20T12:20:54", "type": "notice", "text": "[3693ms] HOME_X_RUNNING"}
+{"run": 1, "t_mono": 5.0, "t_abs": "2026-12-20T12:20:55", "type": "notice", "text": "[4693ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:501 M2:490"}
+{"run": 1, "t_mono": 5.0, "t_abs": "2026-12-20T12:20:55", "type": "notice", "text": "[4723ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 1, "t_mono": 5.86, "t_abs": "2026-12-20T12:20:56", "type": "notice", "text": "[5545ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=601ms"}
+{"run": 1, "t_mono": 5.86, "t_abs": "2026-12-20T12:20:56", "type": "notice", "text": "[5545ms] HOME_X_MAX_SET"}
+{"run": 1, "t_mono": 6.406, "t_abs": "2026-12-20T12:20:57", "type": "notice", "text": "[6146ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 1, "t_mono": 6.516, "t_abs": "2026-12-20T12:20:57", "type": "notice", "text": "[6233ms] HOME_9A_SENT immediate trigger"}
+{"run": 1, "t_mono": 6.516, "t_abs": "2026-12-20T12:20:57", "type": "notice", "text": "[6233ms] HOME_Y_RUNNING"}
+{"run": 1, "t_mono": 6.953, "t_abs": "2026-12-20T12:20:57", "type": "notice", "text": "[6723ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:860 M2:911"}
+{"run": 1, "t_mono": 7.063, "t_abs": "2026-12-20T12:20:57", "type": "notice", "text": "[6783ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 1, "t_mono": 7.719, "t_abs": "2026-12-20T12:20:58", "type": "notice", "text": "[7395ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms"}
+{"run": 1, "t_mono": 9.656, "t_abs": "2026-12-20T12:21:00", "type": "notice", "text": "[9396ms] HOME_ZERO_REST dY=5 pulses dM1=-12 dM2=78 after=2000ms"}
+{"run": 1, "t_mono": 9.656, "t_abs": "2026-12-20T12:21:00", "type": "notice", "text": "[9396ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4803 seekX=1000 seekY=490"}
+{"run": 1, "t_mono": 9.656, "t_abs": "2026-12-20T12:21:00", "type": "notice", "text": "[9396ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 1, "t_mono": 9.766, "t_abs": "2026-12-20T12:21:00", "type": "notice", "text": "[9534ms] GRIP_HOME before_seek drive flags=0x01"}
+{"run": 1, "t_mono": 9.875, "t_abs": "2026-12-20T12:21:00", "type": "notice", "text": "[9562ms] GRIP_HOME detect=240mA"}
+{"run": 1, "t_mono": 10.094, "t_abs": "2026-12-20T12:21:00", "type": "gs", "text": "GS t=9791 src=1 h=7 f=1 raw=344 rpm=-8 ma=300 fr=7 seq=1"}
+{"run": 1, "t_mono": 10.203, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=9901 src=1 h=7 f=1 raw=-46 rpm=0 ma=289 fr=7 seq=2"}
+{"run": 1, "t_mono": 10.313, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=10011 src=1 h=7 f=1 raw=-52 rpm=0 ma=289 fr=7 seq=3"}
+{"run": 1, "t_mono": 10.422, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=10121 src=1 h=7 f=1 raw=-54 rpm=0 ma=289 fr=7 seq=4"}
+{"run": 1, "t_mono": 10.531, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=10231 src=1 h=7 f=1 raw=16 rpm=0 ma=135 fr=7 seq=5"}
+{"run": 1, "t_mono": 10.641, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=10341 src=1 h=7 f=1 raw=20 rpm=0 ma=115 fr=7 seq=6"}
+{"run": 1, "t_mono": 10.75, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=10451 src=1 h=7 f=1 raw=30 rpm=0 ma=91 fr=7 seq=7"}
+{"run": 1, "t_mono": 10.86, "t_abs": "2026-12-20T12:21:01", "type": "gs", "text": "GS t=10561 src=1 h=7 f=1 raw=42 rpm=0 ma=90 fr=7 seq=8"}
+{"run": 1, "t_mono": 10.86, "t_abs": "2026-12-20T12:21:01", "type": "notice", "text": "[10586ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 1, "t_mono": 10.86, "t_abs": "2026-12-20T12:21:01", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=10586 seq=9"}
+{"run": 1, "t_mono": 10.969, "t_abs": "2026-12-20T12:21:01", "type": "notice", "text": "[10668ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 1, "t_mono": 10.969, "t_abs": "2026-12-20T12:21:01", "type": "notice", "text": "[10668ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 1, "t_mono": 10.969, "t_abs": "2026-12-20T12:21:01", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 1, "t_mono": 11.281, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11056 x=11517 y=0 rpm=0,0 fl=1,3 st=3 fr=4 seq=10"}
+{"run": 1, "t_mono": 11.391, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11156 x=11517 y=0 rpm=0,0 fl=1,1 st=3 fr=32 seq=11"}
+{"run": 1, "t_mono": 11.5, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11256 x=11517 y=0 rpm=9,16 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 1, "t_mono": 11.61, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11356 x=11316 y=44 rpm=9,16 fl=1,1 st=3 fr=9 seq=13"}
+{"run": 1, "t_mono": 11.719, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11456 x=11316 y=44 rpm=9,16 fl=1,1 st=3 fr=4 seq=14"}
+{"run": 1, "t_mono": 11.828, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11556 x=11316 y=44 rpm=18,16 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 1, "t_mono": 11.938, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11656 x=11142 y=-130 rpm=18,40 fl=1,1 st=3 fr=17 seq=16"}
+{"run": 1, "t_mono": 12.047, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11756 x=10800 y=211 rpm=18,40 fl=1,1 st=3 fr=8 seq=17"}
+{"run": 1, "t_mono": 12.156, "t_abs": "2026-12-20T12:21:02", "type": "xy", "text": "XY t=11856 x=10800 y=211 rpm=18,40 fl=1,1 st=3 fr=36 seq=18"}
+{"run": 1, "t_mono": 12.266, "t_abs": "2026-12-20T12:21:03", "type": "xy", "text": "XY t=11956 x=10800 y=211 rpm=0,12 fl=1,1 st=3 fr=18 seq=19"}
+{"run": 1, "t_mono": 12.375, "t_abs": "2026-12-20T12:21:03", "type": "xy", "text": "XY t=12056 x=10803 y=214 rpm=0,12 fl=1,1 st=3 fr=1 seq=20"}
+{"run": 1, "t_mono": 12.485, "t_abs": "2026-12-20T12:21:03", "type": "xy", "text": "XY t=12156 x=10662 y=355 rpm=0,12 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 1, "t_mono": 12.485, "t_abs": "2026-12-20T12:21:03", "type": "xy", "text": "XY t=12256 x=10662 y=355 rpm=0,12 fl=3,3 st=3 fr=34 seq=22"}
+{"run": 1, "t_mono": 12.922, "t_abs": "2026-12-20T12:21:03", "type": "notice", "text": "[12676ms] INIT READY"}
+{"run": 1, "t_mono": 14.985, "t_abs": "2026-12-20T12:21:05", "type": "notice", "text": "status"}
+{"run": 1, "t_mono": 14.985, "t_abs": "2026-12-20T12:21:05", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 1, "t_mono": 14.985, "t_abs": "2026-12-20T12:21:05", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=90 GRIP_FLAGS=03"}
+{"run": 1, "t_mono": 14.985, "t_abs": "2026-12-20T12:21:05", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 1, "t_mono": 14.985, "t_abs": "2026-12-20T12:21:05", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 1, "t_mono": 14.985, "t_abs": "2026-12-20T12:21:05", "type": "notice", "text": ">"}
+{"run": 1, "t_mono": 35.141, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": "status"}
+{"run": 1, "t_mono": 35.141, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 1, "t_mono": 35.141, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=90 GRIP_FLAGS=03"}
+{"run": 1, "t_mono": 35.141, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 1, "t_mono": 35.141, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 1, "t_mono": 35.141, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": ">"}
+{"run": 1, "t_mono": 35.203, "t_abs": "2026-12-20T12:21:25", "type": "notice", "text": "grip goto 1000"}
+{"run": 1, "t_mono": 35.266, "t_abs": "2026-12-20T12:21:26", "type": "notice", "text": "[35038ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 1, "t_mono": 36.688, "t_abs": "2026-12-20T12:21:27", "type": "notice", "text": "GRIP_GOTO done net=1004"}
+{"run": 1, "t_mono": 36.688, "t_abs": "2026-12-20T12:21:27", "type": "notice", "text": ">"}
+{"run": 1, "t_mono": 51.25, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "status"}
+{"run": 1, "t_mono": 51.25, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 1, "t_mono": 51.25, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=1004 BASE_OK=1 HOLD=0 GRIP_mA=90 GRIP_FLAGS=03"}
+{"run": 1, "t_mono": 51.25, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 1, "t_mono": 51.25, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 1, "t_mono": 51.25, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": ">"}
+{"run": 1, "t_mono": 51.313, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "reboot"}
+{"run": 1, "t_mono": 51.313, "t_abs": "2026-12-20T12:21:42", "type": "notice", "text": "REBOOTING"}
+{"run": 2, "t_mono": 52.406, "t_abs": "2026-12-20T12:21:43", "type": "notice", "text": "[1082ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 2, "t_mono": 53.391, "t_abs": "2026-12-20T12:21:44", "type": "notice", "text": "[2045ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 2, "t_mono": 53.391, "t_abs": "2026-12-20T12:21:44", "type": "notice", "text": "[2048ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 2, "t_mono": 53.391, "t_abs": "2026-12-20T12:21:44", "type": "notice", "text": "[2055ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 2, "t_mono": 54.375, "t_abs": "2026-12-20T12:21:45", "type": "notice", "text": "[3046ms] HOME_X_CONFIG M1- M2-"}
+{"run": 2, "t_mono": 54.469, "t_abs": "2026-12-20T12:21:45", "type": "notice", "text": "[3133ms] HOME_9A_SENT immediate trigger"}
+{"run": 2, "t_mono": 54.469, "t_abs": "2026-12-20T12:21:45", "type": "notice", "text": "[3133ms] HOME_X_RUNNING"}
+{"run": 2, "t_mono": 55.453, "t_abs": "2026-12-20T12:21:46", "type": "notice", "text": "[4134ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:495 M2:475"}
+{"run": 2, "t_mono": 55.563, "t_abs": "2026-12-20T12:21:46", "type": "notice", "text": "[4163ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 2, "t_mono": 56.203, "t_abs": "2026-12-20T12:21:47", "type": "notice", "text": "[4805ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms"}
+{"run": 2, "t_mono": 56.203, "t_abs": "2026-12-20T12:21:47", "type": "notice", "text": "[4805ms] HOME_X_MAX_SET"}
+{"run": 2, "t_mono": 56.75, "t_abs": "2026-12-20T12:21:47", "type": "notice", "text": "[5406ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 2, "t_mono": 56.86, "t_abs": "2026-12-20T12:21:47", "type": "notice", "text": "[5493ms] HOME_9A_SENT immediate trigger"}
+{"run": 2, "t_mono": 56.86, "t_abs": "2026-12-20T12:21:47", "type": "notice", "text": "[5493ms] HOME_Y_RUNNING"}
+{"run": 2, "t_mono": 57.297, "t_abs": "2026-12-20T12:21:48", "type": "notice", "text": "[5983ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:864 M2:887"}
+{"run": 2, "t_mono": 57.406, "t_abs": "2026-12-20T12:21:48", "type": "notice", "text": "[6043ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 2, "t_mono": 58.063, "t_abs": "2026-12-20T12:21:48", "type": "notice", "text": "[6655ms] HOME_ZERO_SETTLE dM1=2 dM2=-2 after=421ms"}
+{"run": 2, "t_mono": 60.016, "t_abs": "2026-12-20T12:21:50", "type": "notice", "text": "[8656ms] HOME_ZERO_REST dY=4 pulses dM1=-16 dM2=60 after=2000ms"}
+{"run": 2, "t_mono": 60.016, "t_abs": "2026-12-20T12:21:50", "type": "notice", "text": "[8656ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4613 seekX=1000 seekY=490"}
+{"run": 2, "t_mono": 60.016, "t_abs": "2026-12-20T12:21:50", "type": "notice", "text": "[8656ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 2, "t_mono": 60.125, "t_abs": "2026-12-20T12:21:50", "type": "notice", "text": "[8794ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 2, "t_mono": 60.235, "t_abs": "2026-12-20T12:21:51", "type": "notice", "text": "[8822ms] GRIP_HOME detect=240mA"}
+{"run": 2, "t_mono": 60.453, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9051 src=1 h=7 f=3 raw=20016 rpm=-19 ma=97 fr=7 seq=1"}
+{"run": 2, "t_mono": 60.563, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9161 src=1 h=7 f=3 raw=16278 rpm=-31 ma=104 fr=7 seq=2"}
+{"run": 2, "t_mono": 60.672, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9271 src=1 h=7 f=3 raw=12548 rpm=-31 ma=106 fr=7 seq=3"}
+{"run": 2, "t_mono": 60.781, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9381 src=1 h=7 f=3 raw=8886 rpm=-30 ma=97 fr=7 seq=4"}
+{"run": 2, "t_mono": 60.891, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9491 src=1 h=7 f=3 raw=5242 rpm=-30 ma=95 fr=7 seq=5"}
+{"run": 2, "t_mono": 61.0, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9601 src=1 h=7 f=3 raw=1776 rpm=-24 ma=186 fr=7 seq=6"}
+{"run": 2, "t_mono": 61.11, "t_abs": "2026-12-20T12:21:51", "type": "gs", "text": "GS t=9711 src=1 h=7 f=3 raw=-12 rpm=0 ma=278 fr=7 seq=7"}
+{"run": 2, "t_mono": 61.203, "t_abs": "2026-12-20T12:21:52", "type": "gs", "text": "GS t=9821 src=1 h=7 f=3 raw=-26 rpm=0 ma=276 fr=7 seq=8"}
+{"run": 2, "t_mono": 61.328, "t_abs": "2026-12-20T12:21:52", "type": "gs", "text": "GS t=9931 src=1 h=7 f=3 raw=-30 rpm=0 ma=275 fr=7 seq=9"}
+{"run": 2, "t_mono": 61.422, "t_abs": "2026-12-20T12:21:52", "type": "gs", "text": "GS t=10041 src=1 h=7 f=3 raw=10 rpm=0 ma=148 fr=7 seq=10"}
+{"run": 2, "t_mono": 61.531, "t_abs": "2026-12-20T12:21:52", "type": "gs", "text": "GS t=10151 src=1 h=7 f=3 raw=18 rpm=0 ma=121 fr=7 seq=11"}
+{"run": 2, "t_mono": 61.641, "t_abs": "2026-12-20T12:21:52", "type": "gs", "text": "GS t=10261 src=1 h=7 f=3 raw=28 rpm=0 ma=102 fr=7 seq=12"}
+{"run": 2, "t_mono": 61.75, "t_abs": "2026-12-20T12:21:52", "type": "gs", "text": "GS t=10371 src=1 h=7 f=3 raw=0 rpm=0 ma=122 fr=7 seq=13"}
+{"run": 2, "t_mono": 61.75, "t_abs": "2026-12-20T12:21:52", "type": "notice", "text": "[10396ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 2, "t_mono": 61.75, "t_abs": "2026-12-20T12:21:52", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=10396 seq=14"}
+{"run": 2, "t_mono": 61.86, "t_abs": "2026-12-20T12:21:52", "type": "notice", "text": "[10478ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 2, "t_mono": 61.86, "t_abs": "2026-12-20T12:21:52", "type": "notice", "text": "[10478ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 2, "t_mono": 61.969, "t_abs": "2026-12-20T12:21:52", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 2, "t_mono": 62.297, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=10916 x=11518 y=-1 rpm=0,0 fl=3,3 st=3 fr=1 seq=15"}
+{"run": 2, "t_mono": 62.406, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11016 x=11515 y=2 rpm=0,0 fl=3,3 st=3 fr=8 seq=16"}
+{"run": 2, "t_mono": 62.516, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11116 x=11515 y=2 rpm=0,0 fl=1,1 st=3 fr=36 seq=17"}
+{"run": 2, "t_mono": 62.625, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11216 x=11515 y=2 rpm=18,25 fl=1,1 st=3 fr=18 seq=18"}
+{"run": 2, "t_mono": 62.625, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11316 x=11366 y=-147 rpm=18,25 fl=1,1 st=3 fr=1 seq=19"}
+{"run": 2, "t_mono": 62.735, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11416 x=11158 y=61 rpm=18,25 fl=1,1 st=3 fr=12 seq=20"}
+{"run": 2, "t_mono": 62.844, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11516 x=11158 y=61 rpm=6,25 fl=1,1 st=3 fr=34 seq=21"}
+{"run": 2, "t_mono": 62.953, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11616 x=11158 y=61 rpm=6,33 fl=1,1 st=3 fr=16 seq=22"}
+{"run": 2, "t_mono": 63.063, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11716 x=10728 y=283 rpm=6,33 fl=1,1 st=3 fr=9 seq=23"}
+{"run": 2, "t_mono": 63.172, "t_abs": "2026-12-20T12:21:53", "type": "xy", "text": "XY t=11816 x=10728 y=283 rpm=6,33 fl=1,1 st=3 fr=36 seq=24"}
+{"run": 2, "t_mono": 63.266, "t_abs": "2026-12-20T12:21:54", "type": "xy", "text": "XY t=11916 x=10728 y=283 rpm=0,33 fl=1,1 st=3 fr=2 seq=25"}
+{"run": 2, "t_mono": 63.375, "t_abs": "2026-12-20T12:21:54", "type": "xy", "text": "XY t=12016 x=10732 y=287 rpm=0,2 fl=1,1 st=3 fr=17 seq=26"}
+{"run": 2, "t_mono": 63.485, "t_abs": "2026-12-20T12:21:54", "type": "xy", "text": "XY t=12116 x=10663 y=356 rpm=0,2 fl=3,1 st=3 fr=12 seq=27"}
+{"run": 2, "t_mono": 63.594, "t_abs": "2026-12-20T12:21:54", "type": "xy", "text": "XY t=12216 x=10663 y=356 rpm=0,2 fl=3,3 st=3 fr=32 seq=28"}
+{"run": 2, "t_mono": 64.031, "t_abs": "2026-12-20T12:21:54", "type": "notice", "text": "[12656ms] INIT READY"}
+{"run": 2, "t_mono": 66.094, "t_abs": "2026-12-20T12:21:56", "type": "notice", "text": "status"}
+{"run": 2, "t_mono": 66.094, "t_abs": "2026-12-20T12:21:56", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 2, "t_mono": 66.094, "t_abs": "2026-12-20T12:21:56", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=122 GRIP_FLAGS=03"}
+{"run": 2, "t_mono": 66.094, "t_abs": "2026-12-20T12:21:56", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 2, "t_mono": 66.094, "t_abs": "2026-12-20T12:21:56", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 2, "t_mono": 66.094, "t_abs": "2026-12-20T12:21:56", "type": "notice", "text": ">"}
+{"run": 2, "t_mono": 86.219, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "status"}
+{"run": 2, "t_mono": 86.219, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 2, "t_mono": 86.219, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=122 GRIP_FLAGS=03"}
+{"run": 2, "t_mono": 86.219, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 2, "t_mono": 86.219, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 2, "t_mono": 86.219, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": ">"}
+{"run": 2, "t_mono": 86.281, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "grip goto 2600"}
+{"run": 2, "t_mono": 86.344, "t_abs": "2026-12-20T12:22:17", "type": "notice", "text": "[35028ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 2, "t_mono": 88.375, "t_abs": "2026-12-20T12:22:19", "type": "notice", "text": "GRIP_GOTO done net=2600"}
+{"run": 2, "t_mono": 88.375, "t_abs": "2026-12-20T12:22:19", "type": "notice", "text": ">"}
+{"run": 2, "t_mono": 102.328, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "status"}
+{"run": 2, "t_mono": 102.328, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 2, "t_mono": 102.328, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=2600 BASE_OK=1 HOLD=0 GRIP_mA=122 GRIP_FLAGS=03"}
+{"run": 2, "t_mono": 102.328, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 2, "t_mono": 102.328, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 2, "t_mono": 102.328, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": ">"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "[592ms] BOOT reset_cause=reset pin"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "[592ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "[592ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "GRIP base=0 min=0 max=2600 close_mA=800 hold_mA=800"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "[592ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "BOX color=1 shape=1 XY10=1500,50"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "BOX color=1 shape=2 XY10=1500,600"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "BOX color=1 shape=3 XY10=1500,1300"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "BOX color=2 shape=1 XY10=900,1950"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "BOX color=2 shape=2 XY10=240,1950"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "BOX color=2 shape=3 XY10=0,1950"}
+{"run": 3, "t_mono": 103.063, "t_abs": "2026-12-20T12:22:33", "type": "notice", "text": "[592ms] INIT WAIT auto_home=1 auto_omega=0"}
+{"run": 3, "t_mono": 104.047, "t_abs": "2026-12-20T12:22:34", "type": "notice", "text": "[1633ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 3, "t_mono": 105.016, "t_abs": "2026-12-20T12:22:35", "type": "notice", "text": "[2595ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 3, "t_mono": 105.016, "t_abs": "2026-12-20T12:22:35", "type": "notice", "text": "[2598ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 3, "t_mono": 105.016, "t_abs": "2026-12-20T12:22:35", "type": "notice", "text": "[2605ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 3, "t_mono": 106.0, "t_abs": "2026-12-20T12:22:36", "type": "notice", "text": "[3606ms] HOME_X_CONFIG M1- M2-"}
+{"run": 3, "t_mono": 106.11, "t_abs": "2026-12-20T12:22:36", "type": "notice", "text": "[3693ms] HOME_9A_SENT immediate trigger"}
+{"run": 3, "t_mono": 106.11, "t_abs": "2026-12-20T12:22:36", "type": "notice", "text": "[3693ms] HOME_X_RUNNING"}
+{"run": 3, "t_mono": 107.078, "t_abs": "2026-12-20T12:22:37", "type": "notice", "text": "[4694ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:492 M2:483"}
+{"run": 3, "t_mono": 107.188, "t_abs": "2026-12-20T12:22:37", "type": "notice", "text": "[4723ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 3, "t_mono": 107.953, "t_abs": "2026-12-20T12:22:38", "type": "notice", "text": "[5545ms] HOME_ZERO_SETTLE dM1=0 dM2=-2 after=601ms"}
+{"run": 3, "t_mono": 107.953, "t_abs": "2026-12-20T12:22:38", "type": "notice", "text": "[5545ms] HOME_X_MAX_SET"}
+{"run": 3, "t_mono": 108.61, "t_abs": "2026-12-20T12:22:39", "type": "notice", "text": "[6146ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 3, "t_mono": 108.719, "t_abs": "2026-12-20T12:22:39", "type": "notice", "text": "[6233ms] HOME_9A_SENT immediate trigger"}
+{"run": 3, "t_mono": 108.719, "t_abs": "2026-12-20T12:22:39", "type": "notice", "text": "[6233ms] HOME_Y_RUNNING"}
+{"run": 3, "t_mono": 109.156, "t_abs": "2026-12-20T12:22:39", "type": "notice", "text": "[6723ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:869 M2:896"}
+{"run": 3, "t_mono": 109.266, "t_abs": "2026-12-20T12:22:40", "type": "notice", "text": "[6783ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 3, "t_mono": 109.797, "t_abs": "2026-12-20T12:22:40", "type": "notice", "text": "[7395ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms"}
+{"run": 3, "t_mono": 111.86, "t_abs": "2026-12-20T12:22:42", "type": "notice", "text": "[9396ms] HOME_ZERO_REST dY=4 pulses dM1=-12 dM2=84 after=2000ms"}
+{"run": 3, "t_mono": 111.86, "t_abs": "2026-12-20T12:22:42", "type": "notice", "text": "[9396ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4803 seekX=1000 seekY=490"}
+{"run": 3, "t_mono": 111.86, "t_abs": "2026-12-20T12:22:42", "type": "notice", "text": "[9396ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 3, "t_mono": 111.969, "t_abs": "2026-12-20T12:22:42", "type": "notice", "text": "[9534ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 3, "t_mono": 111.969, "t_abs": "2026-12-20T12:22:42", "type": "notice", "text": "[9562ms] GRIP_HOME detect=240mA"}
+{"run": 3, "t_mono": 112.188, "t_abs": "2026-12-20T12:22:42", "type": "gs", "text": "GS t=9791 src=1 h=7 f=3 raw=52482 rpm=-23 ma=24 fr=7 seq=1"}
+{"run": 3, "t_mono": 112.297, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=9901 src=1 h=7 f=3 raw=48876 rpm=-30 ma=43 fr=7 seq=2"}
+{"run": 3, "t_mono": 112.406, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10011 src=1 h=7 f=3 raw=45228 rpm=-29 ma=64 fr=7 seq=3"}
+{"run": 3, "t_mono": 112.516, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10121 src=1 h=7 f=3 raw=41646 rpm=-29 ma=85 fr=7 seq=4"}
+{"run": 3, "t_mono": 112.625, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10231 src=1 h=7 f=3 raw=38020 rpm=-30 ma=97 fr=7 seq=5"}
+{"run": 3, "t_mono": 112.735, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10341 src=1 h=7 f=3 raw=34386 rpm=-29 ma=101 fr=7 seq=6"}
+{"run": 3, "t_mono": 112.844, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10451 src=1 h=7 f=3 raw=30778 rpm=-29 ma=113 fr=7 seq=7"}
+{"run": 3, "t_mono": 112.953, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10561 src=1 h=7 f=3 raw=27198 rpm=-29 ma=122 fr=7 seq=8"}
+{"run": 3, "t_mono": 113.063, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10671 src=1 h=7 f=3 raw=23592 rpm=-30 ma=137 fr=7 seq=9"}
+{"run": 3, "t_mono": 113.172, "t_abs": "2026-12-20T12:22:43", "type": "gs", "text": "GS t=10781 src=1 h=7 f=3 raw=19980 rpm=-30 ma=133 fr=7 seq=10"}
+{"run": 3, "t_mono": 113.281, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=10891 src=1 h=7 f=3 raw=16358 rpm=-30 ma=134 fr=7 seq=11"}
+{"run": 3, "t_mono": 113.391, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11001 src=1 h=7 f=3 raw=12752 rpm=-30 ma=119 fr=7 seq=12"}
+{"run": 3, "t_mono": 113.5, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11111 src=1 h=7 f=3 raw=9160 rpm=-30 ma=113 fr=7 seq=13"}
+{"run": 3, "t_mono": 113.61, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11221 src=1 h=7 f=3 raw=5562 rpm=-29 ma=111 fr=7 seq=14"}
+{"run": 3, "t_mono": 113.719, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11331 src=1 h=7 f=3 raw=2036 rpm=-26 ma=177 fr=7 seq=15"}
+{"run": 3, "t_mono": 113.828, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11441 src=1 h=7 f=3 raw=-20 rpm=0 ma=288 fr=7 seq=16"}
+{"run": 3, "t_mono": 113.938, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11551 src=1 h=7 f=3 raw=-32 rpm=0 ma=286 fr=7 seq=17"}
+{"run": 3, "t_mono": 114.047, "t_abs": "2026-12-20T12:22:44", "type": "gs", "text": "GS t=11661 src=1 h=7 f=3 raw=-34 rpm=0 ma=285 fr=7 seq=18"}
+{"run": 3, "t_mono": 114.25, "t_abs": "2026-12-20T12:22:45", "type": "gs", "text": "GS t=11771 src=1 h=7 f=3 raw=-38 rpm=0 ma=183 fr=7 seq=19"}
+{"run": 3, "t_mono": 114.36, "t_abs": "2026-12-20T12:22:45", "type": "gs", "text": "GS t=11881 src=1 h=7 f=3 raw=22 rpm=0 ma=125 fr=7 seq=20"}
+{"run": 3, "t_mono": 114.469, "t_abs": "2026-12-20T12:22:45", "type": "gs", "text": "GS t=11991 src=1 h=7 f=3 raw=34 rpm=0 ma=112 fr=7 seq=21"}
+{"run": 3, "t_mono": 114.469, "t_abs": "2026-12-20T12:22:45", "type": "notice", "text": "[12041ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 3, "t_mono": 114.469, "t_abs": "2026-12-20T12:22:45", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=12041 seq=22"}
+{"run": 3, "t_mono": 114.578, "t_abs": "2026-12-20T12:22:45", "type": "notice", "text": "[12123ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 3, "t_mono": 114.578, "t_abs": "2026-12-20T12:22:45", "type": "notice", "text": "[12123ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 3, "t_mono": 114.578, "t_abs": "2026-12-20T12:22:45", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 3, "t_mono": 115.125, "t_abs": "2026-12-20T12:22:45", "type": "xy", "text": "XY t=12711 x=11517 y=0 rpm=0,0 fl=1,3 st=3 fr=4 seq=23"}
+{"run": 3, "t_mono": 115.235, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=12811 x=11517 y=0 rpm=0,0 fl=1,1 st=3 fr=32 seq=24"}
+{"run": 3, "t_mono": 115.344, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=12911 x=11517 y=0 rpm=5,12 fl=1,1 st=3 fr=18 seq=25"}
+{"run": 3, "t_mono": 115.453, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13011 x=11368 y=37 rpm=5,12 fl=1,1 st=3 fr=9 seq=26"}
+{"run": 3, "t_mono": 115.563, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13111 x=11368 y=37 rpm=5,12 fl=1,1 st=3 fr=4 seq=27"}
+{"run": 3, "t_mono": 115.672, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13211 x=11368 y=37 rpm=21,12 fl=1,1 st=3 fr=34 seq=28"}
+{"run": 3, "t_mono": 115.781, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13311 x=11175 y=-155 rpm=21,40 fl=1,1 st=3 fr=17 seq=29"}
+{"run": 3, "t_mono": 115.891, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13411 x=10839 y=181 rpm=21,40 fl=1,1 st=3 fr=8 seq=30"}
+{"run": 3, "t_mono": 116.0, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13511 x=10839 y=181 rpm=21,40 fl=1,1 st=3 fr=36 seq=31"}
+{"run": 3, "t_mono": 116.0, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13611 x=10839 y=181 rpm=0,40 fl=1,1 st=3 fr=2 seq=32"}
+{"run": 3, "t_mono": 116.11, "t_abs": "2026-12-20T12:22:46", "type": "xy", "text": "XY t=13711 x=10838 y=180 rpm=0,40 fl=1,1 st=3 fr=1 seq=33"}
+{"run": 3, "t_mono": 116.203, "t_abs": "2026-12-20T12:22:47", "type": "xy", "text": "XY t=13811 x=10838 y=180 rpm=0,40 fl=3,1 st=3 fr=4 seq=34"}
+{"run": 3, "t_mono": 116.313, "t_abs": "2026-12-20T12:22:47", "type": "xy", "text": "XY t=13911 x=10838 y=180 rpm=0,40 fl=3,1 st=3 fr=2 seq=35"}
+{"run": 3, "t_mono": 116.422, "t_abs": "2026-12-20T12:22:47", "type": "xy", "text": "XY t=14011 x=10838 y=180 rpm=0,0 fl=3,1 st=3 fr=16 seq=36"}
+{"run": 3, "t_mono": 116.531, "t_abs": "2026-12-20T12:22:47", "type": "xy", "text": "XY t=14111 x=10664 y=357 rpm=0,0 fl=3,1 st=3 fr=9 seq=37"}
+{"run": 3, "t_mono": 116.969, "t_abs": "2026-12-20T12:22:47", "type": "notice", "text": "[14571ms] INIT READY"}
+{"run": 3, "t_mono": 119.016, "t_abs": "2026-12-20T12:22:49", "type": "notice", "text": "status"}
+{"run": 3, "t_mono": 119.016, "t_abs": "2026-12-20T12:22:49", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 3, "t_mono": 119.016, "t_abs": "2026-12-20T12:22:49", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=112 GRIP_FLAGS=03"}
+{"run": 3, "t_mono": 119.016, "t_abs": "2026-12-20T12:22:49", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=518 TOUCH=0 BAD_CRC=0"}
+{"run": 3, "t_mono": 119.016, "t_abs": "2026-12-20T12:22:49", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 3, "t_mono": 119.016, "t_abs": "2026-12-20T12:22:49", "type": "notice", "text": ">"}
+{"run": 3, "t_mono": 139.063, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "status"}
+{"run": 3, "t_mono": 139.063, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 3, "t_mono": 139.063, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=112 GRIP_FLAGS=03"}
+{"run": 3, "t_mono": 139.063, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 3, "t_mono": 139.063, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 3, "t_mono": 139.063, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": ">"}
+{"run": 3, "t_mono": 139.125, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "grip goto 300"}
+{"run": 3, "t_mono": 139.188, "t_abs": "2026-12-20T12:23:09", "type": "notice", "text": "[36805ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 3, "t_mono": 140.188, "t_abs": "2026-12-20T12:23:10", "type": "notice", "text": "GRIP_GOTO done net=300"}
+{"run": 3, "t_mono": 140.188, "t_abs": "2026-12-20T12:23:10", "type": "notice", "text": ">"}
+{"run": 3, "t_mono": 155.172, "t_abs": "2026-12-20T12:23:25", "type": "notice", "text": "status"}
+{"run": 3, "t_mono": 155.172, "t_abs": "2026-12-20T12:23:25", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 3, "t_mono": 155.172, "t_abs": "2026-12-20T12:23:25", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=300 BASE_OK=1 HOLD=0 GRIP_mA=112 GRIP_FLAGS=03"}
+{"run": 3, "t_mono": 155.172, "t_abs": "2026-12-20T12:23:25", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1526 TOUCH=0 BAD_CRC=0"}
+{"run": 3, "t_mono": 155.172, "t_abs": "2026-12-20T12:23:25", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 3, "t_mono": 155.172, "t_abs": "2026-12-20T12:23:25", "type": "notice", "text": ">"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "[592ms] BOOT reset_cause=reset pin"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "[592ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "[592ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "GRIP base=0 min=0 max=2600 close_mA=800 hold_mA=800"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "[592ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "BOX color=1 shape=1 XY10=1500,50"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "BOX color=1 shape=2 XY10=1500,600"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "BOX color=1 shape=3 XY10=1500,1300"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "BOX color=2 shape=1 XY10=900,1950"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "BOX color=2 shape=2 XY10=240,1950"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "BOX color=2 shape=3 XY10=0,1950"}
+{"run": 4, "t_mono": 155.875, "t_abs": "2026-12-20T12:23:26", "type": "notice", "text": "[592ms] INIT WAIT auto_home=1 auto_omega=0"}
+{"run": 4, "t_mono": 156.86, "t_abs": "2026-12-20T12:23:27", "type": "notice", "text": "[1633ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 4, "t_mono": 157.844, "t_abs": "2026-12-20T12:23:28", "type": "notice", "text": "[2595ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 4, "t_mono": 157.844, "t_abs": "2026-12-20T12:23:28", "type": "notice", "text": "[2598ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 4, "t_mono": 157.844, "t_abs": "2026-12-20T12:23:28", "type": "notice", "text": "[2605ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 4, "t_mono": 158.922, "t_abs": "2026-12-20T12:23:29", "type": "notice", "text": "[3606ms] HOME_X_CONFIG M1- M2-"}
+{"run": 4, "t_mono": 158.922, "t_abs": "2026-12-20T12:23:29", "type": "notice", "text": "[3693ms] HOME_9A_SENT immediate trigger"}
+{"run": 4, "t_mono": 158.922, "t_abs": "2026-12-20T12:23:29", "type": "notice", "text": "[3693ms] HOME_X_RUNNING"}
+{"run": 4, "t_mono": 160.0, "t_abs": "2026-12-20T12:23:30", "type": "notice", "text": "[4693ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:486 M2:490"}
+{"run": 4, "t_mono": 160.0, "t_abs": "2026-12-20T12:23:30", "type": "notice", "text": "[4723ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 4, "t_mono": 160.875, "t_abs": "2026-12-20T12:23:31", "type": "notice", "text": "[5545ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=601ms"}
+{"run": 4, "t_mono": 160.875, "t_abs": "2026-12-20T12:23:31", "type": "notice", "text": "[5545ms] HOME_X_MAX_SET"}
+{"run": 4, "t_mono": 161.406, "t_abs": "2026-12-20T12:23:32", "type": "notice", "text": "[6146ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 4, "t_mono": 161.516, "t_abs": "2026-12-20T12:23:32", "type": "notice", "text": "[6233ms] HOME_9A_SENT immediate trigger"}
+{"run": 4, "t_mono": 161.516, "t_abs": "2026-12-20T12:23:32", "type": "notice", "text": "[6233ms] HOME_Y_RUNNING"}
+{"run": 4, "t_mono": 161.953, "t_abs": "2026-12-20T12:23:32", "type": "notice", "text": "[6723ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:859 M2:927"}
+{"run": 4, "t_mono": 162.063, "t_abs": "2026-12-20T12:23:32", "type": "notice", "text": "[6753ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 4, "t_mono": 162.719, "t_abs": "2026-12-20T12:23:33", "type": "notice", "text": "[7395ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms"}
+{"run": 4, "t_mono": 164.672, "t_abs": "2026-12-20T12:23:35", "type": "notice", "text": "[9396ms] HOME_ZERO_REST dY=4 pulses dM1=-18 dM2=88 after=2000ms"}
+{"run": 4, "t_mono": 164.672, "t_abs": "2026-12-20T12:23:35", "type": "notice", "text": "[9396ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4803 seekX=1000 seekY=490"}
+{"run": 4, "t_mono": 164.672, "t_abs": "2026-12-20T12:23:35", "type": "notice", "text": "[9396ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 4, "t_mono": 164.781, "t_abs": "2026-12-20T12:23:35", "type": "notice", "text": "[9534ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 4, "t_mono": 164.891, "t_abs": "2026-12-20T12:23:35", "type": "notice", "text": "[9562ms] GRIP_HOME detect=240mA"}
+{"run": 4, "t_mono": 165.094, "t_abs": "2026-12-20T12:23:35", "type": "gs", "text": "GS t=9791 src=1 h=7 f=3 raw=5680 rpm=-18 ma=92 fr=7 seq=1"}
+{"run": 4, "t_mono": 165.203, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=9901 src=1 h=7 f=3 raw=2026 rpm=-28 ma=163 fr=7 seq=2"}
+{"run": 4, "t_mono": 165.313, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=10011 src=1 h=7 f=3 raw=-48 rpm=0 ma=288 fr=7 seq=3"}
+{"run": 4, "t_mono": 165.422, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=10121 src=1 h=7 f=3 raw=-60 rpm=0 ma=287 fr=7 seq=4"}
+{"run": 4, "t_mono": 165.531, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=10231 src=1 h=7 f=3 raw=-64 rpm=0 ma=286 fr=7 seq=5"}
+{"run": 4, "t_mono": 165.641, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=10341 src=1 h=7 f=3 raw=4 rpm=0 ma=178 fr=7 seq=6"}
+{"run": 4, "t_mono": 165.75, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=10451 src=1 h=7 f=3 raw=22 rpm=0 ma=127 fr=7 seq=7"}
+{"run": 4, "t_mono": 165.86, "t_abs": "2026-12-20T12:23:36", "type": "gs", "text": "GS t=10561 src=1 h=7 f=3 raw=38 rpm=0 ma=113 fr=7 seq=8"}
+{"run": 4, "t_mono": 165.86, "t_abs": "2026-12-20T12:23:36", "type": "notice", "text": "[10586ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 4, "t_mono": 165.86, "t_abs": "2026-12-20T12:23:36", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=10586 seq=9"}
+{"run": 4, "t_mono": 165.969, "t_abs": "2026-12-20T12:23:36", "type": "notice", "text": "[10668ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 4, "t_mono": 165.969, "t_abs": "2026-12-20T12:23:36", "type": "notice", "text": "[10668ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 4, "t_mono": 165.969, "t_abs": "2026-12-20T12:23:36", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 4, "t_mono": 166.297, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11056 x=11517 y=0 rpm=0,0 fl=1,3 st=3 fr=4 seq=10"}
+{"run": 4, "t_mono": 166.406, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11156 x=11517 y=0 rpm=0,0 fl=1,1 st=3 fr=32 seq=11"}
+{"run": 4, "t_mono": 166.516, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11256 x=11517 y=0 rpm=9,16 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 4, "t_mono": 166.625, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11356 x=11317 y=43 rpm=9,16 fl=1,1 st=3 fr=9 seq=13"}
+{"run": 4, "t_mono": 166.735, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11456 x=11317 y=43 rpm=9,16 fl=1,1 st=3 fr=4 seq=14"}
+{"run": 4, "t_mono": 166.844, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11556 x=11317 y=43 rpm=18,16 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 4, "t_mono": 166.938, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11656 x=11143 y=-130 rpm=18,40 fl=1,1 st=3 fr=17 seq=16"}
+{"run": 4, "t_mono": 167.047, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11756 x=10801 y=211 rpm=18,40 fl=1,1 st=3 fr=8 seq=17"}
+{"run": 4, "t_mono": 167.156, "t_abs": "2026-12-20T12:23:37", "type": "xy", "text": "XY t=11856 x=10801 y=211 rpm=18,40 fl=1,1 st=3 fr=36 seq=18"}
+{"run": 4, "t_mono": 167.266, "t_abs": "2026-12-20T12:23:38", "type": "xy", "text": "XY t=11956 x=10801 y=211 rpm=0,12 fl=1,1 st=3 fr=18 seq=19"}
+{"run": 4, "t_mono": 167.375, "t_abs": "2026-12-20T12:23:38", "type": "xy", "text": "XY t=12056 x=10804 y=214 rpm=0,12 fl=1,1 st=3 fr=1 seq=20"}
+{"run": 4, "t_mono": 167.485, "t_abs": "2026-12-20T12:23:38", "type": "xy", "text": "XY t=12156 x=10662 y=356 rpm=0,12 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 4, "t_mono": 167.485, "t_abs": "2026-12-20T12:23:38", "type": "xy", "text": "XY t=12256 x=10662 y=356 rpm=0,12 fl=3,3 st=3 fr=34 seq=22"}
+{"run": 4, "t_mono": 167.922, "t_abs": "2026-12-20T12:23:38", "type": "notice", "text": "[12676ms] INIT READY"}
+{"run": 4, "t_mono": 169.985, "t_abs": "2026-12-20T12:23:40", "type": "notice", "text": "status"}
+{"run": 4, "t_mono": 169.985, "t_abs": "2026-12-20T12:23:40", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 4, "t_mono": 169.985, "t_abs": "2026-12-20T12:23:40", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=113 GRIP_FLAGS=03"}
+{"run": 4, "t_mono": 169.985, "t_abs": "2026-12-20T12:23:40", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 4, "t_mono": 169.985, "t_abs": "2026-12-20T12:23:40", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 4, "t_mono": 169.985, "t_abs": "2026-12-20T12:23:40", "type": "notice", "text": ">"}
+{"run": 4, "t_mono": 190.141, "t_abs": "2026-12-20T12:24:00", "type": "notice", "text": "status"}
+{"run": 4, "t_mono": 190.141, "t_abs": "2026-12-20T12:24:00", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 4, "t_mono": 190.141, "t_abs": "2026-12-20T12:24:00", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=113 GRIP_FLAGS=03"}
+{"run": 4, "t_mono": 190.141, "t_abs": "2026-12-20T12:24:00", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 4, "t_mono": 190.141, "t_abs": "2026-12-20T12:24:00", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 4, "t_mono": 190.141, "t_abs": "2026-12-20T12:24:00", "type": "notice", "text": ">"}
+{"run": 5, "t_mono": 191.313, "t_abs": "2026-12-20T12:24:02", "type": "notice", "text": "[1082ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 5, "t_mono": 192.281, "t_abs": "2026-12-20T12:24:03", "type": "notice", "text": "[2045ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 5, "t_mono": 192.281, "t_abs": "2026-12-20T12:24:03", "type": "notice", "text": "[2048ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 5, "t_mono": 192.281, "t_abs": "2026-12-20T12:24:03", "type": "notice", "text": "[2055ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 5, "t_mono": 193.25, "t_abs": "2026-12-20T12:24:04", "type": "notice", "text": "[3046ms] HOME_X_CONFIG M1- M2-"}
+{"run": 5, "t_mono": 193.36, "t_abs": "2026-12-20T12:24:04", "type": "notice", "text": "[3133ms] HOME_9A_SENT immediate trigger"}
+{"run": 5, "t_mono": 193.36, "t_abs": "2026-12-20T12:24:04", "type": "notice", "text": "[3133ms] HOME_X_RUNNING"}
+{"run": 5, "t_mono": 194.344, "t_abs": "2026-12-20T12:24:05", "type": "notice", "text": "[4133ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:499 M2:474"}
+{"run": 5, "t_mono": 194.453, "t_abs": "2026-12-20T12:24:05", "type": "notice", "text": "[4163ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 5, "t_mono": 195.094, "t_abs": "2026-12-20T12:24:05", "type": "notice", "text": "[4805ms] HOME_ZERO_SETTLE dM1=-2 dM2=0 after=421ms"}
+{"run": 5, "t_mono": 195.094, "t_abs": "2026-12-20T12:24:05", "type": "notice", "text": "[4805ms] HOME_X_MAX_SET"}
+{"run": 5, "t_mono": 195.625, "t_abs": "2026-12-20T12:24:06", "type": "notice", "text": "[5406ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 5, "t_mono": 195.735, "t_abs": "2026-12-20T12:24:06", "type": "notice", "text": "[5493ms] HOME_9A_SENT immediate trigger"}
+{"run": 5, "t_mono": 195.735, "t_abs": "2026-12-20T12:24:06", "type": "notice", "text": "[5493ms] HOME_Y_RUNNING"}
+{"run": 5, "t_mono": 196.281, "t_abs": "2026-12-20T12:24:07", "type": "notice", "text": "[5983ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:858 M2:901"}
+{"run": 5, "t_mono": 196.281, "t_abs": "2026-12-20T12:24:07", "type": "notice", "text": "[6043ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 5, "t_mono": 196.938, "t_abs": "2026-12-20T12:24:07", "type": "notice", "text": "[6655ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms"}
+{"run": 5, "t_mono": 198.891, "t_abs": "2026-12-20T12:24:09", "type": "notice", "text": "[8656ms] HOME_ZERO_REST dY=4 pulses dM1=-14 dM2=72 after=2000ms"}
+{"run": 5, "t_mono": 198.891, "t_abs": "2026-12-20T12:24:09", "type": "notice", "text": "[8656ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4613 seekX=1000 seekY=490"}
+{"run": 5, "t_mono": 198.891, "t_abs": "2026-12-20T12:24:09", "type": "notice", "text": "[8656ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 5, "t_mono": 199.0, "t_abs": "2026-12-20T12:24:09", "type": "notice", "text": "[8794ms] GRIP_HOME before_seek drive flags=0x01"}
+{"run": 5, "t_mono": 199.11, "t_abs": "2026-12-20T12:24:09", "type": "notice", "text": "[8822ms] GRIP_HOME detect=240mA"}
+{"run": 5, "t_mono": 199.328, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9051 src=1 h=7 f=1 raw=430 rpm=-10 ma=288 fr=7 seq=1"}
+{"run": 5, "t_mono": 199.438, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9161 src=1 h=7 f=1 raw=-58 rpm=0 ma=290 fr=7 seq=2"}
+{"run": 5, "t_mono": 199.547, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9271 src=1 h=7 f=1 raw=-70 rpm=0 ma=290 fr=7 seq=3"}
+{"run": 5, "t_mono": 199.656, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9381 src=1 h=7 f=1 raw=-72 rpm=0 ma=290 fr=7 seq=4"}
+{"run": 5, "t_mono": 199.766, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9491 src=1 h=7 f=1 raw=16 rpm=0 ma=137 fr=7 seq=5"}
+{"run": 5, "t_mono": 199.875, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9601 src=1 h=7 f=1 raw=24 rpm=0 ma=117 fr=7 seq=6"}
+{"run": 5, "t_mono": 199.985, "t_abs": "2026-12-20T12:24:10", "type": "gs", "text": "GS t=9711 src=1 h=7 f=1 raw=46 rpm=0 ma=121 fr=7 seq=7"}
+{"run": 5, "t_mono": 199.985, "t_abs": "2026-12-20T12:24:10", "type": "notice", "text": "[9736ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 5, "t_mono": 199.985, "t_abs": "2026-12-20T12:24:10", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=9736 seq=8"}
+{"run": 5, "t_mono": 200.078, "t_abs": "2026-12-20T12:24:10", "type": "notice", "text": "[9818ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 5, "t_mono": 200.078, "t_abs": "2026-12-20T12:24:10", "type": "notice", "text": "[9818ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 5, "t_mono": 200.078, "t_abs": "2026-12-20T12:24:10", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 5, "t_mono": 200.406, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10196 x=11517 y=-1 rpm=0,0 fl=3,3 st=3 fr=1 seq=9"}
+{"run": 5, "t_mono": 200.516, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10296 x=11512 y=4 rpm=0,0 fl=3,3 st=3 fr=8 seq=10"}
+{"run": 5, "t_mono": 200.625, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10396 x=11512 y=4 rpm=0,0 fl=1,1 st=3 fr=36 seq=11"}
+{"run": 5, "t_mono": 200.735, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10496 x=11512 y=4 rpm=20,26 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 5, "t_mono": 200.844, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10596 x=11352 y=-156 rpm=20,26 fl=1,1 st=3 fr=1 seq=13"}
+{"run": 5, "t_mono": 200.953, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10696 x=11128 y=67 rpm=20,26 fl=1,1 st=3 fr=12 seq=14"}
+{"run": 5, "t_mono": 201.063, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10796 x=11128 y=67 rpm=4,26 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 5, "t_mono": 201.172, "t_abs": "2026-12-20T12:24:11", "type": "xy", "text": "XY t=10896 x=11128 y=67 rpm=4,32 fl=1,1 st=3 fr=16 seq=16"}
+{"run": 5, "t_mono": 201.281, "t_abs": "2026-12-20T12:24:12", "type": "xy", "text": "XY t=10996 x=10718 y=292 rpm=4,32 fl=1,1 st=3 fr=9 seq=17"}
+{"run": 5, "t_mono": 201.391, "t_abs": "2026-12-20T12:24:12", "type": "xy", "text": "XY t=11096 x=10718 y=292 rpm=4,32 fl=1,1 st=3 fr=36 seq=18"}
+{"run": 5, "t_mono": 201.391, "t_abs": "2026-12-20T12:24:12", "type": "xy", "text": "XY t=11196 x=10718 y=292 rpm=0,32 fl=1,1 st=3 fr=2 seq=19"}
+{"run": 5, "t_mono": 201.5, "t_abs": "2026-12-20T12:24:12", "type": "xy", "text": "XY t=11296 x=10722 y=296 rpm=0,1 fl=1,1 st=3 fr=17 seq=20"}
+{"run": 5, "t_mono": 201.61, "t_abs": "2026-12-20T12:24:12", "type": "xy", "text": "XY t=11396 x=10663 y=356 rpm=0,1 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 5, "t_mono": 201.719, "t_abs": "2026-12-20T12:24:12", "type": "xy", "text": "XY t=11496 x=10663 y=356 rpm=0,1 fl=3,3 st=3 fr=32 seq=22"}
+{"run": 5, "t_mono": 202.141, "t_abs": "2026-12-20T12:24:12", "type": "notice", "text": "[11936ms] INIT READY"}
+{"run": 5, "t_mono": 204.219, "t_abs": "2026-12-20T12:24:15", "type": "notice", "text": "status"}
+{"run": 5, "t_mono": 204.219, "t_abs": "2026-12-20T12:24:15", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 5, "t_mono": 204.219, "t_abs": "2026-12-20T12:24:15", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=121 GRIP_FLAGS=03"}
+{"run": 5, "t_mono": 204.219, "t_abs": "2026-12-20T12:24:15", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 5, "t_mono": 204.219, "t_abs": "2026-12-20T12:24:15", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 5, "t_mono": 204.219, "t_abs": "2026-12-20T12:24:15", "type": "notice", "text": ">"}
+{"run": 5, "t_mono": 224.328, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "status"}
+{"run": 5, "t_mono": 224.328, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 5, "t_mono": 224.328, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=121 GRIP_FLAGS=03"}
+{"run": 5, "t_mono": 224.328, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 5, "t_mono": 224.328, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 5, "t_mono": 224.328, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": ">"}
+{"run": 5, "t_mono": 224.391, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "grip goto 1000"}
+{"run": 5, "t_mono": 224.453, "t_abs": "2026-12-20T12:24:35", "type": "notice", "text": "[34263ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 5, "t_mono": 225.641, "t_abs": "2026-12-20T12:24:36", "type": "notice", "text": "GRIP_GOTO done net=1004"}
+{"run": 5, "t_mono": 225.641, "t_abs": "2026-12-20T12:24:36", "type": "notice", "text": ">"}
+{"run": 5, "t_mono": 240.391, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "status"}
+{"run": 5, "t_mono": 240.391, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 5, "t_mono": 240.391, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=1004 BASE_OK=1 HOLD=0 GRIP_mA=121 GRIP_FLAGS=03"}
+{"run": 5, "t_mono": 240.391, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 5, "t_mono": 240.391, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 5, "t_mono": 240.391, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": ">"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "[592ms] BOOT reset_cause=reset pin"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "[592ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "[592ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "GRIP base=0 min=0 max=2600 close_mA=800 hold_mA=800"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "[592ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "BOX color=1 shape=1 XY10=1500,50"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "BOX color=1 shape=2 XY10=1500,600"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "BOX color=1 shape=3 XY10=1500,1300"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "BOX color=2 shape=1 XY10=900,1950"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "BOX color=2 shape=2 XY10=240,1950"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "BOX color=2 shape=3 XY10=0,1950"}
+{"run": 6, "t_mono": 241.11, "t_abs": "2026-12-20T12:24:51", "type": "notice", "text": "[592ms] INIT WAIT auto_home=1 auto_omega=0"}
+{"run": 6, "t_mono": 242.078, "t_abs": "2026-12-20T12:24:52", "type": "notice", "text": "[1633ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 6, "t_mono": 243.063, "t_abs": "2026-12-20T12:24:53", "type": "notice", "text": "[2595ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 6, "t_mono": 243.063, "t_abs": "2026-12-20T12:24:53", "type": "notice", "text": "[2598ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 6, "t_mono": 243.063, "t_abs": "2026-12-20T12:24:53", "type": "notice", "text": "[2605ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 6, "t_mono": 244.141, "t_abs": "2026-12-20T12:24:54", "type": "notice", "text": "[3605ms] HOME_X_CONFIG M1- M2-"}
+{"run": 6, "t_mono": 244.141, "t_abs": "2026-12-20T12:24:54", "type": "notice", "text": "[3692ms] HOME_9A_SENT immediate trigger"}
+{"run": 6, "t_mono": 244.141, "t_abs": "2026-12-20T12:24:54", "type": "notice", "text": "[3692ms] HOME_X_RUNNING"}
+{"run": 6, "t_mono": 245.235, "t_abs": "2026-12-20T12:24:56", "type": "notice", "text": "[4692ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:485 M2:490"}
+{"run": 6, "t_mono": 245.235, "t_abs": "2026-12-20T12:24:56", "type": "notice", "text": "[4722ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 6, "t_mono": 246.094, "t_abs": "2026-12-20T12:24:56", "type": "notice", "text": "[5544ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=601ms"}
+{"run": 6, "t_mono": 246.094, "t_abs": "2026-12-20T12:24:56", "type": "notice", "text": "[5544ms] HOME_X_MAX_SET"}
+{"run": 6, "t_mono": 246.641, "t_abs": "2026-12-20T12:24:57", "type": "notice", "text": "[6145ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 6, "t_mono": 246.75, "t_abs": "2026-12-20T12:24:57", "type": "notice", "text": "[6232ms] HOME_9A_SENT immediate trigger"}
+{"run": 6, "t_mono": 246.75, "t_abs": "2026-12-20T12:24:57", "type": "notice", "text": "[6232ms] HOME_Y_RUNNING"}
+{"run": 6, "t_mono": 247.188, "t_abs": "2026-12-20T12:24:57", "type": "notice", "text": "[6722ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:857 M2:920"}
+{"run": 6, "t_mono": 247.297, "t_abs": "2026-12-20T12:24:58", "type": "notice", "text": "[6782ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 6, "t_mono": 247.938, "t_abs": "2026-12-20T12:24:58", "type": "notice", "text": "[7394ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms"}
+{"run": 6, "t_mono": 249.891, "t_abs": "2026-12-20T12:25:00", "type": "notice", "text": "[9395ms] HOME_ZERO_REST dY=5 pulses dM1=-14 dM2=88 after=2000ms"}
+{"run": 6, "t_mono": 249.891, "t_abs": "2026-12-20T12:25:00", "type": "notice", "text": "[9395ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4802 seekX=1000 seekY=490"}
+{"run": 6, "t_mono": 249.891, "t_abs": "2026-12-20T12:25:00", "type": "notice", "text": "[9395ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 6, "t_mono": 250.0, "t_abs": "2026-12-20T12:25:00", "type": "notice", "text": "[9533ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 6, "t_mono": 250.11, "t_abs": "2026-12-20T12:25:00", "type": "notice", "text": "[9561ms] GRIP_HOME detect=240mA"}
+{"run": 6, "t_mono": 250.328, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=9790 src=1 h=7 f=3 raw=19998 rpm=-19 ma=89 fr=7 seq=1"}
+{"run": 6, "t_mono": 250.438, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=9900 src=1 h=7 f=3 raw=16280 rpm=-31 ma=102 fr=7 seq=2"}
+{"run": 6, "t_mono": 250.547, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10010 src=1 h=7 f=3 raw=12544 rpm=-31 ma=103 fr=7 seq=3"}
+{"run": 6, "t_mono": 250.656, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10120 src=1 h=7 f=3 raw=8904 rpm=-30 ma=97 fr=7 seq=4"}
+{"run": 6, "t_mono": 250.766, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10230 src=1 h=7 f=3 raw=5276 rpm=-30 ma=106 fr=7 seq=5"}
+{"run": 6, "t_mono": 250.875, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10340 src=1 h=7 f=3 raw=1772 rpm=-25 ma=192 fr=7 seq=6"}
+{"run": 6, "t_mono": 250.985, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10450 src=1 h=7 f=3 raw=22 rpm=-25 ma=283 fr=5 seq=7"}
+{"run": 6, "t_mono": 251.094, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10560 src=1 h=7 f=3 raw=18 rpm=0 ma=279 fr=7 seq=8"}
+{"run": 6, "t_mono": 251.203, "t_abs": "2026-12-20T12:25:01", "type": "gs", "text": "GS t=10670 src=1 h=7 f=3 raw=16 rpm=0 ma=280 fr=7 seq=9"}
+{"run": 6, "t_mono": 251.297, "t_abs": "2026-12-20T12:25:02", "type": "gs", "text": "GS t=10780 src=1 h=7 f=3 raw=14 rpm=0 ma=153 fr=7 seq=10"}
+{"run": 6, "t_mono": 251.406, "t_abs": "2026-12-20T12:25:02", "type": "gs", "text": "GS t=10890 src=1 h=7 f=3 raw=22 rpm=0 ma=126 fr=7 seq=11"}
+{"run": 6, "t_mono": 251.516, "t_abs": "2026-12-20T12:25:02", "type": "gs", "text": "GS t=11000 src=1 h=7 f=3 raw=34 rpm=0 ma=108 fr=7 seq=12"}
+{"run": 6, "t_mono": 251.516, "t_abs": "2026-12-20T12:25:02", "type": "notice", "text": "[11050ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 6, "t_mono": 251.516, "t_abs": "2026-12-20T12:25:02", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=11050 seq=13"}
+{"run": 6, "t_mono": 251.625, "t_abs": "2026-12-20T12:25:02", "type": "notice", "text": "[11132ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 6, "t_mono": 251.625, "t_abs": "2026-12-20T12:25:02", "type": "notice", "text": "[11132ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 6, "t_mono": 251.625, "t_abs": "2026-12-20T12:25:02", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 6, "t_mono": 251.953, "t_abs": "2026-12-20T12:25:02", "type": "xy", "text": "XY t=11475 x=11517 y=0 rpm=0,0 fl=3,1 st=3 fr=32 seq=14"}
+{"run": 6, "t_mono": 252.063, "t_abs": "2026-12-20T12:25:02", "type": "xy", "text": "XY t=11575 x=11517 y=0 rpm=2,0 fl=3,1 st=3 fr=2 seq=15"}
+{"run": 6, "t_mono": 252.172, "t_abs": "2026-12-20T12:25:02", "type": "xy", "text": "XY t=11675 x=11485 y=-32 rpm=2,5 fl=3,1 st=3 fr=17 seq=16"}
+{"run": 6, "t_mono": 252.281, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=11775 x=11424 y=28 rpm=2,5 fl=1,1 st=3 fr=12 seq=17"}
+{"run": 6, "t_mono": 252.391, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=11875 x=11424 y=28 rpm=2,5 fl=1,1 st=3 fr=32 seq=18"}
+{"run": 6, "t_mono": 252.5, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=11975 x=11424 y=28 rpm=23,36 fl=1,1 st=3 fr=18 seq=19"}
+{"run": 6, "t_mono": 252.61, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=12075 x=10906 y=143 rpm=23,36 fl=1,1 st=3 fr=9 seq=20"}
+{"run": 6, "t_mono": 252.719, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=12175 x=10906 y=143 rpm=23,36 fl=1,1 st=3 fr=4 seq=21"}
+{"run": 6, "t_mono": 252.828, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=12275 x=10906 y=143 rpm=0,36 fl=1,1 st=3 fr=34 seq=22"}
+{"run": 6, "t_mono": 252.828, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=12375 x=10889 y=126 rpm=0,20 fl=1,1 st=3 fr=17 seq=23"}
+{"run": 6, "t_mono": 252.938, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=12475 x=10670 y=346 rpm=0,20 fl=1,1 st=3 fr=8 seq=24"}
+{"run": 6, "t_mono": 253.047, "t_abs": "2026-12-20T12:25:03", "type": "xy", "text": "XY t=12575 x=10670 y=346 rpm=0,20 fl=3,3 st=3 fr=36 seq=25"}
+{"run": 6, "t_mono": 253.594, "t_abs": "2026-12-20T12:25:04", "type": "notice", "text": "[13035ms] INIT READY"}
+{"run": 6, "t_mono": 255.656, "t_abs": "2026-12-20T12:25:06", "type": "notice", "text": "status"}
+{"run": 6, "t_mono": 255.656, "t_abs": "2026-12-20T12:25:06", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 6, "t_mono": 255.656, "t_abs": "2026-12-20T12:25:06", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=108 GRIP_FLAGS=03"}
+{"run": 6, "t_mono": 255.656, "t_abs": "2026-12-20T12:25:06", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 6, "t_mono": 255.656, "t_abs": "2026-12-20T12:25:06", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 6, "t_mono": 255.656, "t_abs": "2026-12-20T12:25:06", "type": "notice", "text": ">"}
+{"run": 6, "t_mono": 275.797, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "status"}
+{"run": 6, "t_mono": 275.797, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 6, "t_mono": 275.797, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=108 GRIP_FLAGS=03"}
+{"run": 6, "t_mono": 275.797, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 6, "t_mono": 275.797, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 6, "t_mono": 275.797, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": ">"}
+{"run": 6, "t_mono": 275.86, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "grip goto 2600"}
+{"run": 6, "t_mono": 275.922, "t_abs": "2026-12-20T12:25:26", "type": "notice", "text": "[35466ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 6, "t_mono": 277.735, "t_abs": "2026-12-20T12:25:28", "type": "notice", "text": "GRIP_GOTO done net=2605"}
+{"run": 6, "t_mono": 277.735, "t_abs": "2026-12-20T12:25:28", "type": "notice", "text": ">"}
+{"run": 6, "t_mono": 291.844, "t_abs": "2026-12-20T12:25:42", "type": "notice", "text": "status"}
+{"run": 6, "t_mono": 291.844, "t_abs": "2026-12-20T12:25:42", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 6, "t_mono": 291.844, "t_abs": "2026-12-20T12:25:42", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=2605 BASE_OK=1 HOLD=0 GRIP_mA=108 GRIP_FLAGS=03"}
+{"run": 6, "t_mono": 291.844, "t_abs": "2026-12-20T12:25:42", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 6, "t_mono": 291.844, "t_abs": "2026-12-20T12:25:42", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 6, "t_mono": 291.844, "t_abs": "2026-12-20T12:25:42", "type": "notice", "text": ">"}
+{"run": 7, "t_mono": 293.063, "t_abs": "2026-12-20T12:25:43", "type": "notice", "text": "[1082ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 7, "t_mono": 294.047, "t_abs": "2026-12-20T12:25:44", "type": "notice", "text": "[2045ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 7, "t_mono": 294.047, "t_abs": "2026-12-20T12:25:44", "type": "notice", "text": "[2048ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 7, "t_mono": 294.047, "t_abs": "2026-12-20T12:25:44", "type": "notice", "text": "[2055ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 7, "t_mono": 295.016, "t_abs": "2026-12-20T12:25:45", "type": "notice", "text": "[3046ms] HOME_X_CONFIG M1- M2-"}
+{"run": 7, "t_mono": 295.125, "t_abs": "2026-12-20T12:25:45", "type": "notice", "text": "[3133ms] HOME_9A_SENT immediate trigger"}
+{"run": 7, "t_mono": 295.125, "t_abs": "2026-12-20T12:25:45", "type": "notice", "text": "[3133ms] HOME_X_RUNNING"}
+{"run": 7, "t_mono": 296.11, "t_abs": "2026-12-20T12:25:46", "type": "notice", "text": "[4133ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:485 M2:492"}
+{"run": 7, "t_mono": 296.11, "t_abs": "2026-12-20T12:25:46", "type": "notice", "text": "[4163ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 7, "t_mono": 296.75, "t_abs": "2026-12-20T12:25:47", "type": "notice", "text": "[4805ms] HOME_ZERO_SETTLE dM1=-2 dM2=0 after=421ms"}
+{"run": 7, "t_mono": 296.75, "t_abs": "2026-12-20T12:25:47", "type": "notice", "text": "[4805ms] HOME_X_MAX_SET"}
+{"run": 7, "t_mono": 297.406, "t_abs": "2026-12-20T12:25:48", "type": "notice", "text": "[5406ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 7, "t_mono": 297.406, "t_abs": "2026-12-20T12:25:48", "type": "notice", "text": "[5493ms] HOME_9A_SENT immediate trigger"}
+{"run": 7, "t_mono": 297.406, "t_abs": "2026-12-20T12:25:48", "type": "notice", "text": "[5493ms] HOME_Y_RUNNING"}
+{"run": 7, "t_mono": 297.938, "t_abs": "2026-12-20T12:25:48", "type": "notice", "text": "[5983ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:860 M2:954"}
+{"run": 7, "t_mono": 297.938, "t_abs": "2026-12-20T12:25:48", "type": "notice", "text": "[6043ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 7, "t_mono": 298.594, "t_abs": "2026-12-20T12:25:49", "type": "notice", "text": "[6655ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms"}
+{"run": 7, "t_mono": 300.563, "t_abs": "2026-12-20T12:25:51", "type": "notice", "text": "[8656ms] HOME_ZERO_REST dY=6 pulses dM1=-14 dM2=98 after=2000ms"}
+{"run": 7, "t_mono": 300.563, "t_abs": "2026-12-20T12:25:51", "type": "notice", "text": "[8656ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4613 seekX=1000 seekY=490"}
+{"run": 7, "t_mono": 300.563, "t_abs": "2026-12-20T12:25:51", "type": "notice", "text": "[8656ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 7, "t_mono": 300.781, "t_abs": "2026-12-20T12:25:51", "type": "notice", "text": "[8794ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 7, "t_mono": 300.781, "t_abs": "2026-12-20T12:25:51", "type": "notice", "text": "[8822ms] GRIP_HOME detect=240mA"}
+{"run": 7, "t_mono": 300.985, "t_abs": "2026-12-20T12:25:51", "type": "gs", "text": "GS t=9051 src=1 h=7 f=3 raw=52454 rpm=-23 ma=23 fr=7 seq=1"}
+{"run": 7, "t_mono": 301.094, "t_abs": "2026-12-20T12:25:51", "type": "gs", "text": "GS t=9161 src=1 h=7 f=3 raw=48852 rpm=-30 ma=42 fr=7 seq=2"}
+{"run": 7, "t_mono": 301.203, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9271 src=1 h=7 f=3 raw=45194 rpm=-29 ma=62 fr=7 seq=3"}
+{"run": 7, "t_mono": 301.313, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9381 src=1 h=7 f=3 raw=41616 rpm=-29 ma=83 fr=7 seq=4"}
+{"run": 7, "t_mono": 301.422, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9491 src=1 h=7 f=3 raw=37992 rpm=-30 ma=96 fr=7 seq=5"}
+{"run": 7, "t_mono": 301.531, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9601 src=1 h=7 f=3 raw=34358 rpm=-29 ma=101 fr=7 seq=6"}
+{"run": 7, "t_mono": 301.641, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9711 src=1 h=7 f=3 raw=30750 rpm=-29 ma=112 fr=7 seq=7"}
+{"run": 7, "t_mono": 301.75, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9821 src=1 h=7 f=3 raw=27160 rpm=-29 ma=119 fr=7 seq=8"}
+{"run": 7, "t_mono": 301.86, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=9931 src=1 h=7 f=3 raw=23560 rpm=-30 ma=133 fr=7 seq=9"}
+{"run": 7, "t_mono": 301.969, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=10041 src=1 h=7 f=3 raw=19968 rpm=-29 ma=136 fr=7 seq=10"}
+{"run": 7, "t_mono": 302.078, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=10151 src=1 h=7 f=3 raw=16334 rpm=-30 ma=135 fr=7 seq=11"}
+{"run": 7, "t_mono": 302.188, "t_abs": "2026-12-20T12:25:52", "type": "gs", "text": "GS t=10261 src=1 h=7 f=3 raw=12732 rpm=-29 ma=120 fr=7 seq=12"}
+{"run": 7, "t_mono": 302.297, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=10371 src=1 h=7 f=3 raw=9124 rpm=-30 ma=112 fr=7 seq=13"}
+{"run": 7, "t_mono": 302.406, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=10481 src=1 h=7 f=3 raw=5538 rpm=-29 ma=110 fr=7 seq=14"}
+{"run": 7, "t_mono": 302.5, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=10591 src=1 h=7 f=3 raw=2002 rpm=-27 ma=171 fr=7 seq=15"}
+{"run": 7, "t_mono": 302.61, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=10701 src=1 h=7 f=3 raw=-74 rpm=-1 ma=287 fr=7 seq=16"}
+{"run": 7, "t_mono": 302.719, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=10811 src=1 h=7 f=3 raw=-88 rpm=0 ma=286 fr=7 seq=17"}
+{"run": 7, "t_mono": 302.828, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=10921 src=1 h=7 f=3 raw=-94 rpm=0 ma=285 fr=7 seq=18"}
+{"run": 7, "t_mono": 302.938, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=11031 src=1 h=7 f=3 raw=-96 rpm=0 ma=184 fr=7 seq=19"}
+{"run": 7, "t_mono": 303.047, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=11141 src=1 h=7 f=3 raw=22 rpm=0 ma=128 fr=7 seq=20"}
+{"run": 7, "t_mono": 303.156, "t_abs": "2026-12-20T12:25:53", "type": "gs", "text": "GS t=11251 src=1 h=7 f=3 raw=42 rpm=0 ma=119 fr=7 seq=21"}
+{"run": 7, "t_mono": 303.266, "t_abs": "2026-12-20T12:25:54", "type": "notice", "text": "[11276ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 7, "t_mono": 303.266, "t_abs": "2026-12-20T12:25:54", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=11276 seq=22"}
+{"run": 7, "t_mono": 303.266, "t_abs": "2026-12-20T12:25:54", "type": "notice", "text": "[11358ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 7, "t_mono": 303.266, "t_abs": "2026-12-20T12:25:54", "type": "notice", "text": "[11358ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 7, "t_mono": 303.375, "t_abs": "2026-12-20T12:25:54", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 7, "t_mono": 303.703, "t_abs": "2026-12-20T12:25:54", "type": "xy", "text": "XY t=11696 x=11517 y=0 rpm=0,0 fl=3,3 st=3 fr=8 seq=23"}
+{"run": 7, "t_mono": 303.703, "t_abs": "2026-12-20T12:25:54", "type": "xy", "text": "XY t=11796 x=11517 y=0 rpm=0,0 fl=1,3 st=3 fr=4 seq=24"}
+{"run": 7, "t_mono": 303.813, "t_abs": "2026-12-20T12:25:54", "type": "xy", "text": "XY t=11896 x=11517 y=0 rpm=11,0 fl=1,1 st=3 fr=34 seq=25"}
+{"run": 7, "t_mono": 303.922, "t_abs": "2026-12-20T12:25:54", "type": "xy", "text": "XY t=11996 x=11427 y=-91 rpm=11,17 fl=1,1 st=3 fr=17 seq=26"}
+{"run": 7, "t_mono": 304.031, "t_abs": "2026-12-20T12:25:54", "type": "xy", "text": "XY t=12096 x=11288 y=48 rpm=11,17 fl=1,1 st=3 fr=8 seq=27"}
+{"run": 7, "t_mono": 304.141, "t_abs": "2026-12-20T12:25:54", "type": "xy", "text": "XY t=12196 x=11288 y=48 rpm=11,17 fl=1,1 st=3 fr=36 seq=28"}
+{"run": 7, "t_mono": 304.25, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12296 x=11288 y=48 rpm=17,38 fl=1,1 st=3 fr=18 seq=29"}
+{"run": 7, "t_mono": 304.36, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12396 x=11125 y=-115 rpm=17,38 fl=1,1 st=3 fr=1 seq=30"}
+{"run": 7, "t_mono": 304.469, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12496 x=10784 y=226 rpm=17,38 fl=1,1 st=3 fr=12 seq=31"}
+{"run": 7, "t_mono": 304.563, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12596 x=10784 y=226 rpm=0,38 fl=1,1 st=3 fr=34 seq=32"}
+{"run": 7, "t_mono": 304.672, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12696 x=10784 y=226 rpm=0,10 fl=1,1 st=3 fr=16 seq=33"}
+{"run": 7, "t_mono": 304.781, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12796 x=10662 y=355 rpm=0,10 fl=1,1 st=3 fr=9 seq=34"}
+{"run": 7, "t_mono": 304.891, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12896 x=10662 y=355 rpm=0,10 fl=3,3 st=3 fr=36 seq=35"}
+{"run": 7, "t_mono": 305.0, "t_abs": "2026-12-20T12:25:55", "type": "xy", "text": "XY t=12996 x=10662 y=355 rpm=0,10 fl=3,3 st=3 fr=2 seq=36"}
+{"run": 7, "t_mono": 305.328, "t_abs": "2026-12-20T12:25:56", "type": "notice", "text": "[13376ms] INIT READY"}
+{"run": 7, "t_mono": 307.391, "t_abs": "2026-12-20T12:25:58", "type": "notice", "text": "status"}
+{"run": 7, "t_mono": 307.391, "t_abs": "2026-12-20T12:25:58", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 7, "t_mono": 307.391, "t_abs": "2026-12-20T12:25:58", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=119 GRIP_FLAGS=03"}
+{"run": 7, "t_mono": 307.391, "t_abs": "2026-12-20T12:25:58", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=518 TOUCH=0 BAD_CRC=0"}
+{"run": 7, "t_mono": 307.391, "t_abs": "2026-12-20T12:25:58", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 7, "t_mono": 307.391, "t_abs": "2026-12-20T12:25:58", "type": "notice", "text": ">"}
+{"run": 7, "t_mono": 327.547, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "status"}
+{"run": 7, "t_mono": 327.547, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 7, "t_mono": 327.547, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=119 GRIP_FLAGS=03"}
+{"run": 7, "t_mono": 327.547, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 7, "t_mono": 327.547, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 7, "t_mono": 327.547, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": ">"}
+{"run": 7, "t_mono": 327.594, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "grip goto 300"}
+{"run": 7, "t_mono": 327.703, "t_abs": "2026-12-20T12:26:18", "type": "notice", "text": "[35758ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 7, "t_mono": 328.703, "t_abs": "2026-12-20T12:26:19", "type": "notice", "text": "GRIP_GOTO done net=298"}
+{"run": 7, "t_mono": 328.703, "t_abs": "2026-12-20T12:26:19", "type": "notice", "text": ">"}
+{"run": 7, "t_mono": 343.61, "t_abs": "2026-12-20T12:26:34", "type": "notice", "text": "status"}
+{"run": 7, "t_mono": 343.61, "t_abs": "2026-12-20T12:26:34", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 7, "t_mono": 343.61, "t_abs": "2026-12-20T12:26:34", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=298 BASE_OK=1 HOLD=0 GRIP_mA=119 GRIP_FLAGS=03"}
+{"run": 7, "t_mono": 343.61, "t_abs": "2026-12-20T12:26:34", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1526 TOUCH=0 BAD_CRC=0"}
+{"run": 7, "t_mono": 343.61, "t_abs": "2026-12-20T12:26:34", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 7, "t_mono": 343.61, "t_abs": "2026-12-20T12:26:34", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 344.813, "t_abs": "2026-12-20T12:26:35", "type": "notice", "text": "[1082ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 8, "t_mono": 345.75, "t_abs": "2026-12-20T12:26:36", "type": "notice", "text": "[2045ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 8, "t_mono": 345.75, "t_abs": "2026-12-20T12:26:36", "type": "notice", "text": "[2048ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 8, "t_mono": 345.75, "t_abs": "2026-12-20T12:26:36", "type": "notice", "text": "[2055ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 8, "t_mono": 346.781, "t_abs": "2026-12-20T12:26:37", "type": "notice", "text": "[3046ms] HOME_X_CONFIG M1- M2-"}
+{"run": 8, "t_mono": 346.891, "t_abs": "2026-12-20T12:26:37", "type": "notice", "text": "[3133ms] HOME_9A_SENT immediate trigger"}
+{"run": 8, "t_mono": 346.891, "t_abs": "2026-12-20T12:26:37", "type": "notice", "text": "[3133ms] HOME_X_RUNNING"}
+{"run": 8, "t_mono": 347.828, "t_abs": "2026-12-20T12:26:38", "type": "notice", "text": "[4133ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:486 M2:484"}
+{"run": 8, "t_mono": 347.938, "t_abs": "2026-12-20T12:26:38", "type": "notice", "text": "[4193ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 8, "t_mono": 348.563, "t_abs": "2026-12-20T12:26:39", "type": "notice", "text": "[4805ms] HOME_ZERO_SETTLE dM1=-2 dM2=0 after=421ms"}
+{"run": 8, "t_mono": 348.563, "t_abs": "2026-12-20T12:26:39", "type": "notice", "text": "[4805ms] HOME_X_MAX_SET"}
+{"run": 8, "t_mono": 349.094, "t_abs": "2026-12-20T12:26:39", "type": "notice", "text": "[5406ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 8, "t_mono": 349.203, "t_abs": "2026-12-20T12:26:39", "type": "notice", "text": "[5493ms] HOME_9A_SENT immediate trigger"}
+{"run": 8, "t_mono": 349.203, "t_abs": "2026-12-20T12:26:39", "type": "notice", "text": "[5493ms] HOME_Y_RUNNING"}
+{"run": 8, "t_mono": 349.719, "t_abs": "2026-12-20T12:26:40", "type": "notice", "text": "[5983ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:486 M2:934"}
+{"run": 8, "t_mono": 349.719, "t_abs": "2026-12-20T12:26:40", "type": "notice", "text": "[6043ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 8, "t_mono": 350.36, "t_abs": "2026-12-20T12:26:41", "type": "notice", "text": "[6655ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms"}
+{"run": 8, "t_mono": 352.36, "t_abs": "2026-12-20T12:26:43", "type": "notice", "text": "[8656ms] HOME_ZERO_REST dY=5 pulses dM1=-16 dM2=88 after=2000ms"}
+{"run": 8, "t_mono": 352.36, "t_abs": "2026-12-20T12:26:43", "type": "notice", "text": "[8656ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4613 seekX=1000 seekY=490"}
+{"run": 8, "t_mono": 352.36, "t_abs": "2026-12-20T12:26:43", "type": "notice", "text": "[8656ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 8, "t_mono": 352.469, "t_abs": "2026-12-20T12:26:43", "type": "notice", "text": "[8794ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 8, "t_mono": 352.578, "t_abs": "2026-12-20T12:26:43", "type": "notice", "text": "[8822ms] GRIP_HOME detect=240mA"}
+{"run": 8, "t_mono": 352.781, "t_abs": "2026-12-20T12:26:43", "type": "gs", "text": "GS t=9051 src=1 h=7 f=3 raw=5656 rpm=-19 ma=86 fr=7 seq=1"}
+{"run": 8, "t_mono": 352.891, "t_abs": "2026-12-20T12:26:43", "type": "gs", "text": "GS t=9161 src=1 h=7 f=3 raw=2024 rpm=-28 ma=163 fr=7 seq=2"}
+{"run": 8, "t_mono": 353.0, "t_abs": "2026-12-20T12:26:43", "type": "gs", "text": "GS t=9271 src=1 h=7 f=3 raw=-38 rpm=0 ma=286 fr=7 seq=3"}
+{"run": 8, "t_mono": 353.11, "t_abs": "2026-12-20T12:26:43", "type": "gs", "text": "GS t=9381 src=1 h=7 f=3 raw=-54 rpm=0 ma=286 fr=5 seq=4"}
+{"run": 8, "t_mono": 353.235, "t_abs": "2026-12-20T12:26:44", "type": "gs", "text": "GS t=9491 src=1 h=7 f=3 raw=-58 rpm=0 ma=284 fr=7 seq=5"}
+{"run": 8, "t_mono": 353.328, "t_abs": "2026-12-20T12:26:44", "type": "gs", "text": "GS t=9601 src=1 h=7 f=3 raw=4 rpm=0 ma=179 fr=7 seq=6"}
+{"run": 8, "t_mono": 353.438, "t_abs": "2026-12-20T12:26:44", "type": "gs", "text": "GS t=9711 src=1 h=7 f=3 raw=24 rpm=0 ma=127 fr=7 seq=7"}
+{"run": 8, "t_mono": 353.531, "t_abs": "2026-12-20T12:26:44", "type": "gs", "text": "GS t=9821 src=1 h=7 f=3 raw=44 rpm=0 ma=124 fr=7 seq=8"}
+{"run": 8, "t_mono": 353.531, "t_abs": "2026-12-20T12:26:44", "type": "notice", "text": "[9846ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 8, "t_mono": 353.531, "t_abs": "2026-12-20T12:26:44", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=9846 seq=9"}
+{"run": 8, "t_mono": 353.641, "t_abs": "2026-12-20T12:26:44", "type": "notice", "text": "[9928ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 8, "t_mono": 353.641, "t_abs": "2026-12-20T12:26:44", "type": "notice", "text": "[9928ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 8, "t_mono": 353.641, "t_abs": "2026-12-20T12:26:44", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 8, "t_mono": 354.063, "t_abs": "2026-12-20T12:26:44", "type": "xy", "text": "XY t=10316 x=11519 y=-1 rpm=0,0 fl=1,3 st=3 fr=4 seq=10"}
+{"run": 8, "t_mono": 354.172, "t_abs": "2026-12-20T12:26:44", "type": "xy", "text": "XY t=10416 x=11519 y=-1 rpm=0,0 fl=1,1 st=3 fr=32 seq=11"}
+{"run": 8, "t_mono": 354.266, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=10516 x=11519 y=-1 rpm=11,18 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 8, "t_mono": 354.375, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=10616 x=11316 y=45 rpm=11,18 fl=1,1 st=3 fr=9 seq=13"}
+{"run": 8, "t_mono": 354.469, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=10716 x=11316 y=45 rpm=11,18 fl=1,1 st=3 fr=4 seq=14"}
+{"run": 8, "t_mono": 354.469, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=10816 x=11316 y=45 rpm=18,18 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 8, "t_mono": 354.578, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=10916 x=11141 y=-130 rpm=18,40 fl=1,1 st=3 fr=17 seq=16"}
+{"run": 8, "t_mono": 354.672, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=11016 x=10800 y=210 rpm=18,40 fl=1,1 st=3 fr=8 seq=17"}
+{"run": 8, "t_mono": 354.781, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=11116 x=10800 y=210 rpm=18,40 fl=1,1 st=3 fr=36 seq=18"}
+{"run": 8, "t_mono": 354.891, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=11216 x=10800 y=210 rpm=0,12 fl=1,1 st=3 fr=18 seq=19"}
+{"run": 8, "t_mono": 354.985, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=11316 x=10803 y=213 rpm=0,12 fl=1,1 st=3 fr=1 seq=20"}
+{"run": 8, "t_mono": 355.11, "t_abs": "2026-12-20T12:26:45", "type": "xy", "text": "XY t=11416 x=10662 y=355 rpm=0,12 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 8, "t_mono": 355.203, "t_abs": "2026-12-20T12:26:46", "type": "xy", "text": "XY t=11516 x=10662 y=355 rpm=0,12 fl=3,3 st=3 fr=34 seq=22"}
+{"run": 8, "t_mono": 355.641, "t_abs": "2026-12-20T12:26:46", "type": "notice", "text": "[11936ms] INIT READY"}
+{"run": 8, "t_mono": 357.703, "t_abs": "2026-12-20T12:26:48", "type": "notice", "text": "status"}
+{"run": 8, "t_mono": 357.703, "t_abs": "2026-12-20T12:26:48", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 8, "t_mono": 357.703, "t_abs": "2026-12-20T12:26:48", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=124 GRIP_FLAGS=03"}
+{"run": 8, "t_mono": 357.703, "t_abs": "2026-12-20T12:26:48", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 8, "t_mono": 357.703, "t_abs": "2026-12-20T12:26:48", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 8, "t_mono": 357.703, "t_abs": "2026-12-20T12:26:48", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 377.828, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "status"}
+{"run": 8, "t_mono": 377.828, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 8, "t_mono": 377.828, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=124 GRIP_FLAGS=03"}
+{"run": 8, "t_mono": 377.828, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 8, "t_mono": 377.828, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 8, "t_mono": 377.828, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 377.875, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "grip goto 2600"}
+{"run": 8, "t_mono": 377.875, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "GRIP_GOTO refused: base/feedback not ready or motion busy"}
+{"run": 8, "t_mono": 377.875, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": "ERR grip not at target"}
+{"run": 8, "t_mono": 377.875, "t_abs": "2026-12-20T12:27:08", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 393.891, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "status"}
+{"run": 8, "t_mono": 393.891, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 8, "t_mono": 393.891, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=124 GRIP_FLAGS=03"}
+{"run": 8, "t_mono": 393.891, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 8, "t_mono": 393.891, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 8, "t_mono": 393.891, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 393.953, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "status"}
+{"run": 8, "t_mono": 393.953, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 8, "t_mono": 393.953, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=124 GRIP_FLAGS=03"}
+{"run": 8, "t_mono": 393.953, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 8, "t_mono": 393.953, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 8, "t_mono": 393.953, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 394.0, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "grip goto 300"}
+{"run": 8, "t_mono": 394.11, "t_abs": "2026-12-20T12:27:24", "type": "notice", "text": "[50410ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 8, "t_mono": 395.188, "t_abs": "2026-12-20T12:27:25", "type": "notice", "text": "GRIP_GOTO done net=299"}
+{"run": 8, "t_mono": 395.188, "t_abs": "2026-12-20T12:27:25", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 410.031, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "status"}
+{"run": 8, "t_mono": 410.031, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 8, "t_mono": 410.031, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=299 BASE_OK=1 HOLD=0 GRIP_mA=124 GRIP_FLAGS=03"}
+{"run": 8, "t_mono": 410.031, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1946 TOUCH=0 BAD_CRC=0"}
+{"run": 8, "t_mono": 410.031, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 8, "t_mono": 410.031, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": ">"}
+{"run": 8, "t_mono": 410.078, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "reboot"}
+{"run": 8, "t_mono": 410.078, "t_abs": "2026-12-20T12:27:40", "type": "notice", "text": "REBOOTING"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "[592ms] BOOT reset_cause=reset pin"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "[592ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "[592ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "GRIP base=0 min=0 max=2600 close_mA=800 hold_mA=800"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "[592ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "BOX color=1 shape=1 XY10=1500,50"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "BOX color=1 shape=2 XY10=1500,600"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "BOX color=1 shape=3 XY10=1500,1300"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "BOX color=2 shape=1 XY10=900,1950"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "BOX color=2 shape=2 XY10=240,1950"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "BOX color=2 shape=3 XY10=0,1950"}
+{"run": 9, "t_mono": 410.766, "t_abs": "2026-12-20T12:27:41", "type": "notice", "text": "[592ms] INIT WAIT auto_home=1 auto_omega=0"}
+{"run": 9, "t_mono": 411.828, "t_abs": "2026-12-20T12:27:42", "type": "notice", "text": "[1633ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 9, "t_mono": 412.766, "t_abs": "2026-12-20T12:27:43", "type": "notice", "text": "[2595ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 9, "t_mono": 412.766, "t_abs": "2026-12-20T12:27:43", "type": "notice", "text": "[2598ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 9, "t_mono": 412.766, "t_abs": "2026-12-20T12:27:43", "type": "notice", "text": "[2605ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 9, "t_mono": 413.781, "t_abs": "2026-12-20T12:27:44", "type": "notice", "text": "[3605ms] HOME_X_CONFIG M1- M2-"}
+{"run": 9, "t_mono": 413.781, "t_abs": "2026-12-20T12:27:44", "type": "notice", "text": "[3692ms] HOME_9A_SENT immediate trigger"}
+{"run": 9, "t_mono": 413.781, "t_abs": "2026-12-20T12:27:44", "type": "notice", "text": "[3692ms] HOME_X_RUNNING"}
+{"run": 9, "t_mono": 414.828, "t_abs": "2026-12-20T12:27:45", "type": "notice", "text": "[4693ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:488 M2:492"}
+{"run": 9, "t_mono": 414.828, "t_abs": "2026-12-20T12:27:45", "type": "notice", "text": "[4722ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 9, "t_mono": 415.672, "t_abs": "2026-12-20T12:27:46", "type": "notice", "text": "[5544ms] HOME_ZERO_SETTLE dM1=2 dM2=-2 after=601ms"}
+{"run": 9, "t_mono": 415.672, "t_abs": "2026-12-20T12:27:46", "type": "notice", "text": "[5544ms] HOME_X_MAX_SET"}
+{"run": 9, "t_mono": 416.297, "t_abs": "2026-12-20T12:27:47", "type": "notice", "text": "[6145ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 9, "t_mono": 416.406, "t_abs": "2026-12-20T12:27:47", "type": "notice", "text": "[6232ms] HOME_9A_SENT immediate trigger"}
+{"run": 9, "t_mono": 416.406, "t_abs": "2026-12-20T12:27:47", "type": "notice", "text": "[6232ms] HOME_Y_RUNNING"}
+{"run": 9, "t_mono": 416.813, "t_abs": "2026-12-20T12:27:47", "type": "notice", "text": "[6722ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:860 M2:930"}
+{"run": 9, "t_mono": 416.922, "t_abs": "2026-12-20T12:27:47", "type": "notice", "text": "[6812ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 9, "t_mono": 417.547, "t_abs": "2026-12-20T12:27:48", "type": "notice", "text": "[7454ms] HOME_ZERO_SETTLE dM1=0 dM2=-2 after=421ms"}
+{"run": 9, "t_mono": 419.641, "t_abs": "2026-12-20T12:27:50", "type": "notice", "text": "[9455ms] HOME_ZERO_REST dY=5 pulses dM1=-18 dM2=72 after=2000ms"}
+{"run": 9, "t_mono": 419.641, "t_abs": "2026-12-20T12:27:50", "type": "notice", "text": "[9455ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4862 seekX=1000 seekY=490"}
+{"run": 9, "t_mono": 419.641, "t_abs": "2026-12-20T12:27:50", "type": "notice", "text": "[9455ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 9, "t_mono": 419.75, "t_abs": "2026-12-20T12:27:50", "type": "notice", "text": "[9593ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 9, "t_mono": 419.75, "t_abs": "2026-12-20T12:27:50", "type": "notice", "text": "[9621ms] GRIP_HOME detect=240mA"}
+{"run": 9, "t_mono": 419.969, "t_abs": "2026-12-20T12:27:50", "type": "gs", "text": "GS t=9850 src=1 h=7 f=3 raw=5648 rpm=-19 ma=86 fr=7 seq=1"}
+{"run": 9, "t_mono": 420.078, "t_abs": "2026-12-20T12:27:50", "type": "gs", "text": "GS t=9960 src=1 h=7 f=3 raw=2010 rpm=-28 ma=164 fr=7 seq=2"}
+{"run": 9, "t_mono": 420.188, "t_abs": "2026-12-20T12:27:50", "type": "gs", "text": "GS t=10070 src=1 h=7 f=3 raw=-34 rpm=0 ma=287 fr=7 seq=3"}
+{"run": 9, "t_mono": 420.281, "t_abs": "2026-12-20T12:27:51", "type": "gs", "text": "GS t=10180 src=1 h=7 f=3 raw=-46 rpm=0 ma=285 fr=7 seq=4"}
+{"run": 9, "t_mono": 420.5, "t_abs": "2026-12-20T12:27:51", "type": "gs", "text": "GS t=10315 src=1 h=7 f=3 raw=-52 rpm=0 ma=286 fr=7 seq=5"}
+{"run": 9, "t_mono": 420.594, "t_abs": "2026-12-20T12:27:51", "type": "gs", "text": "GS t=10425 src=1 h=7 f=3 raw=18 rpm=0 ma=141 fr=7 seq=6"}
+{"run": 9, "t_mono": 420.703, "t_abs": "2026-12-20T12:27:51", "type": "gs", "text": "GS t=10535 src=1 h=7 f=3 raw=28 rpm=0 ma=124 fr=7 seq=7"}
+{"run": 9, "t_mono": 420.813, "t_abs": "2026-12-20T12:27:51", "type": "gs", "text": "GS t=10645 src=1 h=7 f=3 raw=0 rpm=0 ma=149 fr=7 seq=8"}
+{"run": 9, "t_mono": 420.813, "t_abs": "2026-12-20T12:27:51", "type": "notice", "text": "[10670ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 9, "t_mono": 420.813, "t_abs": "2026-12-20T12:27:51", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=10670 seq=9"}
+{"run": 9, "t_mono": 420.922, "t_abs": "2026-12-20T12:27:51", "type": "notice", "text": "[10752ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 9, "t_mono": 420.922, "t_abs": "2026-12-20T12:27:51", "type": "notice", "text": "[10752ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 9, "t_mono": 420.922, "t_abs": "2026-12-20T12:27:51", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 9, "t_mono": 421.235, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11115 x=11517 y=0 rpm=0,0 fl=1,3 st=3 fr=4 seq=10"}
+{"run": 9, "t_mono": 421.344, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11215 x=11517 y=0 rpm=0,0 fl=1,1 st=3 fr=32 seq=11"}
+{"run": 9, "t_mono": 421.438, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11315 x=11517 y=0 rpm=8,14 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 9, "t_mono": 421.547, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11415 x=11336 y=42 rpm=8,14 fl=1,1 st=3 fr=9 seq=13"}
+{"run": 9, "t_mono": 421.656, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11515 x=11336 y=42 rpm=8,14 fl=1,1 st=3 fr=4 seq=14"}
+{"run": 9, "t_mono": 421.75, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11615 x=11336 y=42 rpm=19,14 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 9, "t_mono": 421.86, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11715 x=11154 y=-140 rpm=19,41 fl=1,1 st=3 fr=17 seq=16"}
+{"run": 9, "t_mono": 421.953, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11815 x=10814 y=199 rpm=19,41 fl=1,1 st=3 fr=8 seq=17"}
+{"run": 9, "t_mono": 422.063, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=11915 x=10814 y=199 rpm=19,41 fl=1,1 st=3 fr=36 seq=18"}
+{"run": 9, "t_mono": 422.156, "t_abs": "2026-12-20T12:27:52", "type": "xy", "text": "XY t=12015 x=10814 y=199 rpm=0,13 fl=1,1 st=3 fr=18 seq=19"}
+{"run": 9, "t_mono": 422.266, "t_abs": "2026-12-20T12:27:53", "type": "xy", "text": "XY t=12115 x=10816 y=202 rpm=0,13 fl=1,1 st=3 fr=1 seq=20"}
+{"run": 9, "t_mono": 422.375, "t_abs": "2026-12-20T12:27:53", "type": "xy", "text": "XY t=12215 x=10663 y=355 rpm=0,13 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 9, "t_mono": 422.485, "t_abs": "2026-12-20T12:27:53", "type": "xy", "text": "XY t=12315 x=10663 y=355 rpm=0,13 fl=3,3 st=3 fr=34 seq=22"}
+{"run": 9, "t_mono": 422.906, "t_abs": "2026-12-20T12:27:53", "type": "notice", "text": "[12735ms] INIT READY"}
+{"run": 9, "t_mono": 424.953, "t_abs": "2026-12-20T12:27:55", "type": "notice", "text": "status"}
+{"run": 9, "t_mono": 424.953, "t_abs": "2026-12-20T12:27:55", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 9, "t_mono": 424.953, "t_abs": "2026-12-20T12:27:55", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=149 GRIP_FLAGS=03"}
+{"run": 9, "t_mono": 424.953, "t_abs": "2026-12-20T12:27:55", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 9, "t_mono": 424.953, "t_abs": "2026-12-20T12:27:55", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 9, "t_mono": 424.953, "t_abs": "2026-12-20T12:27:55", "type": "notice", "text": ">"}
+{"run": 9, "t_mono": 445.094, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "status"}
+{"run": 9, "t_mono": 445.094, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 9, "t_mono": 445.094, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=149 GRIP_FLAGS=03"}
+{"run": 9, "t_mono": 445.094, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 9, "t_mono": 445.094, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 9, "t_mono": 445.094, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": ">"}
+{"run": 9, "t_mono": 445.156, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "reboot"}
+{"run": 9, "t_mono": 445.156, "t_abs": "2026-12-20T12:28:15", "type": "notice", "text": "REBOOTING"}
+{"run": 10, "t_mono": 446.313, "t_abs": "2026-12-20T12:28:17", "type": "notice", "text": "[1082ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 10, "t_mono": 447.25, "t_abs": "2026-12-20T12:28:18", "type": "notice", "text": "[2045ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 10, "t_mono": 447.25, "t_abs": "2026-12-20T12:28:18", "type": "notice", "text": "[2048ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 10, "t_mono": 447.25, "t_abs": "2026-12-20T12:28:18", "type": "notice", "text": "[2056ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 10, "t_mono": 448.297, "t_abs": "2026-12-20T12:28:19", "type": "notice", "text": "[3046ms] HOME_X_CONFIG M1- M2-"}
+{"run": 10, "t_mono": 448.297, "t_abs": "2026-12-20T12:28:19", "type": "notice", "text": "[3133ms] HOME_9A_SENT immediate trigger"}
+{"run": 10, "t_mono": 448.297, "t_abs": "2026-12-20T12:28:19", "type": "notice", "text": "[3133ms] HOME_X_RUNNING"}
+{"run": 10, "t_mono": 449.328, "t_abs": "2026-12-20T12:28:20", "type": "notice", "text": "[4133ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:489 M2:489"}
+{"run": 10, "t_mono": 449.328, "t_abs": "2026-12-20T12:28:20", "type": "notice", "text": "[4163ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 10, "t_mono": 450.063, "t_abs": "2026-12-20T12:28:20", "type": "notice", "text": "[4805ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms"}
+{"run": 10, "t_mono": 450.063, "t_abs": "2026-12-20T12:28:20", "type": "notice", "text": "[4805ms] HOME_X_MAX_SET"}
+{"run": 10, "t_mono": 450.578, "t_abs": "2026-12-20T12:28:21", "type": "notice", "text": "[5406ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 10, "t_mono": 450.688, "t_abs": "2026-12-20T12:28:21", "type": "notice", "text": "[5493ms] HOME_9A_SENT immediate trigger"}
+{"run": 10, "t_mono": 450.688, "t_abs": "2026-12-20T12:28:21", "type": "notice", "text": "[5493ms] HOME_Y_RUNNING"}
+{"run": 10, "t_mono": 451.219, "t_abs": "2026-12-20T12:28:22", "type": "notice", "text": "[5983ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:855 M2:957"}
+{"run": 10, "t_mono": 451.219, "t_abs": "2026-12-20T12:28:22", "type": "notice", "text": "[6043ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 10, "t_mono": 451.844, "t_abs": "2026-12-20T12:28:22", "type": "notice", "text": "[6655ms] HOME_ZERO_SETTLE dM1=2 dM2=0 after=421ms"}
+{"run": 10, "t_mono": 453.828, "t_abs": "2026-12-20T12:28:24", "type": "notice", "text": "[8656ms] HOME_ZERO_REST dY=5 pulses dM1=-16 dM2=70 after=2000ms"}
+{"run": 10, "t_mono": 453.828, "t_abs": "2026-12-20T12:28:24", "type": "notice", "text": "[8656ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4613 seekX=1000 seekY=490"}
+{"run": 10, "t_mono": 453.828, "t_abs": "2026-12-20T12:28:24", "type": "notice", "text": "[8656ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 10, "t_mono": 454.047, "t_abs": "2026-12-20T12:28:24", "type": "notice", "text": "[8794ms] GRIP_HOME before_seek drive flags=0x01"}
+{"run": 10, "t_mono": 454.047, "t_abs": "2026-12-20T12:28:24", "type": "notice", "text": "[8822ms] GRIP_HOME detect=240mA"}
+{"run": 10, "t_mono": 454.266, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9051 src=1 h=7 f=1 raw=442 rpm=-11 ma=285 fr=7 seq=1"}
+{"run": 10, "t_mono": 454.36, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9161 src=1 h=7 f=1 raw=-60 rpm=0 ma=290 fr=7 seq=2"}
+{"run": 10, "t_mono": 454.485, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9271 src=1 h=7 f=1 raw=-72 rpm=0 ma=290 fr=7 seq=3"}
+{"run": 10, "t_mono": 454.594, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9381 src=1 h=7 f=1 raw=-82 rpm=0 ma=292 fr=7 seq=4"}
+{"run": 10, "t_mono": 454.688, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9491 src=1 h=7 f=1 raw=18 rpm=0 ma=136 fr=7 seq=5"}
+{"run": 10, "t_mono": 454.797, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9601 src=1 h=7 f=1 raw=28 rpm=0 ma=118 fr=7 seq=6"}
+{"run": 10, "t_mono": 454.891, "t_abs": "2026-12-20T12:28:25", "type": "gs", "text": "GS t=9711 src=1 h=7 f=1 raw=0 rpm=0 ma=137 fr=7 seq=7"}
+{"run": 10, "t_mono": 454.891, "t_abs": "2026-12-20T12:28:25", "type": "notice", "text": "[9736ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 10, "t_mono": 454.891, "t_abs": "2026-12-20T12:28:25", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=9736 seq=8"}
+{"run": 10, "t_mono": 455.0, "t_abs": "2026-12-20T12:28:25", "type": "notice", "text": "[9818ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 10, "t_mono": 455.0, "t_abs": "2026-12-20T12:28:25", "type": "notice", "text": "[9818ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 10, "t_mono": 455.11, "t_abs": "2026-12-20T12:28:25", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 10, "t_mono": 455.422, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10196 x=11516 y=-1 rpm=0,0 fl=3,3 st=3 fr=1 seq=9"}
+{"run": 10, "t_mono": 455.516, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10296 x=11511 y=4 rpm=0,0 fl=3,3 st=3 fr=8 seq=10"}
+{"run": 10, "t_mono": 455.625, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10396 x=11511 y=4 rpm=0,0 fl=1,1 st=3 fr=36 seq=11"}
+{"run": 10, "t_mono": 455.735, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10496 x=11511 y=4 rpm=20,26 fl=1,1 st=3 fr=18 seq=12"}
+{"run": 10, "t_mono": 455.844, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10596 x=11351 y=-156 rpm=20,26 fl=1,1 st=3 fr=1 seq=13"}
+{"run": 10, "t_mono": 455.938, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10696 x=11128 y=67 rpm=20,26 fl=1,1 st=3 fr=12 seq=14"}
+{"run": 10, "t_mono": 456.063, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10796 x=11128 y=67 rpm=4,26 fl=1,1 st=3 fr=34 seq=15"}
+{"run": 10, "t_mono": 456.063, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10896 x=11128 y=67 rpm=4,32 fl=1,1 st=3 fr=16 seq=16"}
+{"run": 10, "t_mono": 456.156, "t_abs": "2026-12-20T12:28:26", "type": "xy", "text": "XY t=10996 x=10718 y=293 rpm=4,32 fl=1,1 st=3 fr=9 seq=17"}
+{"run": 10, "t_mono": 456.266, "t_abs": "2026-12-20T12:28:27", "type": "xy", "text": "XY t=11096 x=10718 y=293 rpm=4,32 fl=3,1 st=3 fr=36 seq=18"}
+{"run": 10, "t_mono": 456.36, "t_abs": "2026-12-20T12:28:27", "type": "xy", "text": "XY t=11196 x=10718 y=293 rpm=0,32 fl=3,1 st=3 fr=2 seq=19"}
+{"run": 10, "t_mono": 456.485, "t_abs": "2026-12-20T12:28:27", "type": "xy", "text": "XY t=11296 x=10722 y=297 rpm=0,1 fl=3,1 st=3 fr=17 seq=20"}
+{"run": 10, "t_mono": 456.594, "t_abs": "2026-12-20T12:28:27", "type": "xy", "text": "XY t=11396 x=10663 y=356 rpm=0,1 fl=3,1 st=3 fr=12 seq=21"}
+{"run": 10, "t_mono": 456.688, "t_abs": "2026-12-20T12:28:27", "type": "xy", "text": "XY t=11496 x=10663 y=356 rpm=0,1 fl=3,3 st=3 fr=32 seq=22"}
+{"run": 10, "t_mono": 457.11, "t_abs": "2026-12-20T12:28:27", "type": "notice", "text": "[11936ms] INIT READY"}
+{"run": 10, "t_mono": 459.172, "t_abs": "2026-12-20T12:28:29", "type": "notice", "text": "status"}
+{"run": 10, "t_mono": 459.172, "t_abs": "2026-12-20T12:28:29", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 10, "t_mono": 459.172, "t_abs": "2026-12-20T12:28:29", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=137 GRIP_FLAGS=03"}
+{"run": 10, "t_mono": 459.172, "t_abs": "2026-12-20T12:28:29", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 10, "t_mono": 459.172, "t_abs": "2026-12-20T12:28:29", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 10, "t_mono": 459.172, "t_abs": "2026-12-20T12:28:29", "type": "notice", "text": ">"}
+{"run": 10, "t_mono": 479.235, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "status"}
+{"run": 10, "t_mono": 479.235, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 10, "t_mono": 479.235, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=137 GRIP_FLAGS=03"}
+{"run": 10, "t_mono": 479.235, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1022 TOUCH=0 BAD_CRC=0"}
+{"run": 10, "t_mono": 479.235, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 10, "t_mono": 479.235, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": ">"}
+{"run": 10, "t_mono": 479.281, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "grip goto 1000"}
+{"run": 10, "t_mono": 479.391, "t_abs": "2026-12-20T12:28:50", "type": "notice", "text": "[34197ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA"}
+{"run": 10, "t_mono": 480.531, "t_abs": "2026-12-20T12:28:51", "type": "notice", "text": "GRIP_GOTO done net=1004"}
+{"run": 10, "t_mono": 480.531, "t_abs": "2026-12-20T12:28:51", "type": "notice", "text": ">"}
+{"run": 10, "t_mono": 495.297, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "status"}
+{"run": 10, "t_mono": 495.297, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 10, "t_mono": 495.297, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=1004 BASE_OK=1 HOLD=0 GRIP_mA=137 GRIP_FLAGS=03"}
+{"run": 10, "t_mono": 495.297, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=1442 TOUCH=0 BAD_CRC=0"}
+{"run": 10, "t_mono": 495.297, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 10, "t_mono": 495.297, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": ">"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "[592ms] BOOT reset_cause=reset pin"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "[592ms] CFG auto_home=1 auto_omega=0 XY10=1620,2000 rpm=100"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "[592ms] Z_US start=1150 up_limit=1250 open=1450 edge=1350 max=2000 stage=1250/1520"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "GRIP base=0 min=0 max=2600 close_mA=800 hold_mA=800"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "[592ms] XY_CHECKSUM=crc8 M1bad=0 M2bad=0 GRIPbad=0"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "BOX color=1 shape=1 XY10=1500,50"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "BOX color=1 shape=2 XY10=1500,600"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "BOX color=1 shape=3 XY10=1500,1300"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "BOX color=2 shape=1 XY10=900,1950"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "BOX color=2 shape=2 XY10=240,1950"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "BOX color=2 shape=3 XY10=0,1950"}
+{"run": 11, "t_mono": 495.985, "t_abs": "2026-12-20T12:29:06", "type": "notice", "text": "[592ms] INIT WAIT auto_home=1 auto_omega=0"}
+{"run": 11, "t_mono": 497.063, "t_abs": "2026-12-20T12:29:07", "type": "notice", "text": "[1633ms] GRIP_BOOT stop clear limit=800mA"}
+{"run": 11, "t_mono": 498.0, "t_abs": "2026-12-20T12:29:08", "type": "notice", "text": "[2595ms] HOME_WAIT display X=162.0mm then Y=0"}
+{"run": 11, "t_mono": 498.0, "t_abs": "2026-12-20T12:29:08", "type": "notice", "text": "[2598ms] HOME_CURRENT 1100mA ack=M1:0x2 M2:0x2"}
+{"run": 11, "t_mono": 498.0, "t_abs": "2026-12-20T12:29:08", "type": "notice", "text": "[2605ms] HOME_REAR_ANGLE 10 (0.1deg) ack=M1:0x2 M2:0x2"}
+{"run": 11, "t_mono": 499.063, "t_abs": "2026-12-20T12:29:09", "type": "notice", "text": "[3605ms] HOME_X_CONFIG M1- M2-"}
+{"run": 11, "t_mono": 499.063, "t_abs": "2026-12-20T12:29:09", "type": "notice", "text": "[3692ms] HOME_9A_SENT immediate trigger"}
+{"run": 11, "t_mono": 499.063, "t_abs": "2026-12-20T12:29:09", "type": "notice", "text": "[3692ms] HOME_X_RUNNING"}
+{"run": 11, "t_mono": 500.141, "t_abs": "2026-12-20T12:29:10", "type": "notice", "text": "[4692ms] HOME_CONTACT X first=M2 why=homing-done seek_ms=1000 peak_mA=M1:489 M2:489"}
+{"run": 11, "t_mono": 500.141, "t_abs": "2026-12-20T12:29:10", "type": "notice", "text": "[4722ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 11, "t_mono": 500.969, "t_abs": "2026-12-20T12:29:11", "type": "notice", "text": "[5544ms] HOME_ZERO_SETTLE dM1=0 dM2=-4 after=601ms"}
+{"run": 11, "t_mono": 500.969, "t_abs": "2026-12-20T12:29:11", "type": "notice", "text": "[5544ms] HOME_X_MAX_SET"}
+{"run": 11, "t_mono": 501.5, "t_abs": "2026-12-20T12:29:12", "type": "notice", "text": "[6145ms] HOME_Y_CONFIG M1+ M2-"}
+{"run": 11, "t_mono": 501.61, "t_abs": "2026-12-20T12:29:12", "type": "notice", "text": "[6232ms] HOME_9A_SENT immediate trigger"}
+{"run": 11, "t_mono": 501.61, "t_abs": "2026-12-20T12:29:12", "type": "notice", "text": "[6232ms] HOME_Y_RUNNING"}
+{"run": 11, "t_mono": 502.156, "t_abs": "2026-12-20T12:29:12", "type": "notice", "text": "[6722ms] HOME_CONTACT Y first=M2 why=homing-done seek_ms=490 peak_mA=M1:857 M2:951"}
+{"run": 11, "t_mono": 502.156, "t_abs": "2026-12-20T12:29:12", "type": "notice", "text": "[6782ms] HOME_PEER_CLEAN no interrupt needed"}
+{"run": 11, "t_mono": 502.797, "t_abs": "2026-12-20T12:29:13", "type": "notice", "text": "[7394ms] HOME_ZERO_SETTLE dM1=0 dM2=0 after=421ms"}
+{"run": 11, "t_mono": 504.828, "t_abs": "2026-12-20T12:29:15", "type": "notice", "text": "[9395ms] HOME_ZERO_REST dY=5 pulses dM1=-12 dM2=96 after=2000ms"}
+{"run": 11, "t_mono": 504.828, "t_abs": "2026-12-20T12:29:15", "type": "notice", "text": "[9395ms] HOME_DONE display X=162.0mm Y=0.0mm total_ms=4802 seekX=1000 seekY=490"}
+{"run": 11, "t_mono": 504.828, "t_abs": "2026-12-20T12:29:15", "type": "notice", "text": "[9395ms] GRIP_HOME closing rpm=30 limit=350mA"}
+{"run": 11, "t_mono": 504.922, "t_abs": "2026-12-20T12:29:15", "type": "notice", "text": "[9533ms] GRIP_HOME before_seek drive flags=0x03"}
+{"run": 11, "t_mono": 504.922, "t_abs": "2026-12-20T12:29:15", "type": "notice", "text": "[9561ms] GRIP_HOME detect=240mA"}
+{"run": 11, "t_mono": 505.141, "t_abs": "2026-12-20T12:29:15", "type": "gs", "text": "GS t=9790 src=1 h=7 f=3 raw=20012 rpm=-19 ma=88 fr=7 seq=1"}
+{"run": 11, "t_mono": 505.344, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=9900 src=1 h=7 f=3 raw=16296 rpm=-31 ma=97 fr=7 seq=2"}
+{"run": 11, "t_mono": 505.453, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10010 src=1 h=7 f=3 raw=12564 rpm=-31 ma=101 fr=7 seq=3"}
+{"run": 11, "t_mono": 505.547, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10120 src=1 h=7 f=3 raw=8920 rpm=-30 ma=95 fr=7 seq=4"}
+{"run": 11, "t_mono": 505.672, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10230 src=1 h=7 f=3 raw=5290 rpm=-30 ma=103 fr=7 seq=5"}
+{"run": 11, "t_mono": 505.781, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10340 src=1 h=7 f=3 raw=1792 rpm=-25 ma=195 fr=7 seq=6"}
+{"run": 11, "t_mono": 505.891, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10450 src=1 h=7 f=3 raw=14 rpm=0 ma=288 fr=7 seq=7"}
+{"run": 11, "t_mono": 505.985, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10560 src=1 h=7 f=3 raw=2 rpm=0 ma=285 fr=7 seq=8"}
+{"run": 11, "t_mono": 506.094, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10670 src=1 h=7 f=3 raw=-4 rpm=0 ma=285 fr=7 seq=9"}
+{"run": 11, "t_mono": 506.203, "t_abs": "2026-12-20T12:29:16", "type": "gs", "text": "GS t=10780 src=1 h=7 f=3 raw=14 rpm=0 ma=153 fr=7 seq=10"}
+{"run": 11, "t_mono": 506.297, "t_abs": "2026-12-20T12:29:17", "type": "gs", "text": "GS t=10890 src=1 h=7 f=3 raw=24 rpm=0 ma=126 fr=7 seq=11"}
+{"run": 11, "t_mono": 506.422, "t_abs": "2026-12-20T12:29:17", "type": "gs", "text": "GS t=11000 src=1 h=7 f=3 raw=46 rpm=0 ma=131 fr=7 seq=12"}
+{"run": 11, "t_mono": 506.422, "t_abs": "2026-12-20T12:29:17", "type": "notice", "text": "[11025ms] GRIP_HOME seek=1 flags=0x3 why=found"}
+{"run": 11, "t_mono": 506.422, "t_abs": "2026-12-20T12:29:17", "type": "gs_end", "text": "GS! src=1 outcome=0 found=1 t=11025 seq=13"}
+{"run": 11, "t_mono": 506.531, "t_abs": "2026-12-20T12:29:17", "type": "notice", "text": "[11107ms] GRIP_HOME after_contact drive flags=0x03"}
+{"run": 11, "t_mono": 506.531, "t_abs": "2026-12-20T12:29:17", "type": "notice", "text": "[11107ms] GRIP_HOME stop_raw=0 opening=0 pulses"}
+{"run": 11, "t_mono": 506.531, "t_abs": "2026-12-20T12:29:17", "type": "notice", "text": "GRIP_BASE ready opening=0 min=0 max=2600"}
+{"run": 11, "t_mono": 507.172, "t_abs": "2026-12-20T12:29:17", "type": "xy", "text": "XY t=11755 x=11517 y=0 rpm=1,0 fl=3,3 st=3 fr=2 seq=14"}
+{"run": 11, "t_mono": 507.281, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=11855 x=11517 y=0 rpm=1,4 fl=3,3 st=3 fr=16 seq=15"}
+{"run": 11, "t_mono": 507.375, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=11955 x=11431 y=27 rpm=1,4 fl=3,3 st=3 fr=9 seq=16"}
+{"run": 11, "t_mono": 507.5, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12055 x=11431 y=27 rpm=1,4 fl=1,1 st=3 fr=36 seq=17"}
+{"run": 11, "t_mono": 507.594, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12155 x=11431 y=27 rpm=24,4 fl=1,1 st=3 fr=2 seq=18"}
+{"run": 11, "t_mono": 507.703, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12255 x=11228 y=-175 rpm=24,35 fl=1,1 st=3 fr=17 seq=19"}
+{"run": 11, "t_mono": 507.703, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12355 x=10915 y=138 rpm=24,35 fl=1,1 st=3 fr=12 seq=20"}
+{"run": 11, "t_mono": 507.813, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12455 x=10915 y=138 rpm=24,35 fl=1,1 st=3 fr=32 seq=21"}
+{"run": 11, "t_mono": 507.906, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12555 x=10915 y=138 rpm=0,20 fl=1,1 st=3 fr=18 seq=22"}
+{"run": 11, "t_mono": 508.016, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12655 x=10671 y=344 rpm=0,20 fl=1,1 st=3 fr=9 seq=23"}
+{"run": 11, "t_mono": 508.11, "t_abs": "2026-12-20T12:29:18", "type": "xy", "text": "XY t=12755 x=10671 y=344 rpm=0,20 fl=3,1 st=3 fr=4 seq=24"}
+{"run": 11, "t_mono": 508.235, "t_abs": "2026-12-20T12:29:19", "type": "xy", "text": "XY t=12855 x=10671 y=344 rpm=0,20 fl=3,3 st=3 fr=34 seq=25"}
+{"run": 11, "t_mono": 508.656, "t_abs": "2026-12-20T12:29:19", "type": "notice", "text": "[13255ms] INIT READY"}
+{"run": 11, "t_mono": 510.703, "t_abs": "2026-12-20T12:29:21", "type": "notice", "text": "status"}
+{"run": 11, "t_mono": 510.703, "t_abs": "2026-12-20T12:29:21", "type": "notice", "text": "INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin"}
+{"run": 11, "t_mono": 510.703, "t_abs": "2026-12-20T12:29:21", "type": "notice", "text": "XY10=1500,50 Z_US=1150 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=131 GRIP_FLAGS=03"}
+{"run": 11, "t_mono": 510.703, "t_abs": "2026-12-20T12:29:21", "type": "notice", "text": "M1=03/0 M2=03/0 (flags/rpm) UI_RX=434 TOUCH=0 BAD_CRC=0"}
+{"run": 11, "t_mono": 510.703, "t_abs": "2026-12-20T12:29:21", "type": "notice", "text": "OMEGA state=IDLE scan=check_platform placed=0 box1=0 box2=0 box3=0 box4=0 box5=0 box6=0 empty=0 retry=0 pick_retry=0 reason="}
+{"run": 11, "t_mono": 510.703, "t_abs": "2026-12-20T12:29:21", "type": "notice", "text": ">"}

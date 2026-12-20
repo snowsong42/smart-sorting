@@ -7,6 +7,8 @@ namespace C {                                   // 用户参数命名空间
 inline bool autoHomingOnBoot = true;            // 上电自动回零（false 等串口 home）
 inline bool autoOmegaAfterHome = false;         // 回零后自动跑一批（false 等串口 omega）
 constexpr bool hostFeedback = false;            // 上位机反馈总开关（false 比赛静默，true USB 调试）
+constexpr uint32_t diagXyPeriodMs=100;          // 调试版 XY 快照最短间隔（ms）
+constexpr uint32_t diagRetryMs=5;               // USB 拥塞时诊断重试间隔（ms）
 constexpr uint32_t baud=115200;                 // 电机/屏幕/夹爪串口波特率
 constexpr uint32_t bootHomingDelayMs=2000;      // 上电等驱动器初始化的延时（ms）
 constexpr uint16_t screenBrightnessNormal=45;   // 正常屏幕亮度

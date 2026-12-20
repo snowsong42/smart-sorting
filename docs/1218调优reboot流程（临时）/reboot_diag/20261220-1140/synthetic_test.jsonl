@@ -1,0 +1,44 @@
+{"t_mono": 0.0, "t_abs": "2026-12-20T12:00:00", "ev": "open", "data": "COM9"}
+{"t_mono": 0.1, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "status\r\n\r\nINIT=MANUAL STATE=2 FAULT=0 ... GRIP_mA=266\r\n"}
+{"t_mono": 0.5, "t_abs": "2026-12-20T12:00:00", "ev": "cmd", "data": "reboot"}
+{"t_mono": 0.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": ""}
+{"t_mono": 0.6, "t_abs": "2026-12-20T12:00:00", "ev": "detach", "data": ""}
+{"t_mono": 1.2, "t_abs": "2026-12-20T12:00:00", "ev": "open", "data": "COM9"}
+{"t_mono": 2.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "HOME_DONE display X=162.0mm Y=0.0mm total_ms=5000\r\n"}
+{"t_mono": 2.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1000 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=100\r\n"}
+{"t_mono": 2.625, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1125 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=101\r\n"}
+{"t_mono": 2.75, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1250 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=102\r\n"}
+{"t_mono": 2.875, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1375 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=103\r\n"}
+{"t_mono": 3.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1500 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=104\r\n"}
+{"t_mono": 3.125, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1625 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=105\r\n"}
+{"t_mono": 3.25, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1750 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=106\r\n"}
+{"t_mono": 3.375, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1875 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=107\r\n"}
+{"t_mono": 3.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2000 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=108\r\n"}
+{"t_mono": 3.625, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2125 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=109\r\n"}
+{"t_mono": 3.75, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2250 src=1 h=7 f=3 raw=-2 rpm=0 ma=268 fr=7 seq=110\r\n"}
+{"t_mono": 3.9, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME closing rpm=30 limit=350mA\r\nGRIP_HOME detect=240mA\r\n"}
+{"t_mono": 4.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME no progress ms=1185 n=11 min=266 avg=266 peak=268 raw=-2\r\nGRIP_HOME seek=0 flags=0x7 why=no_progress\r\nINIT grip retry=1 why=no_progress\r\n"}
+{"t_mono": 5.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME no progress ms=1185 n=11 min=266 avg=266 peak=268 raw=-4\r\nGRIP_HOME seek=0 flags=0x7 why=no_progress\r\nINIT grip retry=2 why=no_progress\r\n"}
+{"t_mono": 7.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME no progress ms=1185 n=11 min=265 avg=266 peak=269 raw=-2\r\nGRIP_HOME seek=0 flags=0x7 why=no_progress\r\nINIT failed=grip; inspect, then home\r\n"}
+{"t_mono": 7.5, "t_abs": "2026-12-20T12:00:00", "ev": "detach", "data": ""}
+{"t_mono": 9.0, "t_abs": "2026-12-20T12:00:00", "ev": "open", "data": "COM9"}
+{"t_mono": 10.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "HOME_DONE display X=162.0mm Y=0.0mm total_ms=5200\r\n"}
+{"t_mono": 10.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME closing rpm=30 limit=350mA\r\nGRIP_HOME detect=240mA\r\n"}
+{"t_mono": 11.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1000 src=1 h=7 f=3 raw=-300 rpm=25 ma=240 fr=7 seq=111\r\n"}
+{"t_mono": 11.125, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1125 src=1 h=7 f=3 raw=-200 rpm=18 ma=250 fr=7 seq=112\r\n"}
+{"t_mono": 11.25, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1250 src=1 h=7 f=3 raw=-100 rpm=8 ma=255 fr=7 seq=113\r\n"}
+{"t_mono": 11.375, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1375 src=1 h=7 f=3 raw=-4 rpm=0 ma=258 fr=7 seq=114\r\n"}
+{"t_mono": 11.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1500 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=115\r\n"}
+{"t_mono": 11.625, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1625 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=116\r\n"}
+{"t_mono": 11.75, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1750 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=117\r\n"}
+{"t_mono": 11.875, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=1875 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=118\r\n"}
+{"t_mono": 12.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2000 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=119\r\n"}
+{"t_mono": 12.125, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2125 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=120\r\n"}
+{"t_mono": 12.25, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2250 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=121\r\n"}
+{"t_mono": 12.375, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS t=2375 src=1 h=7 f=3 raw=-2 rpm=0 ma=260 fr=7 seq=122\r\n"}
+{"t_mono": 13.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME seek=1 flags=0x3 why=found\r\n"}
+{"t_mono": 13.0, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GS! src=1 outcome=0 found=1 t=900 seq=123\r\n"}
+{"t_mono": 13.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GRIP_HOME after_contact drive flags=0x03\r\nGRIP_HOME stop_raw=0 opening=0 pulses\r\n"}
+{"t_mono": 14.5, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "INIT READY\r\n"}
+{"t_mono": 14.6, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "XY t=12000 x=16190 y=0 rpm=0,0 fl=3,3 st=5 fr=63 seq=200\r\n"}
+{"t_mono": 14.7, "t_abs": "2026-12-20T12:00:00", "ev": "rx", "data": "GD drop=0\r\n"}

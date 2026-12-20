@@ -8,9 +8,36 @@ namespace {
 class BoundedCdc : public Print {
  public:
   void setOutput(Print* value) {output=value;}
+  bool ready() {
+    if(!output) return false;
+    if(offset<length) {
+      const int room=output->availableForWrite();
+      if(room<=0) return false;
+      offset+=output->write(tail+offset,min(size_t(room),length-offset));
+      if(offset<length) return false;
+      offset=length=0;
+    }
+    return output->availableForWrite()>0;
+  }
+  bool tryLine(const char* line,size_t len) {
+    const size_t prefix=atLineStart?0:2;
+    if(!output || offset<length || !len || len+prefix>sizeof(tail) ||
+       output->availableForWrite()<int(len+prefix)) return false;
+    // 控制台提示符或普通日志残行之后，诊断记录另起一行。
+    if(prefix) {tail[0]='\r';tail[1]='\n';}
+    memcpy(tail+prefix,line,len);
+    const size_t sent=output->write(tail,len+prefix);
+    if(!sent) return false;
+    // 短写时接管余下字节，其他输出必须先续完这行。
+    length=len+prefix;
+    offset=sent;
+    atLineStart=true;
+    return true;
+  }
   size_t write(uint8_t c) override {return write(&c,1);}
   size_t write(const uint8_t *data,size_t len) override {
     if(!output) return len;
+    if(offset<length && !ready()) return 0;
     const uint32_t start=micros();
     size_t sent=0;
     while(sent<len) {
@@ -24,12 +51,15 @@ class BoundedCdc : public Print {
       const size_t written=output->write(data+sent,count);
       if(!written) break;
       sent+=written;
+      atLineStart=data[sent-1]=='\n';
     }
     return sent;
   }
  private:
   Print* output=nullptr;
-  bool congested=false;
+  uint8_t tail[diagnosticLineSize];
+  size_t offset=0,length=0;
+  bool congested=false,atLineStart=true;
 };
 
 // 回放缓存：比赛版特化为空（零存储零代码），调试版保留 32×96 文本+时间戳。
@@ -78,6 +108,18 @@ Print& motionLogOutput() {
 void setLoggerOutput(Print* output) {
   if constexpr(C::hostFeedback)
     static_cast<BoundedCdc&>(motionLogOutput()).setOutput(output);
+}
+
+bool diagnosticOutputReady() {
+  if constexpr(C::hostFeedback)
+    return static_cast<BoundedCdc&>(motionLogOutput()).ready();
+  return false;
+}
+
+bool tryDiagnosticLine(const char* line,size_t length) {
+  if constexpr(C::hostFeedback)
+    return static_cast<BoundedCdc&>(motionLogOutput()).tryLine(line,length);
+  return false;
 }
 
 void noticeImpl(const char* text) {ring.add(text);}

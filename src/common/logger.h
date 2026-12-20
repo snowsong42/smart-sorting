@@ -11,6 +11,11 @@ void noticeImpl(const char* text);
 void noticefImpl(const char* format,...);
 void printNoticeLogImpl();
 
+// 诊断整行提交。返回 false 时调用方保留记录，下一轮再试。
+constexpr size_t diagnosticLineSize=128;
+bool diagnosticOutputReady();
+bool tryDiagnosticLine(const char* line,size_t length);
+
 // 比赛版空输出：print/println 为模板空方法（按名隐藏基类重载），
 // 编译器可整体消除调用与数字格式化；write 不向任何端口写字节。
 struct NullPrint : Print {

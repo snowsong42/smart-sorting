@@ -13,11 +13,25 @@ void gripSample(uint8_t source,uint8_t homeFlags,uint8_t flags,
 // 寻挡结束（含成功路径）：outcome 见 Homing::SeekOutcome。
 void gripSeekEnd(uint8_t source,uint8_t outcome,uint8_t found);
 
-// XY 运动快照（主循环从 RAM 现值取，不新增驱动器查询）。
+// 位 0..2 为 M1 的位置、速度、状态更新，位 3..5 为 M2。只读已收到的回包。
+struct XyCadence {
+  uint32_t lastMs=0,previous[6]={};
+  bool sampled=false;
+  uint8_t take(uint32_t now,uint32_t started,uint32_t period,const uint32_t (&times)[6]) {
+    if(sampled && now-lastMs<period) return 0;
+    uint8_t mask=0;
+    for(unsigned i=0;i<6;++i) {
+      if(times[i]!=previous[i] && now-times[i]<=now-started) mask|=uint8_t(1U<<i);
+      previous[i]=times[i];
+    }
+    if(mask) {lastMs=now;sampled=true;}
+    return mask;
+  }
+};
 void xySample(int32_t x,int32_t y,int16_t rpm1,int16_t rpm2,
-              uint8_t flags1,uint8_t flags2,uint8_t state);
+              uint8_t flags1,uint8_t flags2,uint8_t state,uint8_t freshBits);
 
-// 主循环分批发送：每次有限行数，避免长文本阻塞。
+// 主循环和同步等待共用，单次发送预算有限。
 void service();
 
 }

@@ -6,6 +6,7 @@
 #include "app/pick.h"
 #include "app/real_ui.h"
 #include "app/zaxis.h"
+#include "common/diag.h"
 #include "common/logger.h"
 #include "common/math_utils.h"
 #include "drivers/camera.h"
@@ -13,6 +14,23 @@
 #include "drivers/servo.h"
 #include "drivers/usb.h"
 #include "drivers/zdt.h"
+
+void serviceDiagnostics() {
+  if constexpr(C::hostFeedback) {
+    static Diag::XyCadence cadence;
+    const auto& m=gantryMotion();
+    if(m.running || m.stopping) {
+      const auto& a=Zdt::axes()[0];
+      const auto& b=Zdt::axes()[1];
+      const uint32_t times[]={a.positionMs,a.speedMs,a.statusMs,b.positionMs,b.speedMs,b.statusMs};
+      const uint8_t freshBits=cadence.take(millis(),m.startedMs,C::diagXyPeriodMs,times);
+      if(freshBits)
+        Diag::xySample(xSteps(),ySteps(),a.speedNowRpm,b.speedNowRpm,
+                       a.lastFlags,b.lastFlags,uint8_t(gantryStatus()),freshBits);
+    }
+    Diag::service();
+  }
+}
 
 void serviceWhileWaiting(uint32_t ms) {
   const uint32_t start=millis();
@@ -25,6 +43,7 @@ void serviceWhileWaiting(uint32_t ms) {
     serviceGripperMotion();
     for(Axis& a:Zdt::axes()) Zdt::serviceAxis(a);
     serviceQueries();
+    if constexpr(C::hostFeedback) serviceDiagnostics();
     delay(1);
   }
 }
@@ -40,7 +59,9 @@ void gripWait(uint32_t ms) {
       for(Axis& axis:Zdt::axes()) Zdt::serviceAxis(axis);
       serviceQueries();serviceMotion();
     }
-    Zdt::serviceGripperRx();delay(1);
+    Zdt::serviceGripperRx();
+    if constexpr(C::hostFeedback) serviceDiagnostics();
+    delay(1);
   }
 }
 
@@ -52,6 +73,7 @@ void serviceAll() {
   serviceQueries();
   serviceMotion();
   serviceUi();
+  if constexpr(C::hostFeedback) serviceDiagnostics();
 }
 
 bool waitForGantry(uint32_t limitMs) {
@@ -77,7 +99,9 @@ bool waitGripperReady() {
     Display::service();Usb::service();
     if(gripActionAborted()) return false;
     if(millis()-started>1800) {notice("GRIP_READY timeout");return false;}
-    Zdt::serviceGripperRx();delay(1);
+    Zdt::serviceGripperRx();
+    if constexpr(C::hostFeedback) serviceDiagnostics();
+    delay(1);
   }
   return !Runtime::aborted();
 }

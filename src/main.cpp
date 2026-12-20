@@ -8,7 +8,6 @@
 #include "app/real_ui.h"
 #include "app/vision.h"
 #include "app/zaxis.h"
-#include "common/diag.h"
 #include "common/logger.h"
 #include "drivers/camera.h"
 #include "drivers/display.h"
@@ -754,18 +753,7 @@ void loop() {
        millis()-lastWatchMs>=watchInterval()) {
       lastWatchMs=millis();printStatus();
     }
-  }
-  if constexpr(C::hostFeedback) {   // 高密度诊断：XY 运动快照 + 分批发送
-    static uint32_t lastXySnapMs=0;
-    if((gantryMotion().running || gantryMotion().stopping) &&
-       millis()-lastXySnapMs>=100) {
-      lastXySnapMs=millis();
-      Diag::xySample(xSteps(),ySteps(),
-                     Zdt::axes()[0].speedNowRpm,Zdt::axes()[1].speedNowRpm,
-                     Zdt::axes()[0].lastFlags,Zdt::axes()[1].lastFlags,
-                     uint8_t(gantryStatus()));
-    }
-    Diag::service();
+    serviceDiagnostics();
   }
   static uint32_t nextSyncMs=2000;
   if(int32_t(millis()-nextSyncMs)>=0) {

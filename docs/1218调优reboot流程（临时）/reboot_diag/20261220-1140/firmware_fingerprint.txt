@@ -1,0 +1,15 @@
+# 源码指纹（工作区，含未提交诊断修复）2026-12-20 11:40
+git HEAD: 9ad470d（工作区含未提交 diff，见 workspace_state.txt）
+
+d28faff6a6c24613  config.h
+1f7840c9842ca7d8  common/diag.h
+13996f67777e9d68  common/diag.cpp
+60520b3153613786  common/logger.h
+81e096412cb515b5  common/logger.cpp
+1edd24b33c81d4a6  app/grip_seek.h
+861a0220eaf40ebd  app/homing.cpp
+7a76985f9e44b63f  app/gripper.cpp
+e84ed203991a51e3  app/pick.cpp
+e6f9255c16c579d1  logic/startup.cpp
+9679b76bb445a9d2  logic/console.cpp
+e94ef85d78f5e281  main.cpp

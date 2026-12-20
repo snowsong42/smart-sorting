@@ -44,6 +44,12 @@ void pump() {   // 排空注入的输入（行完成后 service 会提前返回�
   while(Serial.available()) Usb::service();
 }
 
+size_t occurrences(const std::string& token) {
+  size_t n=0,pos=0;
+  while((pos=Serial.tx.find(token,pos))!=std::string::npos) {++n;pos+=token.size();}
+  return n;
+}
+
 int main() {
   Usb::setLineHandler(usbCommand);
   Usb::begin();   // 调试版在此把 motionLog 接到 TestSerial
@@ -60,6 +66,10 @@ int main() {
     // 显式走一遍 Impl 层，确认底层缓存也不写任何字节
     noticeImpl("contest probe");
     noticefImpl("contest probe %d",1);
+    Diag::gripSample(1,7,3,-2,0,268,7);
+    Diag::gripSeekEnd(1,2,1);
+    Diag::xySample(1500,50,10,-10,3,3,2,63);
+    Diag::service();
     assert(Serial.tx.empty());
   }
 
@@ -67,8 +77,7 @@ int main() {
   if constexpr(C::hostFeedback) {
     assert(!Serial.tx.empty());
     assert(Serial.tx.find("> ")!=std::string::npos);      // 提示符
-    assert(Serial.tx.find("st\x7f \b")  // 退格回显（\b \b 由三字节构成）
-           ==std::string::npos || true);                  // 回显存在性由 TX>0 保证
+    assert(Serial.tx.find("sto\b \bop\r\n")!=std::string::npos);
     // notice 时间戳格式
     noticeImpl("debug probe");
     noticefImpl("debug probe %d",7);
@@ -93,16 +102,84 @@ int main() {
 
   // ---- 调试版：Diag 行可解析 + 环形覆盖丢弃计数 ----
   if constexpr(C::hostFeedback) {
+    Diag::XyCadence cadence;
+    uint32_t timestamps[6]={};
+    assert(!cadence.take(0,0,100,timestamps));
+    timestamps[0]=1;
+    assert(!cadence.take(3,2,100,timestamps));
+    timestamps[0]=4;
+    assert(cadence.take(4,2,100,timestamps)==1);
+    timestamps[4]=80;
+    assert(!cadence.take(103,2,100,timestamps));
+    assert(cadence.take(104,2,100,timestamps)==16);
+    assert(!cadence.take(204,2,100,timestamps));
+
+    Serial.tx.clear();
     Diag::gripSample(1,0x07,0x03,-2,0,268,7);
     Diag::gripSeekEnd(1,2,1);
-    Diag::xySample(1500,50,10,-10,3,3,2);
+    Diag::xySample(1500,50,10,-10,3,3,2,63);
     Diag::service();
     assert(Serial.tx.find("GS t=")!=std::string::npos);
     assert(Serial.tx.find("GS! src=1 outcome=2 found=1")!=std::string::npos);
     assert(Serial.tx.find("XY t=")!=std::string::npos);
-    for(int i=0;i<33;++i) Diag::gripSample(1,0x07,0x03,i,0,268,7);   // 覆盖 32 槽
+    assert(Serial.tx.find(" seq=1\r\nGS! ")!=std::string::npos);
+    assert(Serial.tx.find(" seq=2\r\nXY ")!=std::string::npos);
+    assert(Serial.tx.find(" fr=63 seq=3\r\n")!=std::string::npos);
+
+    // 两个队列同时装满，分批排空，不应产生丢弃。
+    Serial.tx.clear();
+    for(int i=0;i<32;++i) {
+      Diag::gripSample(1,7,3,i,0,268,7);
+      Diag::xySample(i,50,10,-10,3,3,2,1);
+    }
     Diag::service();
-    assert(Serial.tx.find("GD drop=1")!=std::string::npos);
+    assert(occurrences("\r\n")==4);
+    for(int i=0;i<15;++i) Diag::service();
+    assert(occurrences("GS t=")==32 && occurrences("XY t=")==32);
+    assert(!occurrences("GD drop="));
+
+    Serial.tx.clear();
+    Serial.writable=0;
+    for(int i=0;i<33;++i) {Diag::gripSample(1,7,3,i,0,268,7);Diag::service();}
+    Serial.writable=4;
+    Diag::service();
+    assert(Serial.tx.empty());
+    Serial.writable=127;
+    Serial.maxWrite=0;
+    delay(C::diagRetryMs);
+    Diag::service();
+    assert(Serial.tx.empty());
+    Serial.maxWrite=127;
+    Diag::service();
+    assert(Serial.tx.empty());
+    delay(C::diagRetryMs);
+    for(int i=0;i<9;++i) Diag::service();
+    assert(occurrences("GD drop=1\r\n")==1 && occurrences("GS t=")==32);
+    assert(!occurrences(" raw=0 ") && occurrences(" raw=32 ")==1);
+    assert(!occurrences(" seq=68\r\n") && occurrences(" seq=100\r\n")==1);
+
+    // 剩余空间不足时不写半行，实际短写时先续完尾部。
+    Serial.tx.clear();
+    Serial.writable=8;
+    Diag::gripSeekEnd(2,3,0);
+    Diag::service();
+    assert(Serial.tx.empty());
+    Serial.writable=127;
+    Serial.maxWrite=5;
+    delay(C::diagRetryMs);
+    const uint32_t recordedMs=tick-C::diagRetryMs;
+    Diag::service();
+    assert(Serial.tx=="GS! s");
+    Serial.maxWrite=127;
+    Diag::service();
+    assert(Serial.tx=="GS! src=2 outcome=3 found=0 t="+std::to_string(recordedMs)+" seq=101\r\n");
+    Serial.tx.clear();
+    motionLog().print("> ");
+    Diag::xySample(1,2,3,4,5,6,7,8);
+    Diag::service();
+    assert(Serial.tx.find("> \r\nXY t=")==0);
+    assert(occurrences(" seq=102\r\n")==1);
+
     // 拥塞：可写空间长期为零。BoundedCdc 2ms 超时丢弃，不挂死、不阻塞 STOP。
     Serial.writable=0;
     const uint32_t callsBefore=microsCalls;
