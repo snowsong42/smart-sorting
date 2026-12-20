@@ -119,12 +119,13 @@ constexpr uint32_t gripHomeTimeoutMs=60000;     // 回到基准的等待超时�
 
 // ===== Z 轴动作 =====
 // Z 脉宽单位为 μs，越小位置越高。
-constexpr int16_t servoStartUs=1150;             // 最高位/待机/抬起目标（µs）
-constexpr int16_t servoUpLimitUs=1250;          // “已抬起、允许 XY”的上限（µs）
+constexpr int16_t servoStartUs=1580;             // 最高位/待机/抬起目标（µs，P2 行程下移）
+constexpr int16_t servoUpLimitUs=1680;          // “已抬起、允许 XY”的上限（µs，=最高点+100）
 constexpr int16_t zProbeStepUs=20;              // 下探每步脉宽（µs）
 constexpr uint32_t zProbeDwellMs=60;            // 下探每步停留（ms）
-constexpr int16_t zProbeMaxUs=2000;             // 托盘下探最低位（µs）
-constexpr int16_t zEdgeProbeMaxUs=2000;         // 托盘贴边下探最低位（µs）
+constexpr int16_t zProbeMaxUs=2100;             // 托盘下探最低位（µs）
+constexpr int16_t zEdgeProbeMaxUs=2100;         // 托盘贴边下探最低位（µs）
+constexpr int16_t homingZUs=1680;               // 回零过程 Z 目标（µs，=最高点+100，比待机深 100）
 constexpr int16_t zProbeBackoffUs=10;           // 接触后回退（µs）
 constexpr int16_t servoRaiseStepUs=10;          // 抬起斜坡每步（µs）
 constexpr uint32_t servoRaiseDwellMs=12;        // 抬起每步间隔（ms）
@@ -136,8 +137,8 @@ constexpr uint32_t zLiftTimeoutMs=2400;         // 抬起超时（ms）
 constexpr uint8_t touchIgnoreMask=0x00;         // 屏蔽的触底位（0 = 不屏蔽）
 
 // ===== 抓取与投放 =====
-constexpr int16_t zPreOpenUs=1450;              // 托盘预张开高度（µs）
-constexpr int16_t zEdgePreOpenUs=1350;          // 托盘贴边预张开高度（µs）
+constexpr int16_t zPreOpenUs=1765;              // 托盘预张开高度（µs）
+constexpr int16_t zEdgePreOpenUs=1700;          // 托盘贴边预张开高度（µs）
 constexpr float zEdgeMarginMm=10.0f;            // 贴边判定距离（mm）
 constexpr int16_t pickPreOpenUs(float xMm,float yMm) { // 按位置选预张开高度
   return xMm<=zEdgeMarginMm || yMm<=zEdgeMarginMm ? zEdgePreOpenUs : zPreOpenUs; // 贴边提前
@@ -150,8 +151,8 @@ constexpr uint32_t pickDropMs=500;              // 放下张爪后的等待（ms
 constexpr int16_t stageXTenths=1500;            // 复检台 X（0.1 mm，150 mm）
 constexpr int16_t stageYTenths=1950;            // 复检台 Y（0.1 mm，195 mm）
 constexpr int16_t stageViewXTenths=600;         // 退让视野位 X（0.1 mm，60 mm）
-constexpr int16_t stageReleaseUs=1250;          // 放件高度（µs）
-constexpr int16_t stagePickMaxUs=1520;          // 复检台抓取下探上限（µs）
+constexpr int16_t stageReleaseUs=1640;          // 放件高度（µs，等比映射 1250+100×0.612）
+constexpr int16_t stagePickMaxUs=1805;          // 复检台抓取下探上限（µs，等比映射）
 constexpr uint16_t stageRetractChunk=2400;      // 复检台退让时合爪分块（脉冲）
 constexpr uint32_t inspectionSettleMs=2000;     // 识别后等多久再抓（ms）
 constexpr uint32_t inspectionSearchBudgetMs=6000; // 复检不稳持续重扫的预算（ms）
@@ -164,7 +165,7 @@ constexpr uint8_t omegaPushBox=5;               // 推入的盒号
 constexpr int16_t box5PushStartXTenths=1000;    // 推入起点 X（0.1 mm，100 mm）
 constexpr int16_t box5PushYTenths=1950;         // 推入线 Y（0.1 mm，195 mm）
 constexpr int16_t box5PushEndXTenths=1600;      // 推入终点 X（0.1 mm，160 mm）
-constexpr int16_t box5PushUs=1700;              // 推入高度（µs，仅该路径）
+constexpr int16_t box5PushUs=1915;              // 推入高度（µs，仅该路径，等比映射）
 constexpr uint16_t box5PushSpeedRpm=40;         // 推入速度（RPM）
 
 // ===== 储物盒坐标 =====

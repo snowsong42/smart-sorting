@@ -114,6 +114,7 @@ static bool beginHoming() {
   homingState.startedMs=millis();
   gantryInvalidateZeros();
   gantrySetStatus(Moving);refreshUi();
+  ServoDriver::writeAndRead(C::homingZUs);   // 回零过程 Z 下移到最高点+100，防机构干涉寻边
   {
     const int32_t mm10=C::defaultXMaxTenths;
     noticef("HOME_WAIT display X=%ld.%ldmm then Y=0",long(mm10/10),long(mm10%10));
