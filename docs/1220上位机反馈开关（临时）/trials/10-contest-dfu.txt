@@ -1,5 +1,0 @@
-=== session 2026-12-20 11:38:04 port=COM9 ===
->>> dfu
---- device detached ---
-=== session 2026-12-20 11:40:34 port=COM9 ===
->>> status
