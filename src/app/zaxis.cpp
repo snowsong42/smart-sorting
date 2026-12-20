@@ -42,16 +42,12 @@ bool lowerForInspectionDrop() {
   if(zInterrupted() || !stationary() || !gripHolding() ||
      ServoDriver::pulseUs()>C::servoUpLimitUs || ServoDriver::contactPin()>=0) return false;
   int16_t us=ServoDriver::pulseUs();
+  // 放料必须实际到 stageReleaseUs；下降途中探针触发也不提前结束。
   while(us<C::stageReleaseUs) {
     us=min<int16_t>(us+C::zProbeStepUs,C::stageReleaseUs);
     ServoDriver::writeUs(us);
     serviceWhileWaiting(C::zProbeDwellMs);
     if(zInterrupted() || !stationary()) return false;
-    if(ServoDriver::contactPin()>=0) {
-      serviceWhileWaiting(15);
-      if(zInterrupted() || !stationary()) return false;
-      if(ServoDriver::contactPin()>=0) break;
-    }
   }
   noticef("STAGE LOWER us=%d contact=%u",int(us),unsigned(ServoDriver::contactMask()));
   return true;

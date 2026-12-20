@@ -148,10 +148,10 @@ constexpr uint32_t zPreOpenSettleMs=150;        // 张开后的稳定（ms）
 constexpr uint32_t pickDropMs=500;              // 放下张爪后的等待（ms）
 
 // ===== 复检台 =====
-constexpr int16_t stageXTenths=1500;            // 复检台 X（0.1 mm，150 mm）
+constexpr int16_t stageXTenths=1450;            // 复检台 X（0.1 mm，145 mm）
 constexpr int16_t stageYTenths=1950;            // 复检台 Y（0.1 mm，195 mm）
 constexpr int16_t stageViewXTenths=600;         // 退让视野位 X（0.1 mm，60 mm）
-constexpr int16_t stageReleaseUs=1640;          // 放件高度（µs，等比映射 1250+100×0.612）
+constexpr int16_t stageReleaseUs=1800;          // 放件高度（µs，2026-12-20 用户改为 1800）
 constexpr int16_t stagePickMaxUs=1880;          // 复检台抓取下探上限（µs，2026-12-20 用户改为 1880）
 constexpr uint16_t stageRetractChunk=2400;      // 复检台退让时合爪分块（脉冲）
 constexpr uint32_t inspectionSettleMs=2000;     // 识别后等多久再抓（ms）

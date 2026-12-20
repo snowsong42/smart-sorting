@@ -187,10 +187,10 @@ def run(process,scenario,shape):
         assert phase==6 and count==0 and grabs==1 and failure=="operator_stop",status
     elif scenario in ("stale","excess"):
         assert phase==6 and failure=="release_unconfirmed",status
-        assert (count,grabs,drops,homes,x,y)==(0,1,1,0,1500,1950),status
+        assert (count,grabs,drops,homes,x,y)==(0,1,1,0,1450,1950),status
     elif scenario=="release":
         assert phase==6 and failure=="release_unconfirmed",status
-        assert (count,grabs,drops,homes,x,y)==(0,1,0,1,1500,1950),status
+        assert (count,grabs,drops,homes,x,y)==(0,1,0,1,1450,1950),status
     else:
         expected_boxes=[2] if scenario in ("offline","unstable") else (
             BATCH_BOXES if scenario=="batch" else [3+shape])
