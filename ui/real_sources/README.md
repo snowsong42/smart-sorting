@@ -8,4 +8,4 @@
 | 圆柱 | BR84，[Circular cylinder rh](https://commons.wikimedia.org/wiki/File:Circular_cylinder_rh.svg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | 五棱柱 | KSFT，[Blue pentagonal prism](https://commons.wikimedia.org/wiki/File:Blue_pentagonal_prism.svg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-圆柱对应 `Icon/0142.png` 至 `0148.png`，五棱柱对应 `0149.png` 至 `0155.png`。分发时请附带这份署名和许可说明。
+说明：长方体、圆柱、五棱柱使用上面的 SVG 源；球、圆锥、三棱柱、三棱锥、六棱锥、六棱柱由 `../make_ui.py` 用多边形程序化绘制（无外部素材，无授权约束）。名称图标 `Icon/0013.png`–`0067.png`（值 0–54），简图图标 `Icon/0068.png`–`0122.png`（值 0–54）。分发 3 个 SVG 派生的图标时请附带这份署名和许可说明。

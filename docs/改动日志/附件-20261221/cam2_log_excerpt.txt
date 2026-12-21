@@ -1,0 +1,56 @@
+# Cam2 app log excerpts (from terminal reads before the user powered off)
+# Raw /maixapp/tmp/last_run.log could not be re-read: Cam2 became unreachable at power-off.
+# Process: /maixapp/apps/cam2_r3/main.py auto_start, version 3.1.3, started 12:35:10.
+# Full raw file remains on Cam2 storage until the app starts again (startup rewrites it).
+
+# Earlier (before the two Omega runs), inspection sequence on the current session:
+camera request scan=58
+V4 Q58 EMPTY items=[] ms=590
+camera D scan=58 id=0 result=2
+camera request scan=59
+V4 Q59 UNSTABLE items=[] ms=1015
+camera D scan=59 id=0 result=2
+camera request scan=60
+V4 Q60 UNSTABLE items=[] ms=1010
+camera D scan=60 id=0 result=2
+camera request scan=61
+V4 Q61 UNSTABLE items=[] ms=1030
+camera D scan=61 id=0 result=2
+camera request scan=62
+V4 Q62 UNSTABLE items=[] ms=1025
+camera D scan=62 id=0 result=2
+camera request scan=63
+V4 Q63 UNSTABLE items=[] ms=1014
+camera D scan=63 id=0 result=2
+camera request scan=64
+V4 Q64 UNSTABLE items=[] ms=1027
+camera D scan=64 id=0 result=2
+camera request scan=65
+V4 Q65 UNSTABLE items=[] ms=1014
+camera D scan=65 id=0 result=2
+
+# Omega run 1 (placement crooked):
+camera request scan=66
+V4 Q66 UNSTABLE items=[] ms=1007
+camera D scan=66 id=0 result=2
+camera request scan=67
+V4 Q67 UNSTABLE items=[] ms=1041
+camera D scan=67 id=0 result=2
+camera request scan=68
+V4 Q68 UNSTABLE items=[] ms=1020
+camera D scan=68 id=0 result=2
+camera request scan=69
+V4 Q69 UNSTABLE items=[] ms=1012
+camera D scan=69 id=0 result=2
+camera request scan=70
+V4 Q70 TARGET items=[{'u10': 5633, 'v10': 1200, 'shape': 3, 'color': 1, 'quality': 80}] ms=911
+# No "camera D scan=70" yet: STM32 paused on inspection_platform_occupied; Q70 handshake left waiting.
+
+# Omega run 2 (placement fixed; no reboot; this new request canceled old Q70 first):
+camera D scan=70 id=0 result=2
+camera request scan=71
+V4 Q71 TARGET items=[{'u10': 3133, 'v10': 2917, 'shape': 3, 'color': 1, 'quality': 92}] ms=654
+camera D scan=71 id=1 result=0
+camera request scan=72
+V4 Q72 EMPTY items=[] ms=660
+camera D scan=72 id=0 result=2

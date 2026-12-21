@@ -15,8 +15,8 @@ bool selectTarget(uint8_t index,const CameraLink::Target* items,uint16_t valid,
       if(index==0) {
         if(!t.group || t.quality<kMinQuality) continue;
         if(pass==0 && ignoredValid && Vision::nearPixel(t,ignoredX10,ignoredY10)) continue;
-      } else if(expected!=1 || reason!=0 || t.shape==0 ||
-                (t.color!=1 && t.color!=2) || t.quality<70) continue;
+      } else if(expected!=1 || reason!=0 || t.shape<1 || t.shape>9 ||
+                t.color<1 || t.color>6 || t.quality<70) continue;
       if(best.id==0 || t.quality>best.quality) best=t;
     }
     if(best.id!=0) break;

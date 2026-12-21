@@ -19,18 +19,23 @@ int main(int argc,char **argv){
   overshootPick=scenario=="reopen";
   if(scenario=="overshoot" || staleRelease || stopRecheck) overshoot=68;
   if(scenario=="excess") overshoot=101;
+  // groupFor 边界：形状 1..9 × 颜色 1..6 = 1..54，非法返回 0。
+  assert(CameraLink::groupFor(4,3)==21 && CameraLink::groupFor(9,6)==54);
+  assert(CameraLink::groupFor(0,1)==0 && CameraLink::groupFor(1,0)==0 && CameraLink::groupFor(10,6)==0);
   for(int i=0;i<12;i++){
     const int row=i<3?i:2;
-    Competition::previewRoute(i%6+1);
+    const int type=7+(i*4)%48;  // 7..54，与盒号 1..6 永不相同，验证 UI 显示类型而非盒号
+    Competition::previewRoute(i%6+1,type);
     assert(Competition::realCell(row*4)==i+1);
-    assert(Competition::realCell(row*4+1)==i%6+1 && Competition::realCell(row*4+2)==i%6+1);
+    assert(Competition::realCell(row*4+1)==type && Competition::realCell(row*4+2)==type);
     assert(!Competition::realCell(row*4+3));
     Competition::recordPlacement();
     for(int j=0;j<=row;j++){
       int item=i-row+j;
+      int itemType=7+(item*4)%48;
       assert(Competition::realCell(j*4)==item+1);
-      assert(Competition::realCell(j*4+1)==item%6+1);
-      assert(Competition::realCell(j*4+2)==item%6+1);
+      assert(Competition::realCell(j*4+1)==itemType);
+      assert(Competition::realCell(j*4+2)==itemType);
       assert(Competition::realCell(j*4+3)==item+1);
     }
   }

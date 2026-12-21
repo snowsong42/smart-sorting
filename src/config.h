@@ -123,8 +123,8 @@ constexpr int16_t servoStartUs=1580;             // 最高位/待机/抬起目�
 constexpr int16_t servoUpLimitUs=1680;          // “已抬起、允许 XY”的上限（µs，=最高点+100）
 constexpr int16_t zProbeStepUs=20;              // 下探每步脉宽（µs）
 constexpr uint32_t zProbeDwellMs=60;            // 下探每步停留（ms）
-constexpr int16_t zProbeMaxUs=2100;             // 托盘下探最低位（µs，2026-12-20 提高 50）
-constexpr int16_t zEdgeProbeMaxUs=2050;         // 托盘贴边下探最低位（µs，2026-12-20 提高 50）
+constexpr int16_t zProbeMaxUs=2050;             // 托盘下探最低位（µs，2026-12-20 提高 50）
+constexpr int16_t zEdgeProbeMaxUs=2000;         // 托盘贴边下探最低位（µs，2026-12-20 提高 50）
 constexpr int16_t homingZUs=1680;               // 回零过程 Z 目标（µs，=最高点+100，比待机深 100）
 constexpr int16_t zProbeBackoffUs=10;           // 接触后回退（µs）
 constexpr int16_t servoRaiseStepUs=10;          // 抬起斜坡每步（µs）
@@ -158,9 +158,8 @@ constexpr uint32_t inspectionSettleMs=2000;     // 识别后等多久再抓（ms
 constexpr uint32_t inspectionSearchBudgetMs=6000; // 复检不稳持续重扫的预算（ms）
 
 // ===== 5 号盒推入 =====
-// 只有 5 号盒（蓝圆柱）在二次识别后推入：高位到起点，降到推入高度，
-// 沿 Y=195（与复检台相同的路径）向 +X 推到终点。
-// omegaRoutes[4] 的坐标只用于颜色/形状→盒号映射。
+// 二次识别分到 5 号盒的物块走推入路径（不再限定蓝圆柱：哪种类型动态分到 5 号盒就推哪种）。
+// 高位到起点，降到推入高度，沿 Y=195（与复检台相同的路径）向 +X 推到终点。
 constexpr uint8_t omegaPushBox=5;               // 推入的盒号
 constexpr int16_t box5PushStartXTenths=1000;    // 推入起点 X（0.1 mm，100 mm）
 constexpr int16_t box5PushYTenths=1950;         // 推入线 Y（0.1 mm，195 mm）
@@ -169,8 +168,10 @@ constexpr int16_t box5PushUs=1800;              // 推入高度（µs，仅该�
 constexpr uint16_t box5PushSpeedRpm=40;         // 推入速度（RPM）
 
 // ===== 储物盒坐标 =====
-struct OmegaRoute {uint8_t color,shape;int16_t xTenths,yTenths;}; // 一个盒位：颜色/形状/中心
-// 盒号 = 下标 + 1；颜色 1 红 2 蓝，形状 1 长方体 2 圆柱 3 五棱柱，XY 单位 0.1 mm。
+struct OmegaRoute {uint8_t color,shape;int16_t xTenths,yTenths;}; // 一个盒位：中心坐标（color/shape 见下）
+// 盒号 = 下标 + 1，XY 单位 0.1 mm。
+// 分盒不再按固定物体→固定盒：按本批首次识别到的颜色+形状顺序动态分配盒号（见 main.cpp）。
+// color/shape 字段仅保留旧版固定映射的兼容数据，不参与当前分盒。
 constexpr OmegaRoute omegaRoutes[]={
   {1,1,1500,  50}, // 1 红·长方体 (150.0, 5.0)
   {1,2,1500, 850}, // 2 红·圆柱 (150.0, 85.0)

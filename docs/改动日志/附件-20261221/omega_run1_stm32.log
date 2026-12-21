@@ -1,0 +1,273 @@
+status
+INIT=READY STATE=2 FAULT=0 HOME_STAGE=0 STEP=5 MOVING=0 CAL=1 RESET=reset pin
+XY10=1500,50 Z_US=1580 GRIP_NET=0 BASE_OK=1 HOLD=0 GRIP_mA=336 GRIP_FLAGS=03
+M1=03/0 M2=03/0 (flags/rpm) UI_RX=50013 TOUCH=0 BAD_CRC=0
+OMEGA state=DONE scan=tray placed=3 box1=1 box2=1 box3=1 box4=0 box5=0 box6=0 empty=3 retry=0 pick_retry=0 reason=
+> 
+=== OMEGA START (host) ===
+omega
+OMEGA START placed=0
+> [1758888ms] OMEGA REQUEST stage=tray cam=1 seq=19
+OMEGA TARGET seq=19 pixel=2635,2065 xy=37.9,80.2 inside=1 quality=69
+PICK moving; waiting for the gantry
+XY t=1759547 x=10667 y=356 rpm=0,0 fl=3,3 st=3 fr=1 seq=2415
+XY t=1759647 x=10664 y=359 rpm=0,0 fl=3,3 st=3 fr=8 seq=2416
+XY t=1759747 x=10664 y=359 rpm=0,0 fl=1,1 st=3 fr=36 seq=2417
+XY t=1759847 x=10664 y=359 rpm=18,23 fl=1,1 st=3 fr=18 seq=2418
+XY t=1759947 x=10534 y=229 rpm=18,23 fl=1,1 st=3 fr=1 seq=2419
+XY t=1760047 x=10338 y=425 rpm=18,23 fl=1,1 st=3 fr=12 seq=2420
+XY t=1760147 x=10338 y=425 rpm=19,23 fl=1,1 st=3 fr=34 seq=2421
+XY t=1760247 x=10338 y=425 rpm=19,52 fl=1,1 st=3 fr=16 seq=2422
+XY t=1760347 x=9663 y=707 rpm=19,52 fl=1,1 st=3 fr=9 seq=2423
+XY t=1760447 x=9663 y=707 rpm=19,52 fl=1,1 st=3 fr=36 seq=2424
+XY t=1760547 x=9663 y=707 rpm=20,52 fl=1,1 st=3 fr=2 seq=2425
+XY t=1760647 x=9472 y=516 rpm=20,81 fl=1,1 st=3 fr=17 seq=2426
+XY t=1760747 x=8717 y=1271 rpm=20,81 fl=1,1 st=3 fr=12 seq=2427
+XY t=1760847 x=8717 y=1271 rpm=20,81 fl=1,1 st=3 fr=32 seq=2428
+XY t=1760947 x=8717 y=1271 rpm=20,100 fl=1,1 st=3 fr=18 seq=2429
+XY t=1761047 x=7574 y=2028 rpm=20,100 fl=1,1 st=3 fr=9 seq=2430
+XY t=1761147 x=7574 y=2028 rpm=20,100 fl=1,1 st=3 fr=4 seq=2431
+XY t=1761247 x=7574 y=2028 rpm=20,100 fl=1,1 st=3 fr=34 seq=2432
+XY t=1761347 x=7383 y=1837 rpm=20,100 fl=1,1 st=3 fr=17 seq=2433
+XY t=1761447 x=6422 y=2798 rpm=20,100 fl=1,1 st=3 fr=8 seq=2434
+XY t=1761547 x=6422 y=2798 rpm=20,100 fl=1,1 st=3 fr=36 seq=2435
+XY t=1761647 x=6422 y=2798 rpm=20,99 fl=1,1 st=3 fr=18 seq=2436
+XY t=1761747 x=6230 y=2605 rpm=20,99 fl=1,1 st=3 fr=1 seq=2437
+XY t=1761847 x=5270 y=3565 rpm=20,99 fl=1,1 st=3 fr=12 seq=2438
+XY t=1761947 x=5270 y=3565 rpm=20,99 fl=1,1 st=3 fr=34 seq=2439
+XY t=1762047 x=5270 y=3565 rpm=20,100 fl=1,1 st=3 fr=16 seq=2440
+XY t=1762147 x=4132 y=4329 rpm=20,100 fl=1,1 st=3 fr=9 seq=2441
+XY t=1762247 x=4132 y=4329 rpm=20,100 fl=3,1 st=3 fr=36 seq=2442
+XY t=1762347 x=4132 y=4329 rpm=0,100 fl=3,1 st=3 fr=2 seq=2443
+XY t=1762447 x=4098 y=4296 rpm=0,76 fl=3,1 st=3 fr=17 seq=2444
+XY t=1762547 x=3347 y=5047 rpm=0,76 fl=3,1 st=3 fr=12 seq=2445
+XY t=1762647 x=3347 y=5047 rpm=0,76 fl=3,1 st=3 fr=32 seq=2446
+XY t=1762747 x=3347 y=5047 rpm=0,46 fl=3,1 st=3 fr=18 seq=2447
+XY t=1762847 x=2879 y=5517 rpm=0,46 fl=3,1 st=3 fr=9 seq=2448
+XY t=1762947 x=2879 y=5517 rpm=0,46 fl=3,1 st=3 fr=4 seq=2449
+XY t=1763047 x=2879 y=5517 rpm=0,46 fl=3,1 st=3 fr=34 seq=2450
+XY t=1763147 x=2880 y=5518 rpm=0,16 fl=3,1 st=3 fr=17 seq=2451
+XY t=1763247 x=2694 y=5704 rpm=0,16 fl=3,1 st=3 fr=8 seq=2452
+XY t=1763347 x=2694 y=5704 rpm=0,16 fl=3,1 st=3 fr=36 seq=2453
+XY t=1763447 x=2694 y=5704 rpm=0,0 fl=3,1 st=3 fr=18 seq=2454
+XY t=1763547 x=2694 y=5704 rpm=0,0 fl=3,1 st=3 fr=1 seq=2455
+XY t=1763647 x=2693 y=5705 rpm=0,0 fl=3,1 st=3 fr=12 seq=2456
+[1764047ms] PICK_AT_TARGET XY=379,802 (0.1 mm)
+[1764047ms] Z_DESCEND from=1580us step=20 dwell=60ms
+[1764407ms] Z_PREOPEN_HOLD us=1700
+[1765430ms] GRIP_PREOPEN target=3600 net=3600 steps=1 ok=1
+[1765580ms] Z_PREOPEN_DONE us=1700 ok=1 net=3600
+[1766660ms] Z_BOTTOM us=2050 steps=24 no contact; clamping anyway
+[1766780ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA
+[1766880ms] GRIP_SQUEEZE limit=800mA hold=800mA dir=close pos=73640 flags=0x3 step=2000 rpm=110
+[1769135ms] GRIP_STEP n=3 travel=62 ms=900 pos=38376 err=-23937 flags=0x1 tries=1 accepted=1 ack=0x2 ma=...
+[1771853ms] GRIP_STEP n=6 travel=10 ms=900 pos=37986 err=-2030 flags=0x1 tries=1 accepted=1 ack=0x2 ma=343
+[1772759ms] GRIP_STEP n=7 travel=4 ms=900 pos=37982 err=-2047 flags=0x1 tries=1 accepted=1 ack=0x2 ma=341
+[1773665ms] GRIP_STEP n=8 travel=4 ms=900 pos=37978 err=-2043 flags=0x1 tries=1 accepted=1 ack=0x2 ma=338
+[1773665ms] GRIP_NET_CALC cmd=-600 obs=1858 follow=-100 -> -500
+[1773665ms] GRIP_RESULT steps=8 cmd=4205 obs=1747 follow=-100 peak=452 red=720 net=-600 verdict=clamped
+[1773665ms] GRIP_CLAMPED why=travel limit peak=452mA now=338mA pulses=1747 net=0 flags=0x1 hold=800mA
+[1773666ms] Z_LIFT begin try=1 from=2050 holding=1
+[1774380ms] Z_LIFT done us=1580
+PICK x=37.9 y=80.2 z=1 grip=1 z_us=1580
+ carrying to the re-identify stage 135.0,195.0
+XY t=1774448 x=2695 y=5703 rpm=-1,0 fl=3,3 st=3 fr=2 seq=2457
+XY t=1774548 x=2695 y=5703 rpm=-1,6 fl=3,3 st=3 fr=16 seq=2458
+XY t=1774648 x=2685 y=5769 rpm=-1,6 fl=3,3 st=3 fr=9 seq=2459
+XY t=1774748 x=2685 y=5769 rpm=-1,6 fl=1,1 st=3 fr=36 seq=2460
+XY t=1774848 x=2685 y=5769 rpm=-31,6 fl=1,1 st=3 fr=2 seq=2461
+XY t=1774948 x=2960 y=6045 rpm=-31,7 fl=1,1 st=3 fr=17 seq=2462
+XY t=1775048 x=2882 y=6123 rpm=-31,7 fl=1,1 st=3 fr=12 seq=2463
+XY t=1775148 x=2882 y=6123 rpm=-31,7 fl=1,1 st=3 fr=32 seq=2464
+XY t=1775248 x=2882 y=6123 rpm=-60,7 fl=1,1 st=3 fr=18 seq=2465
+XY t=1775348 x=3363 y=6758 rpm=-60,7 fl=1,1 st=3 fr=9 seq=2466
+XY t=1775448 x=3363 y=6758 rpm=-60,7 fl=1,1 st=3 fr=4 seq=2467
+XY t=1775548 x=3363 y=6758 rpm=-88,7 fl=1,1 st=3 fr=34 seq=2468
+XY t=1775648 x=4194 y=7588 rpm=-88,7 fl=1,1 st=3 fr=17 seq=2469
+XY t=1775748 x=4117 y=7665 rpm=-88,7 fl=1,1 st=3 fr=8 seq=2470
+XY t=1775848 x=4117 y=7665 rpm=-88,7 fl=1,1 st=3 fr=36 seq=2471
+XY t=1775948 x=4117 y=7665 rpm=-99,7 fl=1,1 st=3 fr=18 seq=2472
+XY t=1776048 x=5076 y=8624 rpm=-99,7 fl=1,1 st=3 fr=1 seq=2473
+XY t=1776148 x=5000 y=8700 rpm=-99,7 fl=1,1 st=3 fr=12 seq=2474
+XY t=1776248 x=5000 y=8700 rpm=-99,7 fl=1,1 st=3 fr=34 seq=2475
+XY t=1776348 x=5000 y=8700 rpm=-99,8 fl=1,1 st=3 fr=16 seq=2476
+XY t=1776448 x=5882 y=9735 rpm=-99,8 fl=1,1 st=3 fr=9 seq=2477
+XY t=1776548 x=5882 y=9735 rpm=-99,8 fl=1,1 st=3 fr=36 seq=2478
+XY t=1776648 x=5882 y=9735 rpm=-99,8 fl=1,1 st=3 fr=2 seq=2479
+XY t=1776748 x=6842 y=10696 rpm=-99,7 fl=1,1 st=3 fr=17 seq=2480
+XY t=1776848 x=6765 y=10773 rpm=-99,7 fl=1,1 st=3 fr=12 seq=2481
+XY t=1776948 x=6765 y=10773 rpm=-99,7 fl=1,1 st=3 fr=32 seq=2482
+XY t=1777048 x=6765 y=10773 rpm=-100,7 fl=1,1 st=3 fr=18 seq=2483
+XY t=1777148 x=7647 y=11807 rpm=-100,7 fl=1,1 st=3 fr=9 seq=2484
+XY t=1777248 x=7647 y=11807 rpm=-100,7 fl=1,1 st=3 fr=4 seq=2485
+XY t=1777348 x=7647 y=11807 rpm=-94,7 fl=1,1 st=3 fr=34 seq=2486
+XY t=1777448 x=8554 y=12715 rpm=-94,6 fl=1,1 st=3 fr=17 seq=2487
+XY t=1777548 x=8499 y=12770 rpm=-94,6 fl=1,1 st=3 fr=8 seq=2488
+XY t=1777648 x=8499 y=12770 rpm=-94,6 fl=1,3 st=3 fr=36 seq=2489
+XY t=1777748 x=8499 y=12770 rpm=-65,0 fl=1,3 st=3 fr=18 seq=2490
+XY t=1777848 x=9147 y=13418 rpm=-65,0 fl=1,3 st=3 fr=1 seq=2491
+XY t=1777948 x=9147 y=13418 rpm=-65,0 fl=1,3 st=3 fr=12 seq=2492
+XY t=1778048 x=9147 y=13418 rpm=-35,0 fl=1,3 st=3 fr=34 seq=2493
+XY t=1778148 x=9147 y=13418 rpm=-35,0 fl=1,3 st=3 fr=16 seq=2494
+XY t=1778248 x=9515 y=13785 rpm=-35,0 fl=1,3 st=3 fr=9 seq=2495
+XY t=1778348 x=9515 y=13785 rpm=-35,0 fl=1,3 st=3 fr=36 seq=2496
+XY t=1778448 x=9515 y=13785 rpm=-6,0 fl=1,3 st=3 fr=2 seq=2497
+XY t=1778548 x=9603 y=13873 rpm=-6,0 fl=1,3 st=3 fr=17 seq=2498
+XY t=1778648 x=9604 y=13872 rpm=-6,0 fl=3,3 st=3 fr=12 seq=2499
+XY t=1778748 x=9604 y=13872 rpm=-6,0 fl=3,3 st=3 fr=32 seq=2500
+[1779669ms] STAGE LOWER us=1750 contact=0
+[1779809ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA
+GRIP_GOTO done net=3602
+[1781423ms] PICK_DROP_OPEN target=3600 actual=3602 verified=1
+[1781924ms] Z_LIFT begin try=1 from=1750 holding=0
+[1782278ms] Z_LIFT done us=1580
+[1782278ms] STAGE CLEAR X10=600 Y10=1950 Z=1580
+XY t=1782326 x=9600 y=13867 rpm=0,0 fl=3,1 st=3 fr=32 seq=2501
+XY t=1782426 x=9600 y=13867 rpm=3,0 fl=3,1 st=3 fr=2 seq=2502
+XY t=1782526 x=9558 y=13825 rpm=3,9 fl=3,1 st=3 fr=17 seq=2503
+XY t=1782626 x=9484 y=13899 rpm=3,9 fl=1,1 st=3 fr=12 seq=2504
+XY t=1782726 x=9484 y=13899 rpm=3,9 fl=1,1 st=3 fr=32 seq=2505
+XY t=1782826 x=9484 y=13899 rpm=35,39 fl=1,1 st=3 fr=18 seq=2506
+XY t=1782926 x=8818 y=13945 rpm=35,39 fl=1,1 st=3 fr=9 seq=2507
+XY t=1783026 x=8818 y=13945 rpm=35,39 fl=1,1 st=3 fr=4 seq=2508
+XY t=1783126 x=8818 y=13945 rpm=63,39 fl=1,1 st=3 fr=34 seq=2509
+XY t=1783226 x=8233 y=13360 rpm=63,67 fl=1,1 st=3 fr=17 seq=2510
+XY t=1783326 x=7604 y=13989 rpm=63,67 fl=1,1 st=3 fr=8 seq=2511
+XY t=1783426 x=7604 y=13989 rpm=63,67 fl=1,1 st=3 fr=36 seq=2512
+XY t=1783526 x=7604 y=13989 rpm=87,84 fl=1,1 st=3 fr=18 seq=2513
+XY t=1783626 x=6806 y=13191 rpm=87,84 fl=1,1 st=3 fr=1 seq=2514
+XY t=1783726 x=6016 y=13981 rpm=87,84 fl=1,1 st=3 fr=12 seq=2515
+XY t=1783826 x=6016 y=13981 rpm=58,84 fl=1,1 st=3 fr=34 seq=2516
+XY t=1783926 x=6016 y=13981 rpm=58,54 fl=1,1 st=3 fr=16 seq=2517
+XY t=1784026 x=4888 y=13936 rpm=58,54 fl=1,1 st=3 fr=9 seq=2518
+XY t=1784126 x=4888 y=13936 rpm=58,54 fl=1,1 st=3 fr=36 seq=2519
+XY t=1784226 x=4888 y=13936 rpm=28,54 fl=1,1 st=3 fr=2 seq=2520
+XY t=1784326 x=4585 y=13633 rpm=28,24 fl=1,1 st=3 fr=17 seq=2521
+XY t=1784426 x=4328 y=13890 rpm=28,24 fl=1,1 st=3 fr=12 seq=2522
+XY t=1784526 x=4328 y=13890 rpm=28,24 fl=1,3 st=3 fr=32 seq=2523
+XY t=1784626 x=4328 y=13890 rpm=0,0 fl=1,3 st=3 fr=18 seq=2524
+XY t=1784726 x=4260 y=13867 rpm=0,0 fl=1,3 st=3 fr=9 seq=2525
+PICK opened_at_drop=1 keep_open=1 home=1 xy=59.9,195.0 net=3602
+[1784790ms] STAGE KEEP_OPEN net=3597
+[1784911ms] OMEGA REQUEST stage=inspection cam=2 seq=66
+[1786125ms] OMEGA RETRY stage=inspection scene=3 n=1 (keep looking)
+[1786366ms] OMEGA REQUEST stage=inspection cam=2 seq=67
+[1787707ms] OMEGA RETRY stage=inspection scene=3 n=2 (keep looking)
+[1787948ms] OMEGA REQUEST stage=inspection cam=2 seq=68
+[1789294ms] OMEGA RETRY stage=inspection scene=3 n=3 (keep looking)
+[1789535ms] OMEGA REQUEST stage=inspection cam=2 seq=69
+[1790884ms] OMEGA WARN inspection still scene=3 after 6000ms
+[1790884ms] OMEGA FALLBACK shape=3 color=1 (from cam1)
+[1790884ms] OMEGA BOX_ASSIGN shape=3 color=1 box=1
+[1790884ms] OMEGA INSPECT seq=69 shape=3 color=1 quality=0 box=1
+[1790884ms] OMEGA SETTLE 2000ms before going back to the stage
+PICK moving; waiting for the gantry
+XY t=1792955 x=4268 y=13869 rpm=0,0 fl=3,3 st=3 fr=1 seq=2526
+XY t=1793055 x=4277 y=13860 rpm=0,0 fl=3,3 st=3 fr=8 seq=2527
+XY t=1793155 x=4277 y=13860 rpm=0,0 fl=1,1 st=3 fr=36 seq=2528
+XY t=1793255 x=4277 y=13860 rpm=-21,-26 fl=1,1 st=3 fr=18 seq=2529
+XY t=1793355 x=4456 y=14038 rpm=-21,-26 fl=1,1 st=3 fr=1 seq=2530
+XY t=1793455 x=4684 y=13810 rpm=-21,-26 fl=1,1 st=3 fr=12 seq=2531
+XY t=1793555 x=4684 y=13810 rpm=-50,-26 fl=1,1 st=3 fr=34 seq=2532
+XY t=1793655 x=4684 y=13810 rpm=-50,-56 fl=1,1 st=3 fr=16 seq=2533
+XY t=1793755 x=5658 y=13766 rpm=-50,-56 fl=1,1 st=3 fr=9 seq=2534
+XY t=1793855 x=5658 y=13766 rpm=-50,-56 fl=1,1 st=3 fr=36 seq=2535
+XY t=1793955 x=5658 y=13766 rpm=-78,-56 fl=1,1 st=3 fr=2 seq=2536
+XY t=1794055 x=6391 y=14499 rpm=-78,-83 fl=1,1 st=3 fr=17 seq=2537
+XY t=1794155 x=7158 y=13732 rpm=-78,-83 fl=1,1 st=3 fr=12 seq=2538
+XY t=1794255 x=7158 y=13732 rpm=-78,-83 fl=1,1 st=3 fr=32 seq=2539
+XY t=1794355 x=7158 y=13732 rpm=-71,-66 fl=1,1 st=3 fr=18 seq=2540
+XY t=1794455 x=8544 y=13777 rpm=-71,-66 fl=1,1 st=3 fr=9 seq=2541
+XY t=1794555 x=8544 y=13777 rpm=-71,-66 fl=1,1 st=3 fr=4 seq=2542
+XY t=1794655 x=8544 y=13777 rpm=-42,-66 fl=1,1 st=3 fr=34 seq=2543
+XY t=1794755 x=8975 y=14209 rpm=-42,-36 fl=1,1 st=3 fr=17 seq=2544
+XY t=1794855 x=9360 y=13824 rpm=-42,-36 fl=1,1 st=3 fr=8 seq=2545
+XY t=1794955 x=9360 y=13824 rpm=-42,-36 fl=1,1 st=3 fr=36 seq=2546
+XY t=1795055 x=9360 y=13824 rpm=-12,-7 fl=1,1 st=3 fr=18 seq=2547
+XY t=1795155 x=9506 y=13970 rpm=-12,-7 fl=1,1 st=3 fr=1 seq=2548
+XY t=1795255 x=9608 y=13868 rpm=-12,-7 fl=1,1 st=3 fr=12 seq=2549
+XY t=1795355 x=9608 y=13868 rpm=0,-7 fl=1,1 st=3 fr=34 seq=2550
+XY t=1795455 x=9608 y=13868 rpm=0,0 fl=1,1 st=3 fr=16 seq=2551
+XY t=1795555 x=9605 y=13867 rpm=0,0 fl=1,1 st=3 fr=9 seq=2552
+[1796015ms] PICK_AT_TARGET XY=1350,1950 (0.1 mm)
+[1796018ms] Z_DESCEND from=1580us step=20 dwell=60ms
+[1796858ms] Z_BOTTOM us=1850 steps=14 no contact; clamping anyway
+[1796978ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA
+[1797078ms] GRIP_SQUEEZE limit=800mA hold=800mA dir=close pos=73658 flags=0x3 step=2000 rpm=110
+[1799679ms] GRIP_STEP n=3 travel=0 ms=900 pos=30218 err=-4857 flags=0x1 tries=1 accepted=1 ack=0x2 ma=410
+[1800585ms] GRIP_STEP n=4 travel=0 ms=900 pos=30218 err=-2045 flags=0x1 tries=1 accepted=1 ack=0x2 ma=409
+[1801497ms] GRIP_STEP n=5 travel=0 ms=900 pos=30218 err=-2045 flags=0x1 tries=1 accepted=1 ack=0x2 ma=409
+[1802403ms] GRIP_STEP n=6 travel=0 ms=900 pos=30218 err=-2045 flags=0x1 tries=1 accepted=1 ack=0x2 ma=408
+[1802403ms] GRIP low travel across consecutive steps
+[1803309ms] GRIP_STEP n=7 travel=0 ms=900 pos=30218 err=-2045 flags=0x1 tries=1 accepted=1 ack=0x2 ma=409
+[1804215ms] GRIP_STEP n=8 travel=0 ms=900 pos=30218 err=-2045 flags=0x1 tries=1 accepted=1 ack=0x2 ma=408
+[1804215ms] GRIP_NET_CALC cmd=-600 obs=1475 follow=-100 -> -500
+[1804215ms] GRIP_RESULT steps=8 cmd=4195 obs=2120 follow=-100 peak=410 red=720 net=-600 verdict=clamped
+[1804216ms] GRIP_CLAMPED why=travel limit peak=410mA now=408mA pulses=2120 net=0 flags=0x1 hold=800mA
+[1804216ms] Z_LIFT begin try=1 from=1850 holding=1
+[1804690ms] Z_LIFT done us=1580
+PICK x=135.0 y=195.0 z=1 grip=1 z_us=1580
+PICK box=1 carrying to box 150.0,5.0
+XY t=1804698 x=9600 y=13867 rpm=0,0 fl=3,3 st=3 fr=1 seq=2553
+XY t=1804798 x=9601 y=13866 rpm=0,0 fl=3,3 st=3 fr=8 seq=2554
+XY t=1804898 x=9601 y=13866 rpm=0,0 fl=1,1 st=3 fr=36 seq=2555
+XY t=1804998 x=9601 y=13866 rpm=16,-22 fl=1,1 st=3 fr=18 seq=2556
+XY t=1805098 x=9467 y=13732 rpm=16,-22 fl=1,1 st=3 fr=1 seq=2557
+XY t=1805198 x=9467 y=13732 rpm=16,-22 fl=1,1 st=3 fr=4 seq=2558
+XY t=1805298 x=9467 y=13732 rpm=46,-22 fl=1,1 st=3 fr=2 seq=2559
+XY t=1805418 x=9047 y=13311 rpm=46,-22 fl=1,1 st=3 fr=1 seq=2560
+XY t=1805518 x=9697 y=12661 rpm=46,-22 fl=1,1 st=3 fr=8 seq=2561
+XY t=1805618 x=9697 y=12661 rpm=46,-22 fl=1,1 st=3 fr=36 seq=2562
+XY t=1805718 x=9697 y=12661 rpm=75,-79 fl=1,1 st=3 fr=18 seq=2563
+XY t=1805818 x=8997 y=11960 rpm=75,-79 fl=1,1 st=3 fr=1 seq=2564
+XY t=1805918 x=9737 y=11220 rpm=75,-79 fl=1,1 st=3 fr=12 seq=2565
+XY t=1806018 x=9737 y=11220 rpm=84,-79 fl=1,1 st=3 fr=34 seq=2566
+XY t=1806118 x=9737 y=11220 rpm=84,-98 fl=1,1 st=3 fr=16 seq=2567
+XY t=1806218 x=9862 y=9457 rpm=84,-98 fl=1,1 st=3 fr=9 seq=2568
+XY t=1806318 x=9862 y=9457 rpm=84,-98 fl=1,1 st=3 fr=36 seq=2569
+XY t=1806418 x=9862 y=9457 rpm=84,-98 fl=1,1 st=3 fr=2 seq=2570
+XY t=1806518 x=9049 y=8644 rpm=84,-101 fl=1,1 st=3 fr=17 seq=2571
+XY t=1806618 x=10010 y=7683 rpm=84,-101 fl=1,1 st=3 fr=12 seq=2572
+XY t=1806718 x=10010 y=7683 rpm=84,-101 fl=1,1 st=3 fr=32 seq=2573
+XY t=1806818 x=10010 y=7683 rpm=84,-100 fl=1,1 st=3 fr=18 seq=2574
+XY t=1806918 x=10155 y=5908 rpm=84,-100 fl=1,1 st=3 fr=9 seq=2575
+XY t=1807018 x=10155 y=5908 rpm=84,-100 fl=1,1 st=3 fr=4 seq=2576
+XY t=1807118 x=10155 y=5908 rpm=84,-100 fl=1,1 st=3 fr=34 seq=2577
+XY t=1807218 x=9339 y=5091 rpm=84,-100 fl=1,1 st=3 fr=17 seq=2578
+XY t=1807318 x=10297 y=4133 rpm=84,-100 fl=1,1 st=3 fr=8 seq=2579
+XY t=1807418 x=10297 y=4133 rpm=84,-100 fl=1,1 st=3 fr=36 seq=2580
+XY t=1807518 x=10297 y=4133 rpm=85,-95 fl=1,1 st=3 fr=18 seq=2581
+XY t=1807618 x=9500 y=3336 rpm=85,-95 fl=1,1 st=3 fr=1 seq=2582
+XY t=1807718 x=10420 y=2416 rpm=85,-95 fl=1,1 st=3 fr=12 seq=2583
+XY t=1807818 x=10420 y=2416 rpm=57,-95 fl=1,1 st=3 fr=34 seq=2584
+XY t=1807918 x=10420 y=2416 rpm=57,-66 fl=1,1 st=3 fr=16 seq=2585
+XY t=1808018 x=10512 y=1171 rpm=57,-66 fl=1,1 st=3 fr=9 seq=2586
+XY t=1808118 x=10512 y=1171 rpm=57,-66 fl=1,1 st=3 fr=36 seq=2587
+XY t=1808218 x=10512 y=1171 rpm=27,-66 fl=1,1 st=3 fr=2 seq=2588
+XY t=1808318 x=10219 y=879 rpm=27,-37 fl=1,1 st=3 fr=17 seq=2589
+XY t=1808418 x=10605 y=493 rpm=27,-37 fl=3,1 st=3 fr=12 seq=2590
+XY t=1808518 x=10605 y=493 rpm=27,-37 fl=3,1 st=3 fr=32 seq=2591
+XY t=1808618 x=10605 y=493 rpm=0,-8 fl=3,1 st=3 fr=18 seq=2592
+XY t=1808718 x=10668 y=349 rpm=0,-8 fl=3,1 st=3 fr=9 seq=2593
+XY t=1808818 x=10668 y=349 rpm=0,-8 fl=3,1 st=3 fr=4 seq=2594
+XY t=1808918 x=10668 y=349 rpm=0,-8 fl=3,1 st=3 fr=34 seq=2595
+XY t=1809018 x=10671 y=351 rpm=0,0 fl=3,1 st=3 fr=17 seq=2596
+XY t=1809118 x=10668 y=354 rpm=0,0 fl=3,1 st=3 fr=8 seq=2597
+[1809699ms] GRIP_RECOVER clear=0x2 enable=0x2 limit=800mA
+GRIP_GOTO done net=3605
+[1811438ms] PICK_DROP_OPEN target=3600 actual=3605 verified=1
+[1811939ms] GRIP_HOME after drop
+[1811939ms] GRIP_HOME closing rpm=30 limit=400mA
+[1812077ms] GRIP_HOME before_seek drive flags=0x03
+[1815049ms] GRIP_HOME seek=1 flags=0x3 why=found
+GS! src=2 outcome=0 found=1 t=1815049 seq=2598
+[1815131ms] GRIP_HOME after_contact drive flags=0x03
+[1815131ms] GRIP_HOME stop_raw=0 opening=0 pulses
+GRIP_BASE ready opening=0 min=0 max=3600
+PICK opened_at_drop=1 grip_base=1 home=1 xy=150.0,5.0 net=0
+OMEGA PLACED count=1
+[1815280ms] OMEGA REQUEST stage=check_platform cam=2 seq=70
+OMEGA PAUSED reason=inspection_platform_occupied placed=1
+[1816489ms] OMEGA paused: inspection_platform_occupied
+
+=== CAPTURE END elapsed=59.2s done=True ===

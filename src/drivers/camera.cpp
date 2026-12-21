@@ -56,8 +56,9 @@ uint8_t countBits(uint16_t bits) {
   while(bits) {n+=bits&1;bits>>=1;}
   return n;
 }
+// 形状 1..9，颜色 1..6；group = (shape-1)*6+color = 1..54（形状优先，形状内 6 色）。
 uint8_t groupFor(uint8_t shape,uint8_t color) {
-  return (shape>=1&&shape<=3&&color>=1&&color<=6)?
+  return (shape>=1&&shape<=9&&color>=1&&color<=6)?
     uint8_t((shape-1)*6+color):0;
 }
 void writeReply(uint8_t index,const char *body) {

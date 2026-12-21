@@ -36,6 +36,9 @@ struct BatchState {
   uint8_t emptyCount=0;
   bool singleItem=false;
   uint8_t recent[3]={},pendingCode=0;
+  uint8_t recentType[3]={},pendingType=0; // UI 名称/图片图标编码（1..54 = (shape-1)*6+color）
+  uint8_t typeBox[54]={};     // 类型码-1 → 动态分配的盒号（按首次出现顺序，最多 54 类）
+  uint8_t nextTypeBox=1;
   uint8_t sceneRetries=0,recoverStreak=0;
   bool abortFlag=false,targetValid=false;
   const char* failure="";
@@ -44,15 +47,20 @@ Phase phase=Phase::Idle;
 Scan scan=Scan::EmptyInspection;
 BatchState batch;
 
-// 分盒后预显本件，成功投放后才增加计数。
-void previewRoute(uint8_t box) {
+// 分盒后预显本件，成功投放后才增加计数。box 用于落盒/计数，type 是 UI 名称/图片图标编码（1..54）。
+void previewRoute(uint8_t box,uint8_t type) {
   batch.pendingCode=box;
+  batch.pendingType=type;
   refreshUi();
 }
 void recordPlacement() {
-  if(batch.placed>=3) {batch.recent[0]=batch.recent[1];batch.recent[1]=batch.recent[2];}
+  if(batch.placed>=3) {
+    batch.recent[0]=batch.recent[1];batch.recent[1]=batch.recent[2];
+    batch.recentType[0]=batch.recentType[1];batch.recentType[1]=batch.recentType[2];
+  }
   batch.recent[batch.placed<3?batch.placed:2]=batch.pendingCode;
-  batch.pendingCode=0;
+  batch.recentType[batch.placed<3?batch.placed:2]=batch.pendingType;
+  batch.pendingCode=0;batch.pendingType=0;
   ++batch.placed;
   batch.recoverStreak=0;
 }
@@ -77,8 +85,11 @@ void scheduleScan(Scan next,uint32_t delayMs=0) {
 }
 void clearBatch() {
   for(uint16_t &count:batch.boxCount) count=0;
-  batch.placed=0;batch.pendingCode=0;
+  for(uint8_t &box:batch.typeBox) box=0;
+  batch.nextTypeBox=1;
+  batch.placed=0;batch.pendingCode=0;batch.pendingType=0;
   for(uint8_t &code:batch.recent) code=0;
+  for(uint8_t &type:batch.recentType) type=0;
   batch.emptyCount=batch.sceneRetries=batch.retries=0;batch.abortFlag=false;batch.failure="";batch.targetValid=false;
   batch.currentObject.x10=batch.currentObject.y10=0;
   batch.currentObject.shape=batch.currentObject.color=0;
@@ -389,30 +400,9 @@ bool pickFromInspection(uint8_t boxNumber) {
 void skipEmptyInspection() {
   phase=Phase::Picking;
 
-  Vision::requestFresh(Channel::Tray);
-  const uint32_t started=millis();
-  while(!batch.abortFlag && Vision::sceneStatus(Channel::Tray)==0 && millis()-started<C::cameraTrayVerifyMs) {
-    serviceAll();
-    delay(1);
-  }
-  if(batch.abortFlag) {pause("operator_stop");return;}
-  bool stillThere=false;
-  if(Vision::finishedCount()) {
-    for(uint8_t i=0;i<Vision::receivedCount();++i) {
-      Vision::Target t;
-      if(!Vision::at(i,t)) break;
-      if(Vision::nearPixel(t,batch.currentObject.x10,batch.currentObject.y10)) {stillThere=true;break;}
-    }
-  }
-  if(stillThere) {
-    Vision::ignoreTarget(batch.currentObject.x10,batch.currentObject.y10);
-    Vision::Target selected;
-    if(Vision::selected(selected,Channel::Tray) &&
-       Vision::nearPixel(selected,batch.currentObject.x10,batch.currentObject.y10))
-      Vision::complete(1,Channel::Tray);
-  }
-  noticef("OMEGA SKIP_EMPTY inspection; cam2=empty cam1_still_there=%u ignore=%u; rescan tray in place",
-          stillThere?1U:0U,stillThere?1U:0U);
+  // Cam2 高置信度空台：不向 Cam1 兜底核对/忽略，直接回托盘重新取。
+  // 只有识别超时/不稳仍未决时才在 Inspection 分支按 Cam1 分类兜底。
+  notice("OMEGA SKIP_EMPTY inspection; cam2=empty; rescan tray in place");
   batch.currentObject.shape=batch.currentObject.color=0;
   batch.pendingCode=0;
   batch.retries=batch.emptyCount=0;
@@ -431,20 +421,29 @@ void skipEmptyInspection() {
 }
 
 void sortInspected(const Vision::Target& target) {
-  uint8_t index=0;
-  for(;index<C::omegaBoxCount;++index) {
-    const auto &route=C::omegaRoutes[index];
-    if(route.color==target.color && route.shape==target.shape) break;
+  // 分盒不再使用固定物体→固定盒：按本批首次识别到的颜色+形状顺序分配盒号
+  // （第一种→1号盒，第二种新类型→2号盒，…；同类型的后续件仍回同一盒）。
+  if(target.color<1 || target.color>6 || target.shape<1 || target.shape>9) {
+    pause("inspection_pair_unmapped");return;
   }
-  if(index==C::omegaBoxCount) {pause("inspection_pair_unmapped");return;}
-  const uint8_t boxNumber=index+1;
+  // 与 camera.cpp::groupFor 一致：形状优先，形状内按 6 颜色；typeIndex 0..53。
+  const uint8_t typeIndex=uint8_t((target.shape-1)*6+(target.color-1));
+  uint8_t boxNumber=batch.typeBox[typeIndex];
+  if(!boxNumber) {
+    if(batch.nextTypeBox>C::omegaBoxCount) {pause("inspection_pair_unmapped");return;}
+    boxNumber=batch.nextTypeBox++;
+    batch.typeBox[typeIndex]=boxNumber;
+    noticef("OMEGA BOX_ASSIGN shape=%u color=%u box=%u",
+            unsigned(target.shape),unsigned(target.color),unsigned(boxNumber));
+  }
+  const uint8_t index=uint8_t(boxNumber-1);
   noticef("OMEGA INSPECT seq=%u shape=%u color=%u quality=%u box=%u",
           unsigned(Vision::requestNumber(Channel::Inspection)),unsigned(target.shape),
           unsigned(target.color),unsigned(target.quality),unsigned(boxNumber));
   if(batch.boxCount[index]>=C::omegaExpectedPerBox)
     noticef("OMEGA WARN box=%u already placed=%u",unsigned(boxNumber),unsigned(batch.boxCount[index]));
   phase=Phase::Picking;
-  previewRoute(boxNumber);
+  previewRoute(boxNumber,uint8_t(typeIndex+1));
   noticef("OMEGA SETTLE %ums before %s",unsigned(C::inspectionSettleMs),
           boxNumber==C::omegaPushBox?"pushing box 5":"going back to the stage");
   serviceWhileWaiting(C::inspectionSettleMs);
@@ -498,8 +497,9 @@ uint16_t realCell(uint8_t cell) {
   const uint32_t serial=(total>3?total-3:0)+row+1;
   const bool pending=serial>batch.placed;
   if(col==1 || col==2) {
-    if(pending) return batch.pendingCode;
-    return batch.recent[serial-1-(batch.placed>3?batch.placed-3:0)];
+    // UI 的名称/图片按“本件实际类型”取图标，不能用动态分到的盒号（盒号不再对应固定类型）。
+    if(pending) return batch.pendingType;
+    return batch.recentType[serial-1-(batch.placed>3?batch.placed-3:0)];
   }
   if(col==3 && pending) return 0;
   return uint16_t(serial);

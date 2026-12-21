@@ -12,7 +12,20 @@ from inspection import Inspection
 from vision import SHAPES
 
 # First round, shuffled. The same shape can belong to either color.
-BATCH_BOXES = [3, 4, 2, 6, 1, 5, 4, 3, 5, 1, 6, 2]
+# 数字是用旧固定映射编码的“类型”（1-3 红、4-6 蓝，%3 对应形状），不是实际盒号。
+BATCH_TYPES = [3, 4, 2, 6, 1, 5, 4, 3, 5, 1, 6, 2]
+
+def assign_boxes(types):
+    """新分盒逻辑：本批按类型首次出现顺序分配 1、2、3… 号盒。"""
+    seen = {}
+    boxes = []
+    for kind in types:
+        if kind not in seen:
+            seen[kind] = len(seen) + 1
+        boxes.append(seen[kind])
+    return boxes
+
+BATCH_BOXES = assign_boxes(BATCH_TYPES)
 
 def build(tmp):
     for stub in ("Wire.h","Arduino.h","Servo.h","Adafruit_NeoPixel.h"):
@@ -147,7 +160,7 @@ def run(process,scenario,shape):
             elif tray["type"]=="D":
                 tray,status=exchange(1,protocol.frame("K",1,seq,tray["result"]))
             else:
-                empty=scenario=="batch" and count>=len(BATCH_BOXES)
+                empty=scenario=="batch" and count>=len(BATCH_TYPES)
                 packets=[("B",1,seq,int(not empty),int(empty))]
                 if not empty:
                     assert original_scan is None, "Cam1 catalog replaced during inspection"
@@ -171,9 +184,9 @@ def run(process,scenario,shape):
                 if scenario=="occupied":
                     assert occupied, "unexpected initial Cam2 scan"
                 if occupied:
-                    expected_box=BATCH_BOXES[count] if scenario=="batch" else 3+shape
-                    label=SHAPES[(expected_box-1)%3]
-                    color="red" if expected_box<=3 else "blue"
+                    expected_type=BATCH_TYPES[count] if scenario=="batch" else 3+shape
+                    label=SHAPES[(expected_type-1)%3]
+                    color="red" if expected_type<=3 else "blue"
                     if scenario=="unstable" or (scenario=="retry" and len(inspection_rounds)==1):
                         cam.observe("UNCERTAIN",(label,color),.61,(60,70,80,90))
                     else:
@@ -192,8 +205,7 @@ def run(process,scenario,shape):
         assert phase==6 and failure=="release_unconfirmed",status
         assert (count,grabs,drops,homes,x,y)==(0,1,0,1,1350,1950),status
     else:
-        expected_boxes=[2] if scenario in ("offline","unstable") else (
-            BATCH_BOXES if scenario=="batch" else [3+shape])
+        expected_boxes=BATCH_BOXES if scenario=="batch" else [1]
         expected_count=len(expected_boxes)
         expected_pushes=expected_boxes.count(5)
         assert phase==7 and count==expected_count and pushes==expected_pushes,status
@@ -203,10 +215,10 @@ def run(process,scenario,shape):
         assert not stage,status
         # Cam1 fixture always reports a cylinder. Only fallback should use it.
         if scenario in ("offline","unstable"):
-            assert boxes==[2],boxes
+            assert boxes==expected_boxes,boxes
             if scenario=="unstable": assert len(inspection_rounds)>=3
         else:
-            assert boxes==(BATCH_BOXES if scenario=="batch" else [3+shape]),boxes
+            assert boxes==expected_boxes,boxes
         if scenario=="retry": assert len(inspection_rounds)==2
     print("PASS",scenario,shape,boxes,failure,"pushes",pushes,"stage",stage)
 

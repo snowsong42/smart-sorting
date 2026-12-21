@@ -6,7 +6,7 @@ WAV_StartAddr:139007
 GIF_StartAddr:139007
 Image_StartAddr:139007
 Icon_StartAddr:197772
-Text_StartAddr:305360
+Text_StartAddr:908720
 Font_EndAddr:
 MultiLanguage_EndAddr:
 WAV_EndAddr:
@@ -19,7 +19,7 @@ MultiLanguage_CurrentSize:0
 WAV_CurrentSize:0
 GIF_CurrentSize:0
 Image_CurrentSize:58765
-Icon_CurrentSize:107588
+Icon_CurrentSize:710948
 Text_CurrentSize:0
 Font_ReserveLength:1024
 MultiLanguage_ReserveLength:1024

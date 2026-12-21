@@ -3,10 +3,10 @@ Page,WidgetName,Name    ,Header,Length,Cmd,Addr,Data,CRC
 -,SystemFunction,Brightness CTRL,5AA5,07,10,7001,003F,EED3
 -,SystemFunction,Year,5AA5,07,10,7002,001A,DF08
 -,SystemFunction,Month,5AA5,07,10,7003,000C,0F06
--,SystemFunction,Day,5AA5,07,10,7004,0011,7ECE
--,SystemFunction,Hour,5AA5,07,10,7005,0016,6ECC
--,SystemFunction,Minute,5AA5,07,10,7006,001C,1ECB
--,SystemFunction,Second,5AA5,07,10,7007,0002,CF03
+-,SystemFunction,Day,5AA5,07,10,7004,0015,7F0D
+-,SystemFunction,Hour,5AA5,07,10,7005,0012,6F0F
+-,SystemFunction,Minute,5AA5,07,10,7006,003B,5ED1
+-,SystemFunction,Second,5AA5,07,10,7007,0015,8F0D
 -,SystemFunction,Refresh time,5AA5,07,10,7008,0000,7EC1
 -,SystemFunction,Play music,5AA5,07,10,700A,0000,DF01
 -,SystemFunction,Volume CTRL,5AA5,07,10,700B,000A,0EC6
