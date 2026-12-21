@@ -148,6 +148,18 @@ void serviceCameraProbe() {
   if(!scene && !Runtime::stopped() && int32_t(millis()-deadline)<0) return;
   Vision::Target t;
   emit("CAM%u scene=%u (0 timeout, 1 object, 2 empty, 3 unstable)",channel==Channel::Tray?1:2,scene);
+  if(channel==Channel::Inspection && scene) {
+    // 调试：把本次 Cam2 帧里的原始目标全部列出（质量/颜色/形状不合规而被常规选择拒绝的也显示）。
+    emit("CAM2 RAW reason=%u expected=%u",
+         unsigned(CameraLink::catalogReason(channel)),unsigned(CameraLink::catalogExpected(channel)));
+    const uint8_t count=CameraLink::receivedCount(channel);
+    for(uint8_t i=0;i<count;++i) {
+      Vision::Target raw;
+      if(!CameraLink::at(i,raw,channel)) break;
+      emit("CAM2 TARGET u10=%u v10=%u shape=%u color=%u quality=%u",
+           raw.x10,raw.y10,unsigned(raw.shape),unsigned(raw.color),unsigned(raw.quality));
+    }
+  }
   if(scene==1 && Vision::selected(t,channel)) {
     emit("PIXEL10=%u,%u shape=%u color=%u quality=%u",t.x10,t.y10,t.shape,t.color,t.quality);
     float x,y;
@@ -166,7 +178,7 @@ static void runCommand(const char* s) {
   if(!strcmp(s,"help")) {
     emit("home | omega [once/status/clear] | stop | recover | status | params | log | watch [200..10000/off]");
     emit("go X Y | step 0.1/1/5 | x+ x- y+ y- | z up/US | grip base [probe/pulses] | grip limits/max N/goto N/move N/current mA/hold mA");
-    emit("camera request/inspect/status | xy current mA | brightness 0..255 | dfu | reboot");return;
+    emit("camera request(Cam1)/inspect(Cam2)/status | xy current mA | brightness 0..255 | dfu | reboot");return;
   }
   if(!strcmp(s,"status")) return printStatus();
   if(!strcmp(s,"params")) return reportConfig();
@@ -194,6 +206,14 @@ static void runCommand(const char* s) {
   else if(!strcmp(s,"home")) Startup::home();
   else if(!strcmp(s,"recover")) Recovery::request();
   else if(!strcmp(s,"z up")) {const int up=int(raiseServo());emit("Z_UP=%d",up);}   // 动作先行
+  // 相机单次探测不发运动指令：Omega 未开或 STOP 锁存时也可用，只要求机器不在运动中。
+  else if(!strcmp(s,"camera request") || !strcmp(s,"camera inspect")) {
+    channel=!strcmp(s,"camera request")?Channel::Tray:Channel::Inspection;
+    if(channel==Channel::Tray) Lighting::trayLight();else Lighting::setCam2Light(true);
+    probing=true;deadline=millis()+8000;
+    Vision::requestFresh(channel);
+    emit("CAM probe; no motion");
+  }
   else if(Runtime::stopped()) emit("ERR stopped; inspect then home");
   else if(!strcmp(s,"omega clear")) {
     if(competitionCommand) competitionCommand(s);
@@ -203,13 +223,6 @@ static void runCommand(const char* s) {
       if(competitionCommand) competitionCommand(s);
     }
     else emit("ERR initialize with home first");
-  }
-  else if(!strcmp(s,"camera request") || !strcmp(s,"camera inspect")) {
-    channel=!strcmp(s,"camera request")?Channel::Tray:Channel::Inspection;
-    if(channel==Channel::Tray) Lighting::trayLight();else Lighting::setCam2Light(true);
-    probing=true;deadline=millis()+8000;
-    Vision::requestFresh(channel);
-    emit("CAM probe; no motion");
   }
   else if(!strncmp(s,"xy current ",11) && number(s+11,v,0,5000) && (!v || v>=50) && stationary()) {
     const uint16_t ma=v?v:C::normalCurrentMa;

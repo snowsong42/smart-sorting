@@ -278,10 +278,10 @@ void service() {
 uint8_t sceneStatus(Channel channel) {return links[indexOf(channel)].lastSceneStatus;}
 uint16_t requestNumber(Channel channel) {return links[indexOf(channel)].requestScan;}
 uint8_t eventCount() {return events;}
-uint8_t receivedCount() {return countBits(links[0].catalog.valid);}
-uint8_t finishedCount() {return uint8_t(links[0].catalog.finished);}
-bool at(uint8_t index,Target &out) {
-  const Catalog &cat=links[0].catalog;
+uint8_t receivedCount(Channel channel) {return countBits(links[indexOf(channel)].catalog.valid);}
+uint8_t finishedCount(Channel channel) {return uint8_t(links[indexOf(channel)].catalog.finished);}
+bool at(uint8_t index,Target &out,Channel channel) {
+  const Catalog &cat=links[indexOf(channel)].catalog;
   for(uint8_t id=0;id<cat.expected;++id) {
     if(!(cat.valid&(uint16_t(1)<<id))) continue;
     if(index==0) {out=cat.items[id];return true;}
@@ -289,6 +289,8 @@ bool at(uint8_t index,Target &out) {
   }
   return false;
 }
+uint8_t catalogReason(Channel channel) {return links[indexOf(channel)].catalog.reason;}
+uint8_t catalogExpected(Channel channel) {return links[indexOf(channel)].catalog.expected;}
 bool selected(Target &out,Channel channel) {
   const Link &link=links[indexOf(channel)];
   if(!link.activeValid) return false;

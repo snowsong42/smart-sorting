@@ -174,7 +174,10 @@ static bool liftForPick() {
 static bool clampSequence(bool& zOk,int16_t preOpenUs,PickSource source,bool& lifted) {
   Lighting::setSuspended(true);
   bool g=false;
-  const bool trayEdge=source==PickSource::Tray && preOpenUs==C::zEdgePreOpenUs;
+  // 贴边按实际取件坐标判定；不能靠预张开高度区分（zPreOpenUs 与 zEdgePreOpenUs 可以相等）。
+  const int16_t edgeTenths=int16_t(C::zEdgeMarginMm*10.0f);
+  const bool trayEdge=source==PickSource::Tray &&
+    (toTenths(xSteps())<=edgeTenths || toTenths(ySteps())<=edgeTenths);
   const int16_t zLimit=source==PickSource::Inspection?C::stagePickMaxUs
     :(trayEdge?C::zEdgeProbeMaxUs:C::zProbeMaxUs);
   zOk=zDescendToContact(preOpenUs,

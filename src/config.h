@@ -78,8 +78,8 @@ constexpr uint16_t gripCloseCurrentMa=800;      // 收拢/张开限流（mA）
 constexpr uint16_t gripHoldCurrentMa=800;       // 夹住后的保持限流（mA）
 constexpr int32_t gripStrokePulses=7600;        // 夹爪总行程上限（脉冲）
 constexpr int32_t gripClosedNetPulses=0;        // 工作基准 = 闭合位（相对基准脉冲）
-constexpr int32_t gripOpenNetPulses=3200;       // 常规最大张开（相对基准脉冲，2026-12-20 改 3200）
-constexpr int32_t stagePickOpenExtraPulses=0;   // 复检台抓取额外张开（脉冲，2026-12-20 改为 0：与卸货同为 3200）
+constexpr int32_t gripOpenNetPulses=3600;       // 常规最大张开（相对基准脉冲）
+constexpr int32_t stagePickOpenExtraPulses=0;   // 复检台抓取额外张开（脉冲；0 = 与常规最大张开同值，现均为 3600）
 constexpr int32_t gripOpeningOvershootPulses=100; // 张开目标允许的超调（脉冲）
 constexpr int32_t gripMaxPosCounts=400000;      // 位置合理上限（编码器计数）
 constexpr int32_t gripMaxJumpCounts=200000;     // 位置跳变确认门限（编码器计数）
@@ -137,7 +137,7 @@ constexpr uint32_t zLiftTimeoutMs=2400;         // 抬起超时（ms）
 constexpr uint8_t touchIgnoreMask=0x00;         // 屏蔽的触底位（0 = 不屏蔽）
 
 // ===== 抓取与投放 =====
-constexpr int16_t zPreOpenUs=1750;              // 托盘预张开高度（µs）
+constexpr int16_t zPreOpenUs=1700;              // 托盘预张开高度（µs）
 constexpr int16_t zEdgePreOpenUs=1700;          // 托盘贴边预张开高度（µs）
 constexpr float zEdgeMarginMm=10.0f;            // 贴边判定距离（mm）
 constexpr int16_t pickPreOpenUs(float xMm,float yMm) { // 按位置选预张开高度
@@ -148,11 +148,11 @@ constexpr uint32_t zPreOpenSettleMs=150;        // 张开后的稳定（ms）
 constexpr uint32_t pickDropMs=500;              // 放下张爪后的等待（ms）
 
 // ===== 复检台 =====
-constexpr int16_t stageXTenths=1400;            // 复检台 X（0.1 mm，140 mm）
+constexpr int16_t stageXTenths=1350;            // 复检台 X（0.1 mm，135 mm）
 constexpr int16_t stageYTenths=1950;            // 复检台 Y（0.1 mm，195 mm）
 constexpr int16_t stageViewXTenths=600;         // 退让视野位 X（0.1 mm，60 mm）
 constexpr int16_t stageReleaseUs=1750;          // 放件高度（µs）
-constexpr int16_t stagePickMaxUs=1800;          // 复检台抓取下探上限（µs）
+constexpr int16_t stagePickMaxUs=1850;          // 复检台抓取下探上限（µs）
 constexpr uint16_t stageRetractChunk=2400;      // 复检台退让时合爪分块（脉冲）
 constexpr uint32_t inspectionSettleMs=2000;     // 识别后等多久再抓（ms）
 constexpr uint32_t inspectionSearchBudgetMs=6000; // 复检不稳持续重扫的预算（ms）
@@ -221,7 +221,7 @@ static_assert(servoStartUs < servoUpLimitUs && servoUpLimitUs < zProbeMaxUs, // 
 static_assert(gripClosedNetPulses<=0 && gripOpenNetPulses>0 && // 基准与最大张开在行程内
               gripOpenNetPulses-gripClosedNetPulses<=gripStrokePulses,
               "gripper limits outside stroke");
-static_assert(servoStartUs < zEdgePreOpenUs && zEdgePreOpenUs < zPreOpenUs && // 预张开在行程内
+static_assert(servoStartUs < zEdgePreOpenUs && zEdgePreOpenUs <= zPreOpenUs && // 预张开在行程内
               zPreOpenUs < zProbeMaxUs, "tray pre-open outside Z travel");
 static_assert(zPreOpenUs<zEdgeProbeMaxUs && zEdgeProbeMaxUs<=zProbeMaxUs, // 贴边下探深度合理
               "edge tray depth outside Z travel");

@@ -28,7 +28,13 @@ uint8_t sceneStatus(Channel) {return 0;}
 bool selected(Target&,Channel) {return false;}
 bool complete(uint8_t,Channel) {return false;}
 }
-namespace CameraLink {void printStatus(Print&) {}}
+namespace CameraLink {
+void printStatus(Print&) {}
+uint8_t catalogReason(Channel) {return 0;}
+uint8_t catalogExpected(Channel) {return 0;}
+uint8_t receivedCount(Channel) {return 0;}
+bool at(uint8_t,Target&,Channel) {return false;}
+}
 // console.cpp 还引用的其余符号（geometry 真实实现也行，这里 mock 更轻）。
 uint16_t gripCloseMaNow() {return C::gripCloseCurrentMa;}
 uint16_t gripHoldMaNow() {return C::gripHoldCurrentMa;}

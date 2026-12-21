@@ -10,6 +10,7 @@
 #include "drivers/zdt.h"
 #include "logic/recovery.h"
 #include "logic/startup.h"
+#include "stm32h7xx_hal.h"
 
 namespace Startup {
 namespace {
@@ -26,8 +27,15 @@ void fail(const char *reason) {
   step=Step::Manual;
   autoRun=false;
   Homing::resetGripperBootRetry();   // Startup 周期结束：清空软阈值重试上下文
-  noticef("INIT failed=%s; inspect, then home",reason);
+  noticef("INIT failed=%s; rebooting",reason);
   requestStripRestore();
+  // 开机初始化在重试流程用尽后仍失败：软复位 MCU，重新走开机回零，
+  // 不留在 MANUAL 等人工 home（操作者要求：失败就再次 reboot）。
+#if defined(ARDUINO)
+  if constexpr(C::hostFeedback) Serial.flush();
+#endif
+  delay(50);
+  NVIC_SystemReset();
 }
 }
 

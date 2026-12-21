@@ -338,6 +338,9 @@ void transferToInspection(const Vision::Target& target) {
   const float xmax=toTenths(gantryCalibration().xMax)*0.1f;
   const float ymax=toTenths(gantryCalibration().yMax)*0.1f;
   const bool inside=VisionGeometry::clampToTravel(x,y,xmax,ymax);
+  // 初次识别（Cam1 托盘）夹取范围：0<x<80 mm、0<y<145 mm；越界部分按边界值运动。
+  if(x<0.0f) x=0.0f; else if(x>80.0f) x=80.0f;
+  if(y<0.0f) y=0.0f; else if(y>145.0f) y=145.0f;
   const int32_t tx=min(gantryCalibration().xMax,toSteps(int16_t(x*10.0f+0.5f)));
   const int32_t ty=min(gantryCalibration().yMax,toSteps(int16_t(y*10.0f+0.5f)));
   motionLog().print("OMEGA TARGET seq=");motionLog().print(Vision::requestNumber());
@@ -707,8 +710,13 @@ void setup() {
   gantrySetStatus(Error);
   Startup::begin();
   if(!crc8Ok) {
-    noticef("INIT failed=crc8; inspect, then home");
-    Startup::stop();
+    noticef("INIT failed=crc8; rebooting");
+    // 开机 CRC8 配置经重试仍失败：软复位 MCU 再试，不停在 STOP 等人工处理。
+#if defined(ARDUINO)
+    if constexpr(C::hostFeedback) Serial.flush();
+#endif
+    delay(50);
+    NVIC_SystemReset();
   }
   updateStatus();refreshUi();
 }
